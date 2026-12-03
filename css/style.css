@@ -461,7 +461,7 @@ ul {
 }
 
 .timeline-item {
-    position: relative.
+    position: relative;
     margin-bottom: 2.5rem;
     padding-left: 50px;
 }
@@ -690,5 +690,66 @@ ul {
     }
     .hamburger {
         display: flex;
+    }
+}
+/* =========================================
+   FALLBACKS (imágenes, video, mobile)
+========================================= */
+.project-img-wrapper {
+    background: linear-gradient(135deg, #0b3a6e 0%, var(--surface-color) 60%, #0f1115 100%);
+}
+
+.project-video-link {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    background: linear-gradient(135deg, #0b3a6e 0%, var(--surface-color) 70%);
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.project-video-link .play-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    padding-left: 4px;
+    transition: var(--transition);
+}
+
+.project-video-link:hover .play-icon {
+    background: var(--accent-hover);
+    transform: scale(1.08);
+}
+
+/* En pantallas táctiles no hay hover: mostrar el overlay siempre */
+@media (hover: none) {
+    .project-overlay {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero-title {
+        font-size: 2.4rem;
+    }
+    .hero-cta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+    .footer-container {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
     }
 }

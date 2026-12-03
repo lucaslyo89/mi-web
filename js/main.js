@@ -51,15 +51,18 @@ window.addEventListener('click', (e) => {
     }
 });
 
-// Contact Form Handler (Simulated)
+// Contact Form Handler: abre la app de correo con el mensaje armado
 function handleFormSubmit(event) {
     event.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const subject = encodeURIComponent('Contacto desde el portfolio - ' + name);
+    const body = encodeURIComponent(message + '\n\n' + name + ' (' + email + ')');
+    window.location.href = 'mailto:lucaslyo89@gmail.com?subject=' + subject + '&body=' + body;
+
     const status = document.getElementById('formStatus');
     status.style.color = 'var(--accent-color)';
-    status.textContent = '¡Mensaje enviado con éxito! Me pondré en contacto pronto.';
-    document.getElementById('contactForm').reset();
-    
-    setTimeout(() => {
-        status.textContent = '';
-    }, 5000);
+    status.textContent = 'Se abrió tu app de correo para enviar el mensaje.';
+    setTimeout(() => { status.textContent = ''; }, 6000);
 }
