@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucas Gastón Benítez - Diseñador Gráfico UX/UI & Motion Graphics</title>
+    <meta name="description" content="Portfolio profesional de Lucas Gastón Benítez. Diseñador Gráfico Senior, Diseñador UX/UI y Motion Graphics especializado en la industria gaming y productos digitales.">
+    <meta name="keywords" content="Lucas Gastón Benítez, lucaslyo, UX/UI, Motion Graphics, Diseñador Gráfico, Etermax, Buenos Aires, Portfolio">
+    
+    <!-- Google Fonts: Rajdhani & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">LUCASLYO<span>.</span></a>
+            <nav class="nav-menu">
+                <a href="#sobre-mi" class="nav-link">Sobre mí</a>
+                <a href="#proyectos" class="nav-link">Proyectos</a>
+                <a href="#experiencia" class="nav-link">Experiencia</a>
+                <a href="#contacto" class="nav-link btn-contact">Contacto</a>
+            </nav>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="hero-subtitle">Diseñador Gráfico Sr. / Diseñador UX-UI / Motion Graphics</span>
+                <h1 class="hero-title">Lucas Gastón Benítez</h1>
+                <p class="hero-text">Transformando ideas complejas en experiencias digitales memorables y productos interactivos para la industria gaming y tecnológica.</p>
+                <div class="hero-cta">
+                    <a href="#proyectos" class="btn btn-primary">Ver Proyectos</a>
+                    <div class="social-links">
+                        <a href="https://www.behance.net/lucaslyo" target="_blank" rel="noopener" aria-label="Behance">Behance</a>
+                        <a href="https://www.linkedin.com/in/lucasbenitez/" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+                        <a href="https://vimeo.com/lucaslyo" target="_blank" rel="noopener" aria-label="Vimeo">Vimeo</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-badge">
+                    <span class="badge-number">+10</span>
+                    <span class="badge-text">Años de Trayectoria</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Mí Section -->
+    <section id="sobre-mi" class="about section">
+        <div class="container">
+            <h2 class="section-title">Sobre mí</h2>
+            <div class="about-grid">
+                <div class="about-bio">
+                    <p>Nací en el barrio porteño de San Telmo[cite: 6]. Desde chico me apasionaba ilustrar y crear historietas. En 2007 ingresé a la carrera de Diseño Gráfico en la <strong>FADU - UBA</strong>, graduándome con una sólida base conceptual y técnica[cite: 6, 7].</p>
+                    <p>A lo largo de mi carrera en agencias de publicidad y estudios, me desempeñé como Director de Arte y Diseñador Gráfico Senior[cite: 6]. En los últimos años, enfoqué mi especialización en el diseño <strong>UX/UI, Motion Graphics y Product Art</strong> dentro de la industria gaming en empresas líderes como <strong>Etermax</strong>[cite: 6].</p>
+                </div>
+                <div class="about-info">
+                    <div class="info-card">
+                        <h3>Educación clave</h3>
+                        <ul>
+                            <li><strong>Diseñador Gráfico</strong> - FADU, UBA (2014)[cite: 6]</li>
+                            <li><strong>Motion Graphics</strong> - Image Campus (2016)[cite: 6]</li>
+                            <li><strong>Diseño UX</strong> - Digital House (2019)[cite: 6]</li>
+                            <li><strong>Game Testing</strong> - Image Campus (2021)[cite: 6]</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>Core Stack</h3>
+                        <p class="skills-tags">Figma, Adobe XD, Illustrator, Photoshop, After Effects, Premiere, Cinema 4D, Unity, HTML/CSS, Zeplin.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proyectos Destacados Section -->
+    <section id="proyectos" class="projects section">
+        <div class="container">
+            <div class="projects-header">
+                <h2 class="section-title">Proyectos Destacados</h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">Todo</button>
+                    <button class="filter-btn" data-filter="uxui">UX/UI</button>
+                    <button class="filter-btn" data-filter="motion">Motion Graphics</button>
+                </div>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Proyecto 1: Etermax / Trivia Crack -->
+                <div class="project-card" data-category="uxui">
+                    <div class="project-img-wrapper">
+                        <img src="images/trivia-crack.webp" alt="Trivia Crack YouTube & Mobile UX" loading="lazy">
+                        <div class="project-overlay">
+                            <span class="project-tag">UX/UI • Etermax</span>
+                            <h3>Trivia Crack Integración & Redes</h3>
+                            <button class="btn-details" onclick="openModal('modal-trivia')">Ver Caso de Estudio</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 2: Mercado Pago POS -->
+                <div class="project-card" data-category="uxui">
+                    <div class="project-img-wrapper">
+                        <img src="images/mercadopago-pos.webp" alt="Mercado Pago POS Flujo UX" loading="lazy">
+                        <div class="project-overlay">
+                            <span class="project-tag">UX/UI • FinTech</span>
+                            <h3>Mercado Pago POS App & Hand-off</h3>
+                            <button class="btn-details" onclick="openModal('modal-mp')">Ver Caso de Estudio</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 3: Tutatú App -->
+                <div class="project-card" data-category="uxui">
+                    <div class="project-img-wrapper">
+                        <img src="images/tutatu.webp" alt="Tutatú App de Tatuajes" loading="lazy">
+                        <div class="project-overlay">
+                            <span class="project-tag">UX/UI • Mobile App</span>
+                            <h3>Tutatú - Matching Tatuadores y Usuarios</h3>
+                            <button class="btn-details" onclick="openModal('modal-tutatu')">Ver Caso de Estudio</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 4: Gloud VR -->
+                <div class="project-card" data-category="uxui">
+                    <div class="project-img-wrapper">
+                        <img src="images/gloud-vr.webp" alt="Gloud VR Interface" loading="lazy">
+                        <div class="project-overlay">
+                            <span class="project-tag">UX/UI • Realidad Virtual</span>
+                            <h3>Gloud VR Platform UI & Onboarding</h3>
+                            <button class="btn-details" onclick="openModal('modal-gloud')">Ver Caso de Estudio</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 5: Motion Graphics / Vimeo Reel -->
+                <div class="project-card" data-category="motion">
+                    <div class="project-video-wrapper">
+                        <iframe src="https://player.vimeo.com/video/placeholder" width="100%" height="100%" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                    </div>
+                    <div class="project-info-bar">
+                        <span class="project-tag">Motion Graphics</span>
+                        <h3>Showreel & Animaciones de Marca</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiencia Laboral Section -->
+    <section id="experiencia" class="experience section">
+        <div class="container">
+            <h2 class="section-title">Experiencia Laboral</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">03/2019 - Presente[cite: 6]</div>
+                    <div class="timeline-content">
+                        <h3>Diseñador UX/UI (Product Artist)</h3>
+                        <h4>Etermax, Argentina[cite: 6]</h4>
+                        <p>Responsable del armado de wireframes, prototipos interactivos y optimización de assets para integración en Unity y Flutter en productos como Trivia Crack, Trivia Deluxe y apps internas de gestión de desempeño[cite: 6].</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">12/2017 - 2019[cite: 6]</div>
+                    <div class="timeline-content">
+                        <h3>Diseñador Gráfico Senior</h3>
+                        <h4>Mil Grados, Argentina[cite: 6]</h4>
+                        <p>Desarrollo de piezas gráficas para puntos de venta, activaciones y ambientaciones de lanzamientos de videojuegos para marcas como PlayStation (God of War, Spider-Man) y Nintendo[cite: 6].</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">11/2015 - 12/2017[cite: 6]</div>
+                    <div class="timeline-content">
+                        <h3>Diseñador Gráfico Senior</h3>
+                        <h4>El Huevo y la Gallina, Argentina[cite: 6]</h4>
+                        <p>Intervención en procesos de comunicación integral, campañas digitales (Allianz World Run, Juegos Olímpicos Río 2016) y diseño web corporativo[cite: 6].</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">04/2012 - 11/2015[cite: 6]</div>
+                    <div class="timeline-content">
+                        <h3>Director de Arte Junior</h3>
+                        <h4>The Blue Box, Argentina[cite: 6]</h4>
+                        <p>Coordinación y diseño de piezas editoriales, identidad gráfica para videos institucionales, maquetación de sitios web y campañas para Netshoes, Molinos Río de la Plata y Havaianas[cite: 6].</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto Section -->
+    <section id="contacto" class="contact section">
+        <div class="container">
+            <h2 class="section-title">Contacto</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>¿Charlamos sobre tu próximo proyecto?</h3>
+                    <p>Estoy disponible para nuevos desafíos en diseño UX/UI, Motion Graphics o consultoría creativa.</p>
+                    <ul class="contact-details">
+                        <li><strong>Email:</strong> <a href="mailto:lucaslyo89@gmail.com">lucaslyo89@gmail.com</a>[cite: 6]</li>
+                        <li><strong>Teléfono:</strong> +54 9 11 6829-0001[cite: 6]</li>
+                        <li><strong>Ubicación:</strong> San Telmo, CABA, Argentina[cite: 6]</li>
+                    </ul>
+                </div>
+                <form class="contact-form" id="contactForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Nombre</label>
+                        <input type="text" id="name" required placeholder="Tu nombre">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required placeholder="tucorreo@ejemplo.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensaje</label>
+                        <textarea id="message" rows="5" required placeholder="Cuéntame sobre tu proyecto..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+                    <p id="formStatus" class="form-status"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <p>&copy; 2026 Lucas Gastón Benítez. Todos los derechos reservados.</p>
+            <div class="footer-social">
+                <a href="https://www.behance.net/lucaslyo" target="_blank" rel="noopener">Behance</a>
+                <a href="https://www.linkedin.com/in/lucasbenitez/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://vimeo.com/lucaslyo" target="_blank" rel="noopener">Vimeo</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modales para Casos de Estudio -->
+    <div id="modal-trivia" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal-trivia')">&times;</span>
+            <h2>Trivia Crack - Etermax</h2>
+            <p><strong>Rol:</strong> Diseñador UX/UI & Product Artist[cite: 6]</p>
+            <p>Adaptación de la experiencia de trivia a la plataforma YouTube Playables e interfaces mobile de alto rendimiento. Creación de flujos de usuario, diseño de pantallas de preguntas, integración de racha de respuestas y sistemas de diseño adaptados[cite: 6].</p>
+        </div>
+    </div>
+
+    <div id="modal-mp" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal-mp')">&times;</span>
+            <h2>Mercado Pago POS</h2>
+            <p><strong>Rol:</strong> Diseñador UX/UI</p>
+            <p>Diseño de flujos de cobro mobile (Android / iOS) conectados por Bluetooth a lectores de tarjetas. Definición de UI kits, pantallas de transacciones, visualización de saldos y hand-off completo para equipos de desarrollo[cite: 6].</p>
+        </div>
+    </div>
+
+    <div id="modal-tutatu" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal-tutatu')">&times;</span>
+            <h2>Tutatú - App de Tatuajes</h2>
+            <p><strong>Rol:</strong> Diseñador UX/UI Lead</p>
+            <p>Plataforma mobile orientada a conectar usuarios con tatuadores ideales mediante filtros avanzados de estilo (minimalista, handpoked, tradicional), visualización en zona corporal seleccionada y pasarela de presupuestos[cite: 6].</p>
+        </div>
+    </div>
+
+    <div id="modal-gloud" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal-gloud')">&times;</span>
+            <h2>Gloud VR</h2>
+            <p><strong>Rol:</strong> Diseñador UX/UI & Motion</p>
+            <p>Diseño de interfaces inmersivas y launcher de videojuegos en realidad virtual. Estructuración del onboarding, configuración de hardware, visor, mandos y catálogos interactivos[cite: 6].</p>
+        </div>
+    </div>
+
+    <!-- Script JS -->
+    <script src="js/main.js"></script>
+</body>
+</html>
