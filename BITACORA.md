@@ -16,8 +16,16 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 - Se creó `.gitignore`. Excluye `materiales/`, las fuentes `design-system/fonts/Abolition-*.otf` y archivos de sistema (`.DS_Store`, `._*`, `Thumbs.db`).
 - Se agregaron al staging 37 archivos: `.gitignore`, `BRIEF.md`, `BITACORA.md` y `design-system/` (Rajdhani sí, por ser OFL). **Sin commit.**
 
+- Commit `fe321bf` en la rama `brief-design-system`, a pedido de Lucas. Todavía no se pusheó.
+
+- Se mergeó `brief-design-system` a `main` (fast-forward) y se pusheó a GitHub (`lucaslyo89/mi-web`), a pedido de Lucas, para conectar el proyecto de claude.ai.
+- Flujo acordado:
+  - El chat de claude.ai (Project) se usa para pensar, escribir y revisar referencias.
+  - Claude Code aplica los cambios en el repo.
+  - El repo es la fuente de verdad.
+
 **Pendiente**
-- El commit, cuando Lucas lo pida.
+- Crear el Project en claude.ai y conectar el repo o cargar los archivos.
 - Si se verifica la licencia web de Abolition, sacarla del `.gitignore`.
 
 ---
