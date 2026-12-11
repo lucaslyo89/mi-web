@@ -10,6 +10,21 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-11 (noche, 4) — Carpeta vinculada al chat
+
+**Hecho**
+- Lucas vinculó la carpeta completa `web_lucaslyo` al Project de claude.ai. El chat lee los archivos locales en vivo, sin pasar por GitHub ni tocar Sync.
+
+**Decisiones**
+- Un archivo lo edita una sola parte a la vez (chat o Claude Code).
+- Git (commit y push) lo maneja solo Claude Code, cuando Lucas pide "subí los cambios".
+- **Prueba confirmada:** el chat escribe directo en la carpeta (agregó una línea de prueba en `BITACORA.md`, que después se borró). `avances/` deja de ser necesaria.
+
+**Pendiente**
+- Nada de este punto.
+
+---
+
 ## 2026-12-11 (noche, 3) — Sincronización chat → repo (Claude Code)
 
 **Hecho**
