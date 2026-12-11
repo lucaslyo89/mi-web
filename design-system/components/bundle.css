@@ -45,9 +45,9 @@
 /* ---------- SectionHeader ---------- */
 .ll-section-header { display: grid; gap: var(--space-3); }
 .ll-section-header__eyebrow { display: flex; align-items: center; gap: var(--space-3); color: var(--accent-text); font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
-.ll-section-header__index { font-family: var(--font-display); font-size: 24px; letter-spacing: 0.02em; }
+.ll-section-header__index { font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: 0.02em; }
 .ll-section-header__rule { width: 48px; height: var(--hairline); background: currentColor; transform: skewY(var(--angle-brand)); }
-.ll-section-header__title { margin: 0; font-family: var(--font-display); font-size: 80px; line-height: 0.92; font-weight: 400; letter-spacing: 0.01em; text-transform: uppercase; color: var(--text); }
+.ll-section-header__title { margin: 0; font-family: var(--font-display); font-size: 80px; line-height: 0.92; font-weight: 800; letter-spacing: 0.01em; text-transform: uppercase; color: var(--text); }
 .ll-section-header__lead { margin: 0; max-width: var(--measure); color: var(--text-muted); font-size: 21px; line-height: 32px; }
 
 /* ---------- ProjectCard ---------- */
@@ -58,14 +58,14 @@
 .ll-card:hover .ll-card__media img { transform: scale(1.04); }
 .ll-card__body { display: grid; gap: var(--space-2); padding: var(--space-4) var(--space-6) var(--space-6); }
 .ll-card__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.ll-card__title { margin: 0; font-family: var(--font-display); font-size: 40px; line-height: 1; font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; }
+.ll-card__title { margin: 0; font-family: var(--font-display); font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; }
 .ll-card__meta { margin: 0; color: var(--text-muted); font-size: 16px; line-height: 24px; }
 .ll-card__cta { color: var(--accent-text); font-weight: 700; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; }
 
 /* ---------- StatBadge ---------- */
 .ll-stat { display: grid; gap: var(--space-1); padding-left: var(--space-4); border-left: 0; position: relative; }
 .ll-stat::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 4px; background: var(--action); transform: skewX(var(--angle-brand)); }
-.ll-stat__value { font-family: var(--font-display); font-size: 56px; line-height: 0.95; letter-spacing: 0.01em; color: var(--text); }
+.ll-stat__value { font-family: var(--font-display); font-weight: 800; font-size: 56px; line-height: 0.95; letter-spacing: 0.01em; color: var(--text); }
 .ll-stat__label { font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); }
 
 /* ---------- TimelineItem ---------- */
@@ -81,7 +81,7 @@
 .ll-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); padding: var(--space-4) var(--space-8); background: var(--bg); border-bottom: var(--hairline) solid var(--border); }
 .ll-nav__brand { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--text); text-decoration: none; }
 .ll-nav__brand img { height: 32px; width: auto; display: block; }
-.ll-nav__wordmark { font-family: var(--font-display); font-size: 24px; letter-spacing: 0.32em; }
+.ll-nav__wordmark { font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: 0.32em; }
 .ll-nav__links { display: flex; gap: var(--space-6); align-items: center; }
 .ll-nav__link { color: var(--text-muted); text-decoration: none; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; padding: var(--space-2) 0; border-bottom: 2px solid transparent; transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out); }
 .ll-nav__link:hover { color: var(--text); }

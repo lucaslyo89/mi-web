@@ -193,7 +193,7 @@ El portfolio de **Lucas Gastón Benítez (Lucaslyo)** tiene que posicionarlo com
   - Verde: #45BB89, #92D3C1.
   - Naranja: #DC5200, #F4A44F.
 - **Reparto del color:** el naranja es la acción (CTA) y se reserva para lo importante; el verde marca UX y producto.
-- **Tipografías:** Abolition (display, en mayúsculas) y Rajdhani (texto, 18px como mínimo en párrafos). Inter se elimina del sitio.
+- **Tipografías:** Big Shoulders Display (display, en mayúsculas, peso 800) y Rajdhani (texto, 18px como mínimo en párrafos). Inter se elimina del sitio.
 - **Motivo:** la diagonal a 60° del isotipo, en cortes de tarjeta, botones, bandas y transiciones.
 - **Inconsistencias detectadas:**
   - Los `.ai` traen otros naranjas como swatches (#F76500 y #F47E33). Se usan los de la guía impresa. `[PENDIENTE: confirmar]`
@@ -204,7 +204,7 @@ El portfolio de **Lucas Gastón Benítez (Lucaslyo)** tiene que posicionarlo com
 2. Cada referencia se anota en la tabla de abajo con lo que se toma y lo que no.
 3. Lo que se adopta se cambia **primero en `design-system/`** (tokens, README y componentes) y después se sincroniza la vista del artifact.
 4. Cada cambio queda registrado en `BITACORA.md`.
-5. Regla: una referencia aporta decisiones (ritmo, jerarquía, interacción), no se copia. La identidad sigue siendo la de la guía: paleta, Abolition/Rajdhani y la diagonal.
+5. Regla: una referencia aporta decisiones (ritmo, jerarquía, interacción), no se copia. La identidad sigue siendo la de la guía: paleta, Big Shoulders Display/Rajdhani y la diagonal.
 
 | # | Referencia | Qué tomar | Qué no | Cambio en el DS |
 |---|---|---|---|---|
@@ -216,21 +216,21 @@ El portfolio de **Lucas Gastón Benítez (Lucaslyo)** tiene que posicionarlo com
 - **Imágenes:** en `/images/`, en WebP. Para cada caso: portada 16:10 de 1600px y galería.
 - **Tipografías:**
   - Rajdhani tiene licencia OFL: se puede autoalojar.
-  - **Abolition:** `[PENDIENTE]` verificar que la licencia permita uso web (webfont).
+  - **Big Shoulders Display:** licencia OFL, variable (100–900). Se autoaloja en `fonts/BigShouldersDisplay-Variable.woff2` (subset latino). Abolition se eliminó por licencia.
 - **Logos:** falta exportar un SVG del isotipo y del wordmark desde `Logo Final - Grilla - Colores.ai`.
 - **Repo:** `materiales/` (1,1 GB, con PSD y stock con licencia) **no se sube**. Hay que agregarlo a `.gitignore`. `[PENDIENTE: aprobación]`
 - **Hosting y formulario:** `[PENDIENTE]`
 - **SEO:** Open Graph con la portada de marca, favicon con el isotipo y `title` "Lucas Benítez — Product & Game Designer".
 
-## 12. Preguntas abiertas (respuestas cortas)
+## 12. Preguntas abiertas (respondidas el 2026-12-11, detalle en BITACORA.md)
 
-1. ¿Seguís en etermax? ¿Hay NDA sobre la app interna y Gestión del Desempeño?
-2. ¿Mercado Pago POS fue trabajo real o caso de curso?
-3. ¿Tutatú, en qué contexto y con qué rol?
-4. ¿Gloud VR existe? Si no, lo saco.
-5. ¿Tenés alguna métrica de CrackMe o Trivia Crack en YouTube, aunque sea aproximada o cualitativa?
-6. ~~¿Qué titular de rol elegís?~~ Respondida: Product & Game Designer.
-7. ¿Modalidad buscada: remoto, híbrido o relocation? ¿Mercado local o exterior?
-8. ¿La licencia de Abolition cubre uso web?
-9. ¿Qué proyecto propio de game design hacemos? (sección 5)
-10. ¿Tenés fotos del material de PlayStation y Nintendo de Mil Grados?
+1. ~~etermax y NDA~~: se fue en abril de 2024. Gestión del Desempeño (RR. HH.) se muestra anonimizado.
+2. ~~Mercado Pago POS~~: proyecto real para el cliente, trabajo puntual.
+3. ~~Tutatú~~: proyecto de curso en Digital House, rol UX/UI.
+4. ~~Gloud VR~~: proyecto real, se mantiene.
+5. ~~Métricas~~: no hay. El impacto se cuenta de forma cualitativa.
+6. ~~Titular de rol~~: Product & Game Designer.
+7. ~~Modalidad~~: no se aclara en la web. La prioridad es el contacto (CTA visible).
+8. ~~Abolition~~: se elimina y se reemplaza por Big Shoulders Display (OFL).
+9. ~~Proyecto propio~~: Lucas tiene proyectos propios de game design y los va a subir.
+10. ~~Fotos de PlayStation y Nintendo~~: Lucas las sube de a poco, después de planificar.

@@ -70,11 +70,11 @@ Pedí siempre los colores por **rol**, no por valor crudo.
 
 | Familia | Uso |
 |---|---|
-| **Abolition** (`font-display`) | Display condensado. Solo para `display-xl`, `display-l`, `display-m` y `display-s`, siempre en mayúsculas. La Round es la de la guía; **Abolition Sharp** (`font-display-sharp`) es alternativa para piezas más agresivas de gaming. |
+| **Big Shoulders Display** (`font-display`) | Display condensado, variable (100–900), licencia OFL: se autoaloja. Solo para `display-xl`, `display-l`, `display-m` y `display-s`, siempre en mayúsculas y en peso **800**. Para piezas más agresivas de gaming, 900. Reemplaza a Abolition, que se eliminó por licencia. |
 | **Rajdhani** (`font-text`) | Todo lo demás: subtítulos, párrafos, UI, labels. Pesos 300 a 700. |
 
 **Escala**
-- **Display:** `display-xl` 120, `display-l` 80, `display-m` 56, `display-s` 40.
+- **Display:** `display-xl` 120, `display-l` 80, `display-m` 56, `display-s` 40, todos en peso 800.
 - **Texto:**
   - `h3` 28/700
   - `h4` 22/600

@@ -1,8 +1,5 @@
 /* Lucaslyo — generated from tokens.json */
-@font-face { font-family: "Abolition"; src: url("fonts/Abolition-Round.otf"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Abolition"; src: url("fonts/Abolition-RoundOblique.otf"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Abolition Sharp"; src: url("fonts/Abolition-Sharp.otf"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Abolition Sharp"; src: url("fonts/Abolition-SharpOblique.otf"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Big Shoulders Display"; src: url("fonts/BigShouldersDisplay-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "Rajdhani"; src: url("fonts/Rajdhani-Light.ttf"); font-weight: 300; font-style: normal; font-display: swap; }
 @font-face { font-family: "Rajdhani"; src: url("fonts/Rajdhani-Regular.ttf"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Rajdhani"; src: url("fonts/Rajdhani-Medium.ttf"); font-weight: 500; font-style: normal; font-display: swap; }
@@ -85,14 +82,13 @@
   --container-max: 1240px;
   --measure: 68ch;
   --hairline: 1px;
-  --font-display: "Abolition", "Rajdhani", Impact, sans-serif;
-  --font-display-sharp: "Abolition Sharp", "Abolition", Impact, sans-serif;
+  --font-display: "Big Shoulders Display", "Rajdhani", Impact, sans-serif;
   --font-text: "Rajdhani", system-ui, sans-serif;
 }
-.display-xl { font-family: var(--font-display); font-size: 120px; line-height: 0.9; font-weight: 400; letter-spacing: 0.01em; }
-.display-l { font-family: var(--font-display); font-size: 80px; line-height: 0.92; font-weight: 400; letter-spacing: 0.01em; }
-.display-m { font-family: var(--font-display); font-size: 56px; line-height: 0.95; font-weight: 400; letter-spacing: 0.01em; }
-.display-s { font-family: var(--font-display); font-size: 40px; line-height: 1; font-weight: 400; letter-spacing: 0.02em; }
+.display-xl { font-family: var(--font-display); font-size: 120px; line-height: 0.9; font-weight: 800; letter-spacing: 0.01em; }
+.display-l { font-family: var(--font-display); font-size: 80px; line-height: 0.92; font-weight: 800; letter-spacing: 0.01em; }
+.display-m { font-family: var(--font-display); font-size: 56px; line-height: 0.95; font-weight: 800; letter-spacing: 0.01em; }
+.display-s { font-family: var(--font-display); font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: 0.02em; }
 .h3 { font-family: var(--font-text); font-size: 28px; line-height: 32px; font-weight: 700; }
 .h4 { font-family: var(--font-text); font-size: 22px; line-height: 28px; font-weight: 600; }
 .body-l { font-family: var(--font-text); font-size: 21px; line-height: 32px; font-weight: 500; }

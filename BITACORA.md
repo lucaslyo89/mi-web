@@ -10,6 +10,98 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-11 (noche, 3) — Sincronización chat → repo (Claude Code)
+
+**Hecho**
+- Se volcaron al repo los avances de la carpeta `avances/` (trabajados en el chat de claude.ai):
+  - `BRIEF.md` y `BITACORA.md` reemplazados por sus versiones nuevas.
+  - `PLAN-CONTENIDO.md` guardado en `plan/PLAN-CONTENIDO.md`.
+- Se aplicó en `design-system/` el pendiente del cambio de tipografía, copiado del artifact:
+  - Archivos: `tokens.json`, `tokens.css`, `README.md`, `bundle.css`, la portada y `design-system.json`.
+  - Fuente nueva: `fonts/BigShouldersDisplay-Variable.woff2` con su licencia OFL.
+- Se borraron las copias locales de `Abolition-*.otf` en `design-system/fonts/`. Los originales siguen en `materiales/`.
+- `.gitignore`: se sacó la regla de Abolition (ya no hace falta) y se agregó `avances/` como bandeja de entrada, para no duplicar archivos en el repo.
+- Commit y push a `main`.
+
+**Decisiones**
+- Flujo de sincronización: el chat deja los archivos en `avances/`, Claude Code los compara, los vuelca al repo, commitea y pushea. Después hay que tocar Sync en el Project de claude.ai.
+
+**Pendiente**
+- Las respuestas a la sección 8 de `plan/PLAN-CONTENIDO.md` y el lote 1 de material.
+- Validar los `[SUPUESTO]` del plan (correcciones del hero y las stats en la sección 7). Todavía no se aplicaron al brief.
+
+**Archivos**
+- `BRIEF.md`, `BITACORA.md`, `plan/PLAN-CONTENIDO.md`, `design-system/`, `.gitignore`
+
+---
+
+## 2026-12-11 (noche, 2) — Plan de contenido
+
+**Hecho**
+- Se armó `plan/PLAN-CONTENIDO.md`: estructura del sitio, orden de casos, material faltante por caso y lista de subida por lotes.
+
+**Decisiones (propuestas, a validar)**
+- Home con 6 destacados: CrackMe, proyecto propio de game design, Mil Grados (PlayStation/Nintendo), Trivia Crack en YouTube, Gloud VR, Mercado Pago POS.
+- "Más proyectos": herramientas internas etermax (App social + Gestión del Desempeño fusionados, anonimizado), Tutatú (curso), branding, reel.
+- Dos formatos de caso: completo y visual.
+- Botón Contacto fijo en la nav; CTA de contacto al final de cada caso.
+- Corregir el hero: etermax en pasado (2019-2024), stat "7 años en videojuegos" en vez de "+7 en etermax".
+
+**Pendiente**
+- Respuestas de Lucas (cantidad de proyectos propios, qué es Gloud VR, fusión de casos, reel).
+- Lote 1 de material.
+
+**Archivos**
+- `plan/PLAN-CONTENIDO.md` (nuevo), `BITACORA.md`
+
+---
+
+## 2026-12-11 (noche) — Tipografía display: Big Shoulders Display
+
+**Hecho**
+- Se reemplazó Abolition por **Big Shoulders Display** en el artifact del design system: tokens (`tokens.json` y `tokens.css`), README, `bundle.css` y la portada.
+- Se subió la fuente variable autoalojada (`fonts/BigShouldersDisplay-Variable.woff2`, subset latino, cubre español) y su licencia (`fonts/OFL-BigShouldersDisplay.txt`).
+- Se borraron los cuatro `Abolition-*.otf` del artifact.
+
+**Decisiones**
+- Los estilos `display-*` pasan de peso 400 a **800**, el que más se parece al negro condensado de Abolition. Tamaños, interlineado y tracking quedan igual.
+- Se elimina el token `font-display-sharp` (Abolition Sharp). Para piezas más agresivas de gaming se usa la misma familia en peso 900.
+
+**Pendiente**
+- Aplicar el mismo cambio en `design-system/` del repo `lucaslyo89/mi-web` (no está conectado a este proyecto): copiar tokens, README, `bundle.css` y la fuente desde el artifact, borrar `Abolition-*.otf` y sacarlos del `.gitignore`.
+- Revisar en pantalla el hero y los títulos de sección; si el bloque queda muy apretado, subir el tracking de `display-xl` a 0.02em.
+
+**Archivos**
+- Artifact del DS, `BITACORA.md`, `BRIEF.md` (secciones 10 y 11)
+
+---
+
+## 2026-12-11 (noche) — Respuestas a las preguntas abiertas del brief
+
+**Hecho**
+- Se respondieron las preguntas de la sección 12 de `BRIEF.md`.
+
+**Decisiones**
+- **etermax:** trabajó ahí hasta abril de 2024, así que va en pasado. Gestión del Desempeño fue un proyecto interno para RR. HH. Se muestra **anonimizado** (wireframes y flujos sin datos reales).
+- **Métricas:** no hay datos de CrackMe ni del canal de YouTube de Trivia Crack. Los casos cuentan el impacto de forma cualitativa: problema, intervención y cambio.
+- **Mercado Pago POS:** fue un proyecto real para el cliente, un trabajo puntual. Va como caso real.
+- **Tutatú:** proyecto de formación en Digital House, con rol de UX/UI. Se etiqueta como proyecto de curso.
+- **Gloud VR:** es un proyecto real y se mantiene.
+- **Modalidad:** no se aclara en la web. Lo prioritario es que lo contacten, así que va un CTA de contacto visible en el hero y al final de cada caso.
+- **Abolition:** se elimina y se reemplaza por **Big Shoulders Display** (Google Fonts, OFL, variable), que se puede autoalojar. Se eligió entre Anton, Big Shoulders Display y Bebas Neue por su aire industrial y gamer, que conversa con Rajdhani y con la diagonal.
+- **Proyecto propio de game design:** Lucas ya tiene proyectos propios y los va a subir. Ya no hace falta crear uno de cero.
+- **Fotos de PlayStation y Nintendo (Mil Grados):** Lucas las va a subir de a poco. Antes se planifica todo.
+
+**Pendiente**
+- ~~Cambiar la tipografía display en el artifact del DS~~ (hecho, ver entrada de arriba). Falta en `design-system/` del repo.
+- Planificar el contenido completo: casos, orden y qué material falta de cada uno.
+- Recibir los proyectos de game design y el material de Mil Grados.
+
+**Archivos**
+- `BITACORA.md`, `BRIEF.md` (sección 12 marcada como respondida)
+
+---
+
 ## 2026-12-11 (cierre) — .gitignore y staging
 
 **Hecho**

@@ -1,8 +1,8 @@
 # Insumos de trabajo (1,1 GB, PSD/AI y fotos de stock con licencia de terceros)
 materiales/
 
-# Tipografía Abolition: licencia comercial pendiente de verificar para distribución
-design-system/fonts/Abolition-*.otf
+# Bandeja de entrada de avances desde el chat de claude.ai (se vuelca a los archivos del repo)
+avances/
 
 # Sistema
 .DS_Store
