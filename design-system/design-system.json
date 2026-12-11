@@ -1,0 +1,49 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": { "v": 1, "at": "2026-12-11T19:30:00Z" },
+  "title": "Lucaslyo",
+  "namespace": "Lucaslyo",
+  "libraries": [],
+  "sections": {},
+  "groups": ["Logos", "Arte de marca", "Referencias"],
+  "assetGroups": {
+    "Logos": {
+      "name": "Logos",
+      "tile": "l",
+      "order": ["lucaslyo-horizontal.png", "lucaslyo-cuadrado.png", "isotipo-negativo-navy.png", "perfil-redes.jpg", "perfil-redes-naranja.jpg"],
+      "files": {
+        "lucaslyo-horizontal.png": { "name": "lucaslyo-horizontal.png", "blob": "791d10375ceee27ef3e08e20e6b05689", "size": 32681, "type": "image/png" },
+        "lucaslyo-cuadrado.png": { "name": "lucaslyo-cuadrado.png", "blob": "5f0572b4fd527e418fea575b3cb5a366", "size": 149567, "type": "image/png" },
+        "isotipo-negativo-navy.png": { "name": "isotipo-negativo-navy.png", "blob": "20e378cb3f78ca1adb0ed5904dcea405", "size": 59847, "type": "image/png" },
+        "perfil-redes.jpg": { "name": "perfil-redes.jpg", "blob": "4857eeb4385d60c3149ce1097dc05152", "size": 481096, "type": "image/jpeg" },
+        "perfil-redes-naranja.jpg": { "name": "perfil-redes-naranja.jpg", "blob": "7c527dc4dace7857a10aee5bce869733", "size": 468342, "type": "image/jpeg" }
+      }
+    },
+    "Arte de marca": {
+      "name": "Arte de marca",
+      "tile": "l",
+      "order": ["portada-1.jpg", "portada-2.jpg", "portada-4.jpg", "posteo-1.jpg", "posteo-2.jpg", "posteo-3.jpg", "posteo-4.jpg"],
+      "files": {
+        "portada-1.jpg": { "name": "portada-1.jpg", "blob": "800d43334dcbc561d1ccfe01a109ca10", "size": 1131040, "type": "image/jpeg" },
+        "portada-2.jpg": { "name": "portada-2.jpg", "blob": "957f074255a75e30971f4f8f43854282", "size": 689818, "type": "image/jpeg" },
+        "portada-4.jpg": { "name": "portada-4.jpg", "blob": "4e52ac01d735e5d831557855265b6dd3", "size": 1945561, "type": "image/jpeg" },
+        "posteo-1.jpg": { "name": "posteo-1.jpg", "blob": "30a998981c1eba8c51345a644ca25a57", "size": 1624683, "type": "image/jpeg" },
+        "posteo-2.jpg": { "name": "posteo-2.jpg", "blob": "65475b053dc9c957dd4bb1fc47e0f267", "size": 544829, "type": "image/jpeg" },
+        "posteo-3.jpg": { "name": "posteo-3.jpg", "blob": "2baec85dab91b0fa8d3cdb7aa027d538", "size": 1296176, "type": "image/jpeg" },
+        "posteo-4.jpg": { "name": "posteo-4.jpg", "blob": "a9c50cc9d86f1546c3d3a58a28b321b2", "size": 1440420, "type": "image/jpeg" }
+      }
+    },
+    "Referencias": {
+      "name": "Referencias",
+      "tile": "m",
+      "order": ["guia-de-estilo.pdf"],
+      "files": {
+        "guia-de-estilo.pdf": { "name": "guia-de-estilo.pdf", "blob": "daec7ec3ff8704551490a021ed9c7a4e", "size": 626262, "type": "application/pdf" }
+      }
+    }
+  },
+  "blobs": {},
+  "docs": { "readme": "project/README.md", "sections": [] },
+  "lastChange": { "by": "Lucas Gastón Benítez", "at": "2026-12-11T19:30:00Z", "via": "Claude Code", "note": "Primera versión desde la guía de estilo, logos, tipografías y arte de redes." }
+}

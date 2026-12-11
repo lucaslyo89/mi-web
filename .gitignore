@@ -1,0 +1,10 @@
+# Insumos de trabajo (1,1 GB, PSD/AI y fotos de stock con licencia de terceros)
+materiales/
+
+# Tipografía Abolition: licencia comercial pendiente de verificar para distribución
+design-system/fonts/Abolition-*.otf
+
+# Sistema
+.DS_Store
+._*
+Thumbs.db

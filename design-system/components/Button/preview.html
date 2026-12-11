@@ -1,0 +1,8 @@
+<!-- @dsCard group="Acciones" height=150 subtitle="Primario, secundario, ghost y deshabilitado" -->
+<div class="ll-root" style="padding:24px;display:flex;flex-wrap:wrap;gap:24px;align-items:center">
+  <a class="ll-btn ll-btn--primary" href="#">Ver proyectos <span class="ll-btn__arrow" aria-hidden="true">→</span></a>
+  <button class="ll-btn ll-btn--secondary" type="button">Descargar CV</button>
+  <a class="ll-btn ll-btn--ghost" href="#">Ver caso completo <span class="ll-btn__arrow" aria-hidden="true">→</span></a>
+  <button class="ll-btn ll-btn--primary" type="button" disabled>Enviando…</button>
+</div>
+<script>document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));</script>

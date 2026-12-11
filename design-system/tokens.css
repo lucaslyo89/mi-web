@@ -1,0 +1,103 @@
+/* Lucaslyo — generated from tokens.json */
+@font-face { font-family: "Abolition"; src: url("fonts/Abolition-Round.otf"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Abolition"; src: url("fonts/Abolition-RoundOblique.otf"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Abolition Sharp"; src: url("fonts/Abolition-Sharp.otf"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Abolition Sharp"; src: url("fonts/Abolition-SharpOblique.otf"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Rajdhani"; src: url("fonts/Rajdhani-Light.ttf"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Rajdhani"; src: url("fonts/Rajdhani-Regular.ttf"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Rajdhani"; src: url("fonts/Rajdhani-Medium.ttf"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Rajdhani"; src: url("fonts/Rajdhani-SemiBold.ttf"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Rajdhani"; src: url("fonts/Rajdhani-Bold.ttf"); font-weight: 700; font-style: normal; font-display: swap; }
+:root, [data-theme="dark"] {
+  --navy-950: #001a33;
+  --navy-900: #002951;
+  --navy-800: #003c68;
+  --blue-600: #0175a4;
+  --green-500: #45bb89;
+  --mint-300: #92d3c1;
+  --orange-600: #dc5200;
+  --orange-300: #f4a44f;
+  --orange-700: #b84400;
+  --black: #231f20;
+  --gray-900: #414042;
+  --gray-800: #58595b;
+  --gray-700: #6d6e71;
+  --gray-400: #a7a9ac;
+  --gray-300: #bcbec0;
+  --gray-200: #d1d3d4;
+  --gray-100: #e6e7e8;
+  --gray-50: #f1f2f2;
+  --white: #ffffff;
+  --bg: var(--navy-950);
+  --surface: var(--navy-900);
+  --surface-raised: var(--navy-800);
+  --border: var(--navy-800);
+  --text: var(--white);
+  --text-muted: var(--gray-300);
+  --action: var(--orange-600);
+  --action-hover: var(--orange-700);
+  --on-action: var(--white);
+  --accent-text: var(--orange-300);
+  --brand: var(--blue-600);
+  --highlight: var(--green-500);
+  --on-highlight: var(--navy-950);
+  --focus: var(--orange-300);
+  --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --shadow-action: 0 8px 24px rgba(220, 82, 0, 0.35);
+}
+[data-theme="light"] {
+  --bg: var(--gray-50);
+  --surface: var(--white);
+  --surface-raised: var(--gray-100);
+  --border: var(--gray-200);
+  --text: var(--navy-900);
+  --text-muted: var(--gray-800);
+  --accent-text: var(--orange-700);
+  --brand: var(--navy-800);
+  --focus: var(--blue-600);
+  --shadow-card: 0 10px 28px rgba(0, 41, 81, 0.14);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --radius-0: 0;
+  --radius-sm: 2px;
+  --radius-pill: 999px;
+  --gradient-navy: linear-gradient(90deg, #002951 0%, #0175a4 100%);
+  --gradient-green: linear-gradient(90deg, #45bb89 0%, #92d3c1 100%);
+  --gradient-orange: linear-gradient(90deg, #dc5200 0%, #f4a44f 100%);
+  --gradient-navy-green: linear-gradient(90deg, #003c68 0%, #45bb89 100%);
+  --gradient-navy-orange: linear-gradient(90deg, #003c68 0%, #dc5200 100%);
+  --angle-brand: -30deg;
+  --duration-fast: 120ms;
+  --duration-base: 240ms;
+  --duration-slow: 480ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --container-max: 1240px;
+  --measure: 68ch;
+  --hairline: 1px;
+  --font-display: "Abolition", "Rajdhani", Impact, sans-serif;
+  --font-display-sharp: "Abolition Sharp", "Abolition", Impact, sans-serif;
+  --font-text: "Rajdhani", system-ui, sans-serif;
+}
+.display-xl { font-family: var(--font-display); font-size: 120px; line-height: 0.9; font-weight: 400; letter-spacing: 0.01em; }
+.display-l { font-family: var(--font-display); font-size: 80px; line-height: 0.92; font-weight: 400; letter-spacing: 0.01em; }
+.display-m { font-family: var(--font-display); font-size: 56px; line-height: 0.95; font-weight: 400; letter-spacing: 0.01em; }
+.display-s { font-family: var(--font-display); font-size: 40px; line-height: 1; font-weight: 400; letter-spacing: 0.02em; }
+.h3 { font-family: var(--font-text); font-size: 28px; line-height: 32px; font-weight: 700; }
+.h4 { font-family: var(--font-text); font-size: 22px; line-height: 28px; font-weight: 600; }
+.body-l { font-family: var(--font-text); font-size: 21px; line-height: 32px; font-weight: 500; }
+.body { font-family: var(--font-text); font-size: 18px; line-height: 28px; font-weight: 500; }
+.body-s { font-family: var(--font-text); font-size: 16px; line-height: 24px; font-weight: 500; }
+.label { font-family: var(--font-text); font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.18em; }
+.button { font-family: var(--font-text); font-size: 19px; line-height: 24px; font-weight: 700; letter-spacing: 0.06em; }
+.caption { font-family: var(--font-text); font-size: 14px; line-height: 20px; font-weight: 500; }

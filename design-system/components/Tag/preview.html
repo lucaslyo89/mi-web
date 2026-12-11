@@ -1,0 +1,17 @@
+<!-- @dsCard group="Acciones" height=140 subtitle="Filtros y etiquetas de disciplina" -->
+<div class="ll-root" style="padding:24px;display:grid;gap:16px">
+  <div role="group" aria-label="Filtrar proyectos" style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="ll-tag" aria-pressed="true" type="button">Todo</button>
+    <button class="ll-tag" aria-pressed="false" type="button">Game design</button>
+    <button class="ll-tag" aria-pressed="false" type="button">UX/UI</button>
+    <button class="ll-tag" aria-pressed="false" type="button">Motion</button>
+    <button class="ll-tag" aria-pressed="false" type="button">Dirección de arte</button>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <span class="ll-tag ll-tag--static ll-tag--game">Game design</span>
+    <span class="ll-tag ll-tag--static ll-tag--ux">UX/UI</span>
+    <span class="ll-tag ll-tag--static ll-tag--motion">Motion</span>
+    <span class="ll-tag ll-tag--static">Branding</span>
+  </div>
+</div>
+<script>const g=document.querySelector('[role=group]');g.addEventListener('click',e=>{const b=e.target.closest('.ll-tag');if(!b)return;g.querySelectorAll('.ll-tag').forEach(x=>x.setAttribute('aria-pressed',x===b));});</script>
