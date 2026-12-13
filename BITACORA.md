@@ -10,6 +10,29 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-12 — Casos del portfolio en el repo
+
+**Hecho**
+- Se cerró en claude.ai el borrador de los casos (doc "Casos del portfolio: borrador v1").
+- Se subieron a `contenido/casos/` CrackMe, Trivia Crack en YouTube y Gloud VR, un Markdown por caso, más `contenido/README.md` con el estado y el material a juntar.
+
+**Decisiones**
+- Gloud VR fue una propuesta propia para entrar a Turner Argentina y quedó en propuesta. Va con la etiqueta "Propuesta".
+- App social y Gestión del Desempeño se unen en un solo caso: "Herramientas internas de etermax", anonimizado.
+- Se lanza sin reel; los reels de motion y más trabajos se suman después.
+- Estructura de cada caso: contexto, problema, rol, proceso, qué se mejoró y resultado. Impacto cualitativo, sin métricas.
+
+**Pendiente**
+- Caso "Herramientas internas de etermax": redactado en el doc, todavía no se sube porque el repo es público y describe productos internos de etermax. Lo decide Lucas.
+- Completar los `[falta]` y validar los `[supuesto]` de cada caso.
+- Juntar el material de `contenido/README.md`.
+- Después del merge: `git pull` en la carpeta `web_lucaslyo` para que el chat y Claude Code vean lo mismo.
+
+**Archivos**
+- `contenido/README.md`, `contenido/casos/*.md` (nuevos), `BITACORA.md`
+
+---
+
 ## 2026-12-11 (noche, 4) — Carpeta vinculada al chat
 
 **Hecho**
