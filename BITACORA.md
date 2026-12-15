@@ -20,7 +20,7 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 - `git grep` ya no encuentra menciones. Los mensajes de commit tampoco las tienen.
 
 **Pendiente**
-- Los commits anteriores (`4a8af7c` en `main`, `e9d650f` en `web-astro`) todavía conservan las versiones viejas de esos archivos en el historial. Borrarlas obliga a reescribir el historial y hacer force push. Lo decide Lucas.
+- Nada. A pedido de Lucas se limpió también `main` y se reescribió el historial de `main` y `web-astro` (`git filter-branch` + force push). Ningún commit nombra ya las referencias. Antes se guardó un respaldo completo en `referencias/respaldo-repo-2026-12-15.bundle` (solo local). Los identificadores de los commits cambiaron.
 
 ---
 
