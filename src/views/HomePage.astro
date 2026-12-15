@@ -29,8 +29,8 @@ const featured = projects.filter((p) => p.data.featured);
         <span class="rule" aria-hidden="true"></span>{t(lang, 'hero.role')} · {t(lang, 'hero.location')}
       </p>
       <h1 class="display-hero hero__name">
-        <span class="glitch" data-text="Lucas" data-hero-in>Lucas</span>
-        <span class="glitch glitch--outline" data-text="Benítez" data-hero-in>Benítez</span>
+        <span class="hero__line-mask"><span class="hero__word" data-hero-word>Lucas</span></span>
+        <span class="hero__line-mask"><span class="hero__word hero__word--outline" data-hero-word>Benítez</span></span>
       </h1>
       <div class="hero__bottom">
         <p class="body-l hero__lead" data-hero-in>{t(lang, 'hero.lead')}</p>
@@ -41,7 +41,7 @@ const featured = projects.filter((p) => p.data.featured);
       </div>
     </div>
 
-    <p class="label hero__start" aria-hidden="true"><span class="hero__caret"></span>{t(lang, 'hero.start')}</p>
+    <p class="label hero__start" aria-hidden="true"><span class="hero__scroll"></span>{t(lang, 'hero.start')}</p>
   </section>
 
   <section class="container section intro">
@@ -81,54 +81,37 @@ const featured = projects.filter((p) => p.data.featured);
       var(--bg);
   }
   .hero__art { position: absolute; inset: 0; pointer-events: none; }
-  .hero__bar { position: absolute; top: -10%; bottom: -10%; transform: skewX(var(--angle-brand)); }
-  .hero__bar--1 { left: 74%; width: 16vw; background: var(--gradient-navy-orange); opacity: 0.85; }
-  .hero__bar--2 { left: 89%; width: 2.5vw; background: var(--orange-300); }
-  .hero__bar--3 { left: 97%; width: 16vw; background: var(--brand); }
-  .hero__line { position: absolute; top: 0; bottom: 0; width: var(--hairline); background: var(--gray-400); opacity: 0.35; transform: skewX(var(--angle-brand)); }
+  .hero__bar { position: absolute; top: -10%; bottom: -10%; border-radius: var(--radius-lg); transform: skewX(var(--angle-brand)); }
+  .hero__bar--1 { left: 74%; width: 16vw; background: var(--gradient-navy-orange); opacity: 0.7; }
+  .hero__bar--2 { left: 89%; width: 2.5vw; background: var(--orange-300); opacity: 0.9; }
+  .hero__bar--3 { left: 97%; width: 16vw; background: var(--brand); opacity: 0.85; }
+  .hero__line { position: absolute; top: 0; bottom: 0; width: var(--hairline); background: var(--gray-400); opacity: 0.25; transform: skewX(var(--angle-brand)); }
 
   .hero__content { position: relative; z-index: 1; display: grid; gap: var(--space-8); }
   .hero__eyebrow { display: flex; align-items: center; gap: var(--space-3); }
-  .hero__name { display: grid; gap: 0.16em; line-height: 0.86; }
-  .hero__name > span { display: block; width: fit-content; }
-  .glitch--outline { color: transparent; -webkit-text-stroke: 2px var(--text); }
+  .hero__name { display: grid; gap: 0.2em; }
+  /* Cada línea del nombre entra desde abajo, recortada por su máscara */
+  .hero__line-mask { display: block; overflow: hidden; padding-top: 0.14em; margin-top: -0.14em; }
+  .hero__word { display: block; width: fit-content; }
+  .hero__word--outline { color: transparent; -webkit-text-stroke: 1.5px var(--text); }
   .hero__bottom { display: grid; justify-items: start; gap: var(--space-8); }
   .hero__lead { max-width: 34rem; color: var(--text-muted); }
   .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-4); }
 
   .hero__start {
     position: absolute; left: 50%; bottom: var(--space-8); transform: translateX(-50%); z-index: 1;
-    display: flex; align-items: center; gap: var(--space-2); color: var(--text);
-    animation: blink 1.2s steps(2, start) infinite;
+    display: flex; align-items: center; gap: var(--space-3); color: var(--text-muted);
   }
-  .hero__caret { width: 0; height: 0; border-left: 8px solid var(--action); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
-  @keyframes blink { to { visibility: hidden; } }
-
-  /* Glitch: dos copias desplazadas en naranja y azul */
-  .glitch { position: relative; }
-  .glitch::before, .glitch::after {
-    content: attr(data-text); position: absolute; inset: 0; pointer-events: none; opacity: 0;
-    -webkit-text-stroke: 0;
+  /* Indicador de scroll: una línea que baja en loop, suave */
+  .hero__scroll { position: relative; width: 1px; height: 32px; overflow: hidden; background: rgba(255, 255, 255, 0.15); }
+  .hero__scroll::after {
+    content: ''; position: absolute; left: 0; top: 0; width: 1px; height: 100%; background: var(--accent-text);
+    animation: scroll-hint 2.4s cubic-bezier(0.7, 0, 0.3, 1) infinite;
   }
-  .glitch::before { color: var(--action); }
-  .glitch::after { color: var(--brand); }
-  :global(.glitch-on) .glitch::before { animation: glitch-a 0.6s steps(2) 1; }
-  :global(.glitch-on) .glitch::after { animation: glitch-b 0.6s steps(2) 1; }
-  .glitch:hover::before { animation: glitch-a 0.45s steps(2) 1; }
-  .glitch:hover::after { animation: glitch-b 0.45s steps(2) 1; }
-  @keyframes glitch-a {
-    0% { opacity: 0.9; transform: translate(-6px, 2px); clip-path: inset(10% 0 60% 0); }
-    25% { transform: translate(5px, -2px); clip-path: inset(55% 0 20% 0); }
-    50% { transform: translate(-3px, 1px); clip-path: inset(30% 0 45% 0); }
-    75% { transform: translate(4px, 0); clip-path: inset(70% 0 5% 0); }
-    100% { opacity: 0; transform: none; }
-  }
-  @keyframes glitch-b {
-    0% { opacity: 0.9; transform: translate(6px, -2px); clip-path: inset(60% 0 15% 0); }
-    25% { transform: translate(-5px, 2px); clip-path: inset(15% 0 65% 0); }
-    50% { transform: translate(3px, -1px); clip-path: inset(40% 0 35% 0); }
-    75% { transform: translate(-4px, 0); clip-path: inset(5% 0 80% 0); }
-    100% { opacity: 0; transform: none; }
+  @keyframes scroll-hint {
+    0% { transform: translateY(-100%); }
+    55% { transform: translateY(0); }
+    100% { transform: translateY(100%); }
   }
 
   .intro__grid { display: grid; grid-template-columns: 7fr 5fr; gap: var(--space-16); margin-top: var(--space-12); }
@@ -146,11 +129,11 @@ const featured = projects.filter((p) => p.data.featured);
   }
   @media (max-width: 720px) {
     .hero { padding-bottom: var(--space-24); }
-    .glitch--outline { -webkit-text-stroke-width: 1.5px; }
+    .hero__word--outline { -webkit-text-stroke-width: 1px; }
     .hero__actions { width: 100%; }
     .hero__actions :global(.btn) { flex: 1 1 auto; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .hero__start { animation: none; }
+    .hero__scroll::after { animation: none; }
   }
 </style>

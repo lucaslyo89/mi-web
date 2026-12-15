@@ -68,7 +68,7 @@ const tagClass = { producto: 'tag--ux', 'game-design': 'tag--game', 'direccion-d
 
   .case__cover {
     aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-raised);
-    clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+    border-radius: var(--radius-lg);
   }
   .case__cover :global(img) { width: 100%; height: 100%; object-fit: cover; }
 
@@ -76,9 +76,9 @@ const tagClass = { producto: 'tag--ux', 'game-design': 'tag--game', 'direccion-d
   .case__body :global(h2) {
     display: flex; align-items: center; gap: var(--space-3);
     margin: var(--space-16) 0 var(--space-4);
-    color: var(--accent-text); font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent-text); font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
   }
-  .case__body :global(h2)::before { content: ''; width: 48px; height: 1px; background: currentColor; transform: skewY(var(--angle-brand)); }
+  .case__body :global(h2)::before { content: ''; width: 48px; height: 1px; background: currentColor; opacity: 0.7; }
   .case__body :global(h2:first-child) { margin-top: 0; }
   .case__body :global(p), .case__body :global(li) { color: var(--text); }
   .case__body :global(ol), .case__body :global(ul) { padding-left: var(--space-6); display: grid; gap: var(--space-2); }

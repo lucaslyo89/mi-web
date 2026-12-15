@@ -57,19 +57,23 @@
 
   /* Formas */
   --radius-0: 0;
-  --radius-sm: 2px;
+  --font-heading: "Rajdhani", system-ui, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
   --radius-pill: 999px;
   --angle-brand: -30deg;
+  --angle-soft: -14deg;   /* diagonal suave para barridos */
   --hairline: 1px;
 
   /* Tipografía */
   --font-display: "Big Shoulders Display", "Rajdhani", Impact, sans-serif;
   --font-text: "Rajdhani", system-ui, sans-serif;
-  --fs-hero: clamp(4.5rem, 15vw, 15rem);
-  --fs-display-xl: clamp(4rem, 9vw, 7.5rem);   /* 120 desktop, 64 mobile */
-  --fs-display-l: clamp(3rem, 6vw, 5rem);      /* 80 desktop, 48 mobile */
-  --fs-display-m: clamp(2.5rem, 4.2vw, 3.5rem);
-  --fs-display-s: 2.5rem;
+  --fs-hero: clamp(4.5rem, 14vw, 14rem);
+  --fs-display-xl: clamp(3rem, 6.5vw, 6.5rem);
+  --fs-display-l: clamp(2.5rem, 4.6vw, 4.5rem);
+  --fs-display-m: clamp(2.1rem, 3.6vw, 3.25rem);
+  --fs-display-s: clamp(1.75rem, 2.4vw, 2.25rem);
 
   /* Layout */
   --container-max: 1240px;
@@ -79,11 +83,11 @@
   --nav-h: 76px;
 
   /* Motion */
-  --duration-fast: 120ms;
-  --duration-base: 240ms;
-  --duration-slow: 480ms;
-  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 300ms;
+  --duration-base: 500ms;
+  --duration-slow: 800ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.7, 0, 0.3, 1);
 }
 
 @media (max-width: 720px) {

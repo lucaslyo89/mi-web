@@ -10,6 +10,35 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-15 (noche, 3) — v3: mezcla suave entre la primera versión y el design system
+
+**Contexto:** a Lucas la v2 le resultó brusca y muy cuadrada. Pidió volver a la sutileza de la primera versión, con esquinas apenas redondeadas, tipografía más liviana, un barrido diagonal más suave y el menú anterior. La v2 quedó guardada como etiqueta `v2-ds-angular` en git.
+
+**Hecho**
+- **Formas:** esquinas redondeadas sutiles. Botones a 14px, tarjetas e imágenes a 24px y tags en píldora. Se sacaron los cortes en diagonal de botones e imágenes.
+- **Tipografía:**
+  - Los títulos pasan a Rajdhani 600 en tipo oración (`--font-heading`).
+  - Big Shoulders queda solo para el nombre del hero (700) y los números (600).
+  - Labels más chicos y con menos tracking. Botones en tipo oración.
+- **Motion más suave:**
+  - Curvas largas: `power4.inOut` y `expo.out`, con duraciones de 0.9 a 1.6 s.
+  - Textos que suben dentro de una máscara.
+  - Barrido diagonal con borde difuminado y una inclinación leve (`--angle-soft`, -14°).
+  - Cortina con la misma inclinación leve y borde difuso.
+  - La pantalla de carga sale con un borde inferior inclinado.
+  - Se sacó el glitch del nombre y el indicador que parpadeaba, que pasa a ser una línea que baja.
+- **Menú de la primera versión:**
+  - La nav no queda fija.
+  - Al bajar aparece un botón circular y magnético, con las líneas que se convierten en X.
+  - El panel entra desde la derecha con el fondo oscureciéndose, y los links aparecen escalonados.
+  - El link activo se marca con un punto naranja.
+- Se mantienen la paleta navy, las bandas diagonales y el contenido.
+
+**Pendiente**
+- Revisión de Lucas en la vista previa.
+
+---
+
 ## 2026-12-15 (noche, 2) — Limpieza de referencias de terceros
 
 **Hecho**

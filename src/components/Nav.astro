@@ -15,37 +15,40 @@ const other = otherLang(lang);
 const otherHref = Astro.props.alternates?.[other] ?? url(other, page ?? 'home');
 const links: Page[] = ['work', 'about', 'contact'];
 ---
-<header class="nav" data-nav>
+<header class="nav">
   <a class="nav__brand" href={url(lang, 'home')} aria-label={t(lang, 'nav.homeLabel')}>
     <Image src={isotipo} alt="" width={40} height={40} loading="eager" class="nav__logo" />
-    <span class="nav__wordmark" aria-hidden="true">LUCASLYO</span>
+    <span class="nav__wordmark" aria-hidden="true">Lucaslyo</span>
   </a>
 
   <nav class="nav__links" aria-label={t(lang, 'nav.main')}>
     {links.map((p) => (
-      <a class="nav__link" href={url(lang, p)} aria-current={p === page ? 'page' : undefined}>{t(lang, `nav.${p}`)}</a>
+      <a class="nav__link" data-magnetic="0.2" href={url(lang, p)} aria-current={p === page ? 'page' : undefined}>{t(lang, `nav.${p}`)}</a>
     ))}
-    <a class="tag nav__lang" href={otherHref} hreflang={other} lang={other} aria-label={t(lang, 'nav.switch')}>
+    <a class="nav__lang" href={otherHref} hreflang={other} lang={other} aria-label={t(lang, 'nav.switch')}>
       {other.toUpperCase()}
     </a>
   </nav>
 
   <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-panel" data-menu-open>
-    <span class="label">{t(lang, 'nav.menu')}</span>
-    <span class="nav__bars" aria-hidden="true"><span></span><span></span></span>
+    {t(lang, 'nav.menu')}
   </button>
 </header>
 
+<!-- Botón circular fijo: aparece al bajar -->
+<button class="menu-fab" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label={t(lang, 'nav.menu')} data-menu-open data-magnetic="0.35">
+  <span class="menu-fab__lines" aria-hidden="true"></span>
+</button>
+
 <div class="menu" id="menu-panel" hidden>
+  <div class="menu__backdrop" data-menu-close></div>
   <div class="menu__panel" role="dialog" aria-modal="true" aria-label={t(lang, 'nav.menu')}>
-    <div class="menu__top">
-      <span class="label label--accent">{t(lang, 'nav.navigation')}</span>
-      <button class="menu__close label" type="button" data-menu-close>{t(lang, 'nav.close')}</button>
-    </div>
+    <button class="menu__close" type="button" data-menu-close>{t(lang, 'nav.close')}</button>
+    <p class="label menu__label">{t(lang, 'nav.navigation')}</p>
     <nav class="menu__links">
       {(['home', ...links] as Page[]).map((p, i) => (
         <a href={url(lang, p)} aria-current={p === page ? 'page' : undefined}>
-          <span class="menu__index">{String(i + 1).padStart(2, '0')}</span>{t(lang, `nav.${p}`)}
+          <span class="menu__index">{String(i + 1).padStart(2, '0')}</span><span>{t(lang, `nav.${p}`)}</span>
         </a>
       ))}
     </nav>
@@ -57,60 +60,83 @@ const links: Page[] = ['work', 'about', 'contact'];
 
 <style>
   .nav {
-    position: fixed; inset: 0 0 auto 0; z-index: 40; height: var(--nav-h);
+    position: absolute; inset: 0 0 auto 0; z-index: 40; height: var(--nav-h);
     display: flex; justify-content: space-between; align-items: center; gap: var(--space-6);
     padding-inline: var(--container-pad);
-    border-bottom: var(--hairline) solid transparent;
-    transition: background-color var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out), transform var(--duration-slow) var(--ease-in-out);
   }
-  :global(.is-scrolled) .nav { background: rgba(0, 26, 51, 0.92); border-bottom-color: var(--border); backdrop-filter: blur(8px); }
-  :global(.nav-hidden) .nav { transform: translateY(-100%); }
 
   .nav__brand { display: inline-flex; align-items: center; gap: var(--space-3); }
-  .nav__logo { width: 40px; height: 40px; }
-  .nav__wordmark { font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: 0.32em; }
+  .nav__logo { width: 40px; height: 40px; border-radius: var(--radius-sm); }
+  .nav__wordmark { font-family: var(--font-display); font-weight: 600; font-size: 22px; letter-spacing: 0.22em; text-transform: uppercase; }
 
   .nav__links { display: flex; align-items: center; gap: var(--space-8); }
-  .nav__link {
-    color: var(--text-muted); font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
-    padding: var(--space-2) 0; border-bottom: 2px solid transparent;
-    transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+  .nav__link { position: relative; display: inline-block; padding: var(--space-2) 0; color: var(--text-muted); font-weight: 600; transition: color var(--duration-fast) var(--ease-out); }
+  .nav__link::after {
+    content: ''; position: absolute; left: 50%; bottom: -2px;
+    width: 5px; height: 5px; border-radius: 50%; background: var(--action);
+    transform: translateX(-50%) scale(0); transition: transform var(--duration-fast) var(--ease-out);
   }
-  .nav__link:hover { color: var(--text); }
-  .nav__link[aria-current='page'] { color: var(--text); border-bottom-color: var(--action); }
-  .nav__lang:hover { color: var(--text); border-color: var(--text-muted); }
+  .nav__link:hover, .nav__link[aria-current='page'] { color: var(--text); }
+  .nav__link:hover::after, .nav__link[aria-current='page']::after { transform: translateX(-50%) scale(1); }
+  .nav__lang {
+    padding: 4px 14px; border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1px var(--border);
+    font-size: 14px; font-weight: 600; letter-spacing: 0.08em; color: var(--text-muted);
+    transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  }
+  .nav__lang:hover { background: var(--text); color: var(--bg); }
 
-  .nav__toggle { display: none; align-items: center; gap: var(--space-3); background: none; border: 0; cursor: pointer; padding: var(--space-2) 0; }
-  .nav__toggle .label { color: var(--text); }
-  .nav__bars { display: grid; gap: 6px; width: 28px; }
-  .nav__bars span { height: 2px; background: var(--text); transform: skewX(var(--angle-brand)); }
-  .nav__bars span:last-child { width: 70%; justify-self: end; background: var(--action); }
+  .nav__toggle { display: none; background: none; border: 0; cursor: pointer; padding: var(--space-2) 0; font-weight: 600; }
 
   @media (max-width: 800px) {
     .nav__links { display: none; }
     .nav__toggle { display: inline-flex; }
-    .nav__wordmark { font-size: 20px; }
+    .nav__wordmark { font-size: 18px; }
   }
 
-  /* Panel lateral */
-  .menu { position: fixed; inset: 0; z-index: 60; background: rgba(0, 26, 51, 0.6); }
-  .menu[hidden] { display: none; }
-  .menu__panel {
-    position: absolute; top: 0; right: 0; bottom: 0; width: min(100%, 32rem);
-    display: flex; flex-direction: column; gap: var(--space-12);
-    padding: var(--space-8) var(--container-pad) var(--space-12);
-    background: var(--surface); border-left: 4px solid var(--action);
+  /* Botón circular fijo */
+  .menu-fab {
+    position: fixed; top: var(--space-6); right: var(--container-pad); z-index: 70;
+    width: clamp(4rem, 5.5vw, 5.25rem); aspect-ratio: 1; border-radius: 50%; border: 0;
+    background: var(--surface-raised); color: var(--text); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    transform: scale(0);
+    transition: transform var(--duration-base) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
   }
-  .menu__top { display: flex; justify-content: space-between; align-items: center; padding-bottom: var(--space-6); border-bottom: var(--hairline) solid var(--border); }
-  .menu__close { background: none; border: 0; cursor: pointer; color: var(--text); }
-  .menu__links { display: grid; gap: var(--space-2); }
+  .menu-fab:hover { background: var(--action); }
+  :global(.is-scrolled) .menu-fab, :global(.menu-open) .menu-fab { transform: scale(1); }
+  .menu-fab__lines { position: relative; display: block; width: 1.6rem; height: 2px; }
+  .menu-fab__lines::before, .menu-fab__lines::after {
+    content: ''; position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor;
+    transition: transform var(--duration-base) var(--ease-in-out);
+  }
+  .menu-fab__lines::before { top: -4px; }
+  .menu-fab__lines::after { top: 4px; }
+  :global(.menu-open) .menu-fab__lines::before { transform: translateY(4px) rotate(45deg); }
+  :global(.menu-open) .menu-fab__lines::after { transform: translateY(-4px) rotate(-45deg); }
+
+  /* Panel lateral */
+  .menu { position: fixed; inset: 0; z-index: 60; }
+  .menu[hidden] { display: none; }
+  .menu__backdrop { position: absolute; inset: 0; background: rgba(0, 10, 20, 0.55); }
+  .menu__panel {
+    position: absolute; top: 0; right: 0; bottom: 0; width: min(100%, 34rem);
+    display: flex; flex-direction: column; gap: var(--space-8);
+    padding: calc(var(--space-6) + 6rem) clamp(2rem, 6vw, 4.5rem) var(--space-12);
+    background: var(--surface);
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  }
+  .menu__close { position: absolute; top: var(--space-8); left: clamp(2rem, 6vw, 4.5rem); background: none; border: 0; cursor: pointer; font-weight: 600; color: var(--text-muted); }
+  .menu__close:hover { color: var(--text); }
+  .menu__label { padding-bottom: var(--space-6); border-bottom: var(--hairline) solid var(--border); }
+  .menu__links { display: grid; gap: var(--space-1); }
   .menu__links a {
     display: flex; align-items: baseline; gap: var(--space-4);
-    font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: var(--fs-display-m); line-height: 1.05;
-    transition: color var(--duration-fast) var(--ease-out), transform var(--duration-base) var(--ease-out);
+    font-family: var(--font-heading); font-weight: 600; font-size: clamp(2.5rem, 7vw, 3.5rem); line-height: 1.15;
+    transition: transform var(--duration-base) var(--ease-out), color var(--duration-fast) var(--ease-out);
   }
-  .menu__links a:hover { color: var(--accent-text); transform: translateX(var(--space-2)); }
+  .menu__links a:hover { transform: translateX(0.3em); }
   .menu__links a[aria-current='page'] { color: var(--accent-text); }
-  .menu__index { font-size: 18px; color: var(--text-muted); letter-spacing: 0.02em; }
+  .menu__index { font-family: var(--font-display); font-weight: 600; font-size: 16px; color: var(--text-muted); }
   .menu__lang { align-self: flex-start; margin-top: auto; }
 </style>

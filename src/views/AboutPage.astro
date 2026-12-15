@@ -67,19 +67,19 @@ const serviceTag = { 1: 'tag--ux', 2: 'tag--game', 3: 'tag--motion' } as const;
   .about__photo {
     aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; padding: var(--space-8); text-align: center;
     background: var(--gradient-navy-orange);
-    clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+    border-radius: var(--radius-lg);
   }
   .about__photo .missing { color: var(--white); }
 
   .services { list-style: none; margin: var(--space-12) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8); }
-  .service { display: grid; align-content: start; gap: var(--space-4); padding: var(--space-6); background: var(--surface); border-top: 4px solid var(--action); }
+  .service { display: grid; align-content: start; gap: var(--space-4); padding: var(--space-8); background: var(--surface); border-radius: var(--radius-lg); box-shadow: inset 0 3px 0 var(--action); }
   .service__top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); margin-bottom: var(--space-4); }
-  .service__num { font-family: var(--font-display); font-weight: 800; font-size: 56px; line-height: 0.95; color: var(--surface-raised); -webkit-text-stroke: 1px var(--text-muted); }
+  .service__num { font-family: var(--font-display); font-weight: 600; font-size: 56px; line-height: 0.95; color: var(--surface-raised); -webkit-text-stroke: 1px var(--text-muted); }
 
   .brands {
     list-style: none; margin: var(--space-12) 0; padding: 0;
     display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-8);
-    font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: var(--fs-display-s); line-height: 1.1;
+    font-family: var(--font-heading); font-weight: 600; font-size: var(--fs-display-s); line-height: 1.1;
   }
   .brands li { color: var(--text-muted); transition: color var(--duration-fast) var(--ease-out); }
   .brands li:hover { color: var(--text); }
