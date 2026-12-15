@@ -142,27 +142,42 @@ function initLoader(): Promise<void> {
   });
 }
 
-/* ---------- Cortina entre páginas: barrido en diagonal suave ---------- */
+/* ---------- Cortina entre páginas ----------
+   Salida: el menú (si está abierto) retira su contenido, la página se aleja apenas y entran
+   dos capas en diagonal suave (acento y navy). Con la pantalla tapada, el nombre del destino
+   sube desde una máscara y una línea fina crece debajo.
+   Llegada: el nombre se va, las capas salen escalonadas y la página nueva se asienta. */
 function initCurtain() {
   const curtain = document.querySelector<HTMLElement>('.curtain');
   if (!curtain) return;
-  const panel = curtain.querySelector<HTMLElement>('.curtain__panel')!;
+  const panels = curtain.querySelectorAll<HTMLElement>('.curtain__panel');
+  const text = curtain.querySelector<HTMLElement>('.curtain__text')!;
+  const line = curtain.querySelector<HTMLElement>('.curtain__line')!;
   const title = curtain.querySelector<HTMLElement>('.curtain__title')!;
-  gsap.set(panel, { skewX: SKEW, xPercent: root.classList.contains('is-arriving') ? 0 : -130 });
+  const page = () => document.querySelectorAll<HTMLElement>('#main, .footer, .nav');
+  const arriving = root.classList.contains('is-arriving');
+  // x: 0 anula el translateX del CSS: el movimiento va solo por xPercent.
+  gsap.set(panels, { x: 0, skewX: SKEW, xPercent: arriving ? 0 : -130 });
+  gsap.set(title, { opacity: 1 });
+  gsap.set(text, { yPercent: arriving ? 0 : 110 });
+  gsap.set(line, { scaleX: arriving ? 1 : 0 });
 
-  // Llegada: el título se va y el panel sigue de largo hacia la derecha.
-  if (root.classList.contains('is-arriving')) {
+  if (arriving) {
+    const content = document.querySelectorAll<HTMLElement>('#main, .footer');
     gsap.timeline({ onComplete: () => root.classList.remove('is-arriving') })
-      .to(title, { opacity: 0, y: -30, duration: 0.5, ease: 'power2.in', delay: 0.15 })
-      .to(panel, { xPercent: 130, duration: 1.1, ease: EASE }, '<0.2');
+      .to(text, { yPercent: -110, duration: 0.6, ease: 'power3.in', delay: 0.1 })
+      .to(line, { scaleX: 0, transformOrigin: '100% 50%', duration: 0.6, ease: 'power3.in' }, '<')
+      // El panel navy sale primero y deja ver por un instante la capa de acento.
+      .to([...panels].reverse(), { xPercent: 130, duration: 1.2, ease: EASE, stagger: 0.09 }, '-=0.15')
+      .fromTo(content, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.3, ease: EASE_OUT, clearProps: 'transform,opacity' }, '<0.45');
   }
 
   if (reduced) return;
 
-  // Salida: el panel entra desde la izquierda con el nombre del destino.
+  let leaving = false;
   document.addEventListener('click', (e) => {
     const a = (e.target as Element).closest<HTMLAnchorElement>('a[href]');
-    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!a || leaving || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (a.target === '_blank' || a.hasAttribute('download')) return;
     const href = a.getAttribute('href') ?? '';
     if (href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
@@ -170,26 +185,40 @@ function initCurtain() {
     if (dest.origin !== location.origin || dest.pathname === location.pathname) return;
 
     e.preventDefault();
+    leaving = true;
     const name = (a.dataset.curtain ?? a.textContent ?? '').replace(/[→↗←]/g, '').replace(/^\s*\d{2}\s*/, '').trim();
-    title.textContent = name && name.length < 40 ? name : 'Lucaslyo';
+    text.textContent = name && name.length < 40 ? name : 'Lucaslyo';
     try { sessionStorage.setItem('lb-transition', '1'); } catch { /* sin storage */ }
     curtain.classList.add('is-active');
-    gsap.timeline({ onComplete: () => { location.href = dest.href; } })
-      .fromTo(panel, { xPercent: -130 }, { xPercent: 0, duration: 1, ease: EASE })
-      .fromTo(title, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: EASE_OUT }, '-=0.35');
+
+    const tl = gsap.timeline({ onComplete: () => { location.href = dest.href; } });
+    // Si el menú está abierto, primero se retira su contenido para que nada se cruce con el título.
+    const menuItems = root.classList.contains('menu-open')
+      ? document.querySelectorAll<HTMLElement>('.menu__label, .menu__links a, .menu__lang, .menu__close')
+      : null;
+    if (menuItems) tl.to(menuItems, { opacity: 0, x: -24, duration: 0.35, ease: 'power2.in', stagger: 0.03 });
+    tl.to(page(), { y: -30, opacity: 0.5, duration: 1, ease: EASE }, menuItems ? '-=0.1' : 0)
+      .fromTo(panels, { xPercent: -130 }, { xPercent: 0, duration: 1, ease: EASE, stagger: 0.09 }, '<')
+      // El título entra recién con la pantalla tapada.
+      .to(text, { yPercent: 0, duration: 0.7, ease: EASE_OUT }, '>-0.05')
+      .to(line, { scaleX: 1, transformOrigin: '0% 50%', duration: 0.7, ease: 'power3.inOut' }, '<0.1');
   });
 
   // Volver con "atrás" (bfcache): la cortina no debe quedar tapando.
   window.addEventListener('pageshow', (e) => {
     if (!e.persisted) return;
+    leaving = false;
     curtain.classList.remove('is-active');
-    gsap.set(panel, { xPercent: -130 });
-    gsap.set(title, { opacity: 0 });
+    gsap.set(panels, { xPercent: -130 });
+    gsap.set(text, { yPercent: 110 });
+    gsap.set(line, { scaleX: 0 });
+    gsap.set(page(), { clearProps: 'transform,opacity' });
+    document.querySelectorAll<HTMLElement>('.menu__label, .menu__links a, .menu__lang, .menu__close').forEach((el) => gsap.set(el, { clearProps: 'transform,opacity' }));
   });
 }
 
 /* ---------- Entrada del hero ---------- */
-function initHero() {
+function initHero(delay = 0) {
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   if (!hero) return;
   const words = hero.querySelectorAll<HTMLElement>('[data-hero-word]');
@@ -198,7 +227,7 @@ function initHero() {
   const lines = hero.querySelectorAll<HTMLElement>('.hero__line');
   const photo = hero.querySelector<HTMLElement>('.hero__photo');
   gsap.set([photo, words, items], { visibility: 'visible' });
-  gsap.timeline()
+  gsap.timeline({ delay })
     .from(photo, { opacity: 0, scale: 1.08, duration: 2, ease: 'power3.out' })
     .from(bars, { xPercent: 120, opacity: 0, duration: 1.6, ease: EASE_OUT, stagger: 0.12 }, '<0.2')
     .from(lines, { opacity: 0, duration: 1.2, ease: 'power2.out', stagger: 0.1 }, '<0.3')
@@ -292,8 +321,10 @@ if (reduced) {
 } else {
   initMagnetic();
   initHoverList();
+  // Si llega desde otra página, el hero espera a que la cortina empiece a salir.
+  const heroDelay = root.classList.contains('is-arriving') ? 0.8 : 0;
   initLoader().then(() => {
-    initHero();
+    initHero(heroDelay);
   });
   document.fonts.ready.then(() => {
     initReveal();

@@ -10,6 +10,27 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-15 (noche, 6) — Transición entre páginas más elegante y sin texto cruzado
+
+**Problema:** al navegar desde el menú, el título de la cortina aparecía mientras el panel del menú seguía visible, y las letras se cruzaban. Además, la cortina de salida no se veía: el `translateX(-120%)` del CSS quedaba sumado como píxeles al `xPercent` de GSAP.
+
+**Hecho**
+- **Salida:**
+  - Si el menú está abierto, primero se retira su contenido.
+  - La página se aleja apenas (30px y opacidad al 50%).
+  - Entran dos capas en diagonal suave, primero un acento azul y después el navy.
+  - Con la pantalla ya tapada, el nombre del destino sube desde una máscara y una línea fina crece debajo.
+- **Llegada:**
+  - El nombre sale hacia arriba.
+  - Las capas salen escalonadas: el navy primero, así se ve un instante el azul.
+  - La página nueva se asienta (40px y fade).
+  - El hero espera 0.8 s para no animarse tapado.
+- Se verificó cuadro por cuadro controlando Chrome por su protocolo de depuración desde Node.
+
+**Versión:** `v6-transicion`.
+
+---
+
 ## 2026-12-15 (noche, 5) — v5: Michroma en el nombre, retrato de frente y textos sin etermax
 
 **Hecho**

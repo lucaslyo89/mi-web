@@ -76,8 +76,12 @@ const touchIcon = await getImage({ src: isotipo, width: 180, height: 180, format
     <a class="skip-link" href="#main">{t(lang, 'nav.skip')}</a>
     <Loader lang={lang} />
     <div class="curtain" aria-hidden="true">
+      <div class="curtain__panel curtain__panel--accent"></div>
       <div class="curtain__panel"></div>
-      <p class="curtain__title">{curtainTitle ?? title ?? 'Lucaslyo'}</p>
+      <p class="curtain__title">
+        <span class="curtain__mask"><span class="curtain__text">{curtainTitle ?? title ?? 'Lucaslyo'}</span></span>
+        <span class="curtain__line"></span>
+      </p>
     </div>
     <Nav lang={lang} page={page} alternates={alternates} />
     <main id="main">
