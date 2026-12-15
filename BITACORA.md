@@ -40,7 +40,10 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 - **Contraste del naranja:** los textos de los botones circulares van en peso 700 para que cuenten como texto grande (alcanza 3:1). Los `[FALTA]` sobre blanco usan `#B84400`.
 - Los `[falta]` y `[supuesto]` de los casos se muestran como `[FALTA: …]` visibles.
 
+- **Deploy verificado:** GitHub Pages pasó de "legacy" (sitio viejo desde `main`) a GitHub Actions. Se habilitó la rama `web-astro` en el environment `github-pages`. https://lucaslyo89.github.io/mi-web/ responde 200 con HTTPS y HSTS de GitHub. Commit `e9d650f`, pusheado.
+
 **Pendiente**
+- **Revisión de Lucas:** va a chequear la web y pasar ajustes. Idea a trabajar: que se diferencie más de la web de referencia y tenga identidad propia (ver propuestas en el chat del 15/12).
 - Contraste: el blanco sobre el gris del hero (`#999D9E`) da 2,7:1. Pasa solo en el nombre gigante, no en "Product & Game Designer" ni en la nav. Hay que decidir si se oscurece el gris o el texto.
 - Material: foto para Sobre mí, PDF del CV, años de los casos y los `[FALTA]` de cada caso.
 - Imagen para Open Graph y analítica (Plausible o GA4).
