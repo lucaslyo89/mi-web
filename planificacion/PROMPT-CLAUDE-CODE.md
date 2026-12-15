@@ -5,12 +5,12 @@ Copiá esto en Claude Code, parado en la carpeta `web_lucaslyo`:
 ---
 
 Vamos a programar mi portfolio. Antes de escribir código, leé estos archivos de `planificacion/`:
-1. `ESTRUCTURA-WEB.md`: estructura, look, colores y medidas (calcado de la web de referencia).
+1. `ESTRUCTURA-WEB.md`: estructura, look, colores y medidas, según el design system.
 2. `SPEC-TECNICA.md`: stack, idiomas, carga de proyectos, componentes y motion.
 3. `COPY-WEB.md`: todos los textos en español e inglés.
 4. `pantallas-v3/*.dc.html`: pantallas de referencia (Main/Home, Trabajos/Work, SobreMi/About, Contacto/Contact).
 5. `img/`: portadas de los 4 casos.
-Mirá también `referencias/` (material de referencia) para medidas y comportamiento, pero no copies su código, sus textos ni sus imágenes.
+Seguí `design-system/` para tokens, componentes y reglas.
 
 Trabajá por etapas y mostrame cada una antes de seguir:
 1. Setup de Astro + i18n (es/en) + tokens + fuentes. Layout base con Nav y Footer.

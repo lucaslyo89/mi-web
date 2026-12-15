@@ -1,57 +1,43 @@
-# Estructura de la web — Portfolio Lucaslyo (v2, 14/12/2026)
+# Estructura de la web — Portfolio Lucaslyo (v3, 15/12/2026)
 
-Documento para continuar en Claude Code. Fuente de verdad de estructura y look del sitio.
+Fuente de verdad de la estructura y el look del sitio. El código vive en `src/` (rama `web-astro`).
 
-## Dirección elegida
-- **Base:** la web de referencia: estructura, forma de mostrar proyectos, about breve, transiciones suaves.
-- **Detalles de:** otra referencia: nombre gigante sin foto, trabajos numerados 01–04 con categoría, muy poco texto.
-- **No:** foto en el hero, efectos pesados (WebGL, shaders, carruseles).
-- Referencias descartadas y el porqué: `referencias/referencias-web-2026-12-14.md`.
-- HTML de referencia guardado por Lucas: `web_lucaslyo/referencias/` (la referencia + capturas de otras webs).
-
-## Look (v2: calcado de la referencia, medido de su HTML guardado)
-- Lucas pidió que sea IGUAL a la referencia: se copian layout, grilla, medidas, orden y motion. No se copian foto, logo, textos ni código de la referencia.
-- Colores de la referencia: hero gris `#999D9E`, páginas blancas `#FFFFFF`, texto/footer `#1C1D20`, fondo más oscuro `#141517`, bordes `rgba(28,29,32,.175)` (claro) y `rgba(255,255,255,.2)` (oscuro).
-- Acento de los botones circulares: naranja `#DC5200` del DS (la referencia usa azul `#455CE9`; queda como tweak en el canvas).
-- Tipografía: Rajdhani 500 en todo (la referencia usa una sans de peso único 450). Nombre gigante del hero: Big Shoulders 800 mayúsculas, con tweak para probarlo en Rajdhani.
-- Medidas de la referencia: body clamp(16px,1.2vw,19px); h1 clamp(3.25em,7vw,8em)*.875; nombre del hero 15vw; filas de trabajo clamp(3.25em,7vw,8em)*.75; intro h4 clamp(1.55em,2.3vw,2.5em); botón circular clamp(9em,12vw,11em); container padding clamp(2.5em,8vw,8em); section padding clamp(5em,21vh,12em); easing cubic-bezier(.7,0,.3,1) .5s/.7s.
+## Dirección
+- **Identidad propia:** todo sale del design system Lucaslyo (`design-system/`). Tema dark navy, diagonal de marca a -30°, esquinas rectas, Big Shoulders 800 en mayúsculas para los display y Rajdhani para el texto.
+- **Principios:** nombre grande sin foto en el hero, trabajos numerados con categoría, poco texto, transiciones suaves.
+- **No va:** foto en el hero, WebGL, shaders ni carruseles.
 - Design system: https://claude.ai/artifact/NzVexPRV49aNLsxZXgJAuY
 
-## Mapa del sitio (orden de la referencia)
+## Look
+- **Color por rol:** `bg` navy-950, superficies navy-900 y navy-800, texto blanco y `text-muted` gray-300. El naranja `action` es solo para la acción principal (una por vista), `orange-300` va en eyebrows y links, y azul y verde en bandas y tags.
+- **Forma:** botón primario con los laterales cortados en diagonal, imágenes con el borde inferior en diagonal y bandas diagonales como separadores.
+- **Tipografía:** display en mayúsculas (`display-xl` 120 → 64 en mobile, `display-l` 80 → 48), texto a 18px con peso 500 y labels de 14px con tracking 0.18em.
+- **Layout:** contenedor de 1240px, 12 columnas, ritmo de sección `space-24` en desktop y `space-16` en mobile.
+
+## Mapa del sitio
 1. **Home**
-   - Hero gris 110vh sin foto. Nav blanca: "© Diseño por Lucas Benítez" + Trabajos / Sobre mí / Contacto.
-   - Pastilla oscura pegada al borde izquierdo: "Basado en Argentina" + globo.
-   - Derecha: flecha ↘ + "Product & Game Designer".
-   - Nombre gigante en marquesina infinita: "Lucas Benítez —".
-   - Intro: frase grande a la izquierda; a la derecha, una línea + botón circular oscuro "Sobre mí".
-   - "TRABAJOS RECIENTES": filas con línea divisoria, nombre grande a la izquierda y servicio a la derecha. Hover: el nombre se corre y baja opacidad, imagen flotante que sigue el mouse.
-   - Pill "Más trabajos ⁴".
-   - Footer oscuro con borde superior curvo: avatar + "Trabajemos juntos", línea con botón circular de acento "Escribime", pills de email y teléfono/LinkedIn, barra inferior con Versión, Hora local y Redes.
-2. **Trabajos**: h1 grande, filtros pill con contador + toggle lista/grilla circular, tabla Proyecto / Cliente / Servicios / Año. Mismo footer.
-3. **Sobre mí**: h1 grande, línea con botón circular de flecha, bio + imagen opcional, "En qué te puedo ayudar" con 3 servicios numerados 01–03. Mismo footer.
-4. **Contacto**: página oscura, h1 "Arranquemos un proyecto juntos" + avatar, formulario numerado 01–05 con líneas, botón circular "Enviar" sobre la última línea, lateral con contacto, datos y redes.
-5. **Caso (pendiente):** se diseña cuando se trabajen los casos.
+   - Nav fija: isotipo, wordmark LUCASLYO, Trabajos / Sobre mí / Contacto y ES/EN.
+   - Hero navy: eyebrow "Product & Game Designer · Buenos Aires, Argentina", nombre en dos líneas (lleno y contorno) con glitch y bandas de color que sangran por la derecha. Debajo, la bajada, el CTA "Ver trabajos" y "Sobre mí", más el indicador "Bajá para empezar".
+   - 01 Quién soy: frase de etermax y stats (7 · +10).
+   - 02 Trabajos recientes: filas numeradas con nombre display y servicios. En hover, imagen flotante con corte diagonal y etiqueta "Ver caso".
+   - Footer: banda diagonal, "Trabajemos juntos", CTA "Escribime", email, LinkedIn, versión, hora local y redes.
+2. **Trabajos:** título display, filtros como tags con contador, toggle grilla/lista y grilla de tarjetas (3, 2 o 1 columnas) con tags por disciplina.
+3. **Caso:** tags, título, resumen, datos (cliente, año, servicios), portada en diagonal, cuerpo a 68ch y siguiente proyecto.
+4. **Sobre mí:** título, bio, stats, foto con `gradient-navy-orange`, servicios 01–03 en tarjetas, marcas y CV.
+5. **Contacto:** título, formulario 01–05 con campos del DS, lateral con contacto, datos y redes.
 
-## Motion (a implementar en código)
-- Transición entre páginas: cortina que sube + título de la página (la referencia).
-- Scroll suave (Lenis). Reveal de textos por línea al entrar.
-- Botones circulares "magnéticos" que siguen el cursor.
-- Hover en filas de trabajo: imagen flotante que sigue el mouse.
-- Hora local en vivo en el footer.
-- Respetar `prefers-reduced-motion`.
+## Motion
+- Pantalla de carga en la primera visita: contador de 0 a 100 con barra en diagonal.
+- Transición entre páginas: cortina en diagonal con el nombre del destino.
+- Hero: las bandas entran deslizando y el nombre hace glitch.
+- Titulares que entran con 24px y fade, wipes diagonales en tarjetas e imágenes, y stats que cuentan una sola vez.
+- Scroll suave (Lenis) y hora local en vivo en el footer.
+- Sin parallax ni magnetismo. Con `prefers-reduced-motion` todo pasa a cambio de estado.
 
-## Pendientes de contenido (placeholders en las pantallas)
-- `[TU EMAIL]`, links reales de redes, años de cada proyecto, bio corta y ampliada, trayectoria completa, segundo stat (sin métricas inventadas).
-- Confirmar "Basado en Argentina" (o ciudad).
+## Pendientes de contenido
+- Años de cada caso, foto, PDF del CV, links de Behance e Instagram, y los `[FALTA]` de los casos.
 
 ## Archivos
-- Pantallas v1 (canvas): https://claude.ai/artifact/VWjKp6rFuYvFHv5M8XVURD
-- Fuentes de las pantallas (ES y EN): `web/pantallas/*.dc.html`
-- Textos ES/EN y enfoque de venta: `web/COPY-WEB.md`
-- Imágenes de portada de cada caso (sacadas del portfolio PDF): `web/img/`
-- Referencias: `referencias/referencias-web-2026-12-14.md`
-
-## Qué sigue
-1. Lucas revisa las pantallas y ajusta.
-2. Completar placeholders de contenido.
-3. Pasar a código en Claude Code (stack a definir) usando este .md + el design system.
+- Textos ES/EN y enfoque de venta: `COPY-WEB.md`
+- Spec técnica: `SPEC-TECNICA.md`
+- Portadas de los casos: `img/`

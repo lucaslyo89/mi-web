@@ -10,6 +10,20 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-15 (noche, 2) — Limpieza de referencias de terceros
+
+**Hecho**
+- Se quitaron de los archivos versionados los nombres de las webs usadas como referencia:
+  - `planificacion/ESTRUCTURA-WEB.md` se reescribió como v3, con la estructura y el look actuales basados en el design system.
+  - Se actualizaron `SPEC-TECNICA.md` (componentes y motion actuales), `PROMPT-CLAUDE-CODE.md` y esta bitácora.
+  - `planificacion/referencias-web-2026-12-14.md` salió del repo. Queda solo en la carpeta local `referencias/`, que está en `.gitignore`.
+- `git grep` ya no encuentra menciones. Los mensajes de commit tampoco las tienen.
+
+**Pendiente**
+- Los commits anteriores (`4a8af7c` en `main`, `e9d650f` en `web-astro`) todavía conservan las versiones viejas de esos archivos en el historial. Borrarlas obliga a reescribir el historial y hacer force push. Lo decide Lucas.
+
+---
+
 ## 2026-12-15 (noche) — Rediseño con el design system Lucaslyo
 
 **Hecho**
@@ -30,7 +44,7 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
   - Glitch al entrar al hero, titulares que entran 24px más fade, wipes diagonales en tarjetas e imágenes, stats que cuentan y bandas que entran deslizando.
   - Se quitaron la marquesina, los botones magnéticos y el parallax, que el DS desaconseja.
 - **Favicon:** el isotipo de la marca.
-- Se sacaron del código todas las referencias a la web usada como referencia (comentarios y estructura calcada).
+- Se sacaron del código los comentarios que nombraban webs de terceros.
 
 **Decisiones**
 - Se mantienen la arquitectura (páginas, rutas, colección, i18n) y los textos de `COPY-WEB.md`. Cambia solo la identidad visual y el motion.
@@ -79,7 +93,7 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 - **Deploy verificado:** GitHub Pages pasó de "legacy" (sitio viejo desde `main`) a GitHub Actions. Se habilitó la rama `web-astro` en el environment `github-pages`. https://lucaslyo89.github.io/mi-web/ responde 200 con HTTPS y HSTS de GitHub. Commit `e9d650f`, pusheado.
 
 **Pendiente**
-- **Revisión de Lucas:** va a chequear la web y pasar ajustes. Idea a trabajar: que se diferencie más de la web de referencia y tenga identidad propia (ver propuestas en el chat del 15/12).
+- **Revisión de Lucas:** va a chequear la web y pasar ajustes. Idea a trabajar: que tenga identidad propia, basada en el design system (hecho en la entrada de arriba).
 - Contraste: el blanco sobre el gris del hero (`#999D9E`) da 2,7:1. Pasa solo en el nombre gigante, no en "Product & Game Designer" ni en la nav. Hay que decidir si se oscurece el gris o el texto.
 - Material: foto para Sobre mí, PDF del CV, años de los casos y los `[FALTA]` de cada caso.
 - Imagen para Open Graph y analítica (Plausible o GA4).
@@ -125,7 +139,7 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 ## 2026-12-14 — Planificación de la web
 
 **Hecho**
-- En el chat de claude.ai se armaron la estructura de la web (calcada de la web de referencia), los textos ES/EN, la spec técnica y el prompt de arranque para Claude Code.
+- En el chat de claude.ai se armaron la estructura de la web, los textos ES/EN, la spec técnica y el prompt de arranque para Claude Code.
 - Se diseñaron las pantallas v3: Main/Home, Trabajos/Work, SobreMi/About y Contacto/Contact, en español y en inglés.
 - Se sacaron del portfolio PDF las portadas de los 4 casos.
 - Todo quedó en `planificacion/`.
@@ -133,7 +147,7 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 **Decisiones**
 - Stack recomendado: Astro con i18n (`/es`, `/en`), GSAP + Lenis y CSS propio con tokens.
 - Los proyectos se cargan como Markdown en una content collection, para sumar casos sin programar.
-- `referencias/` (HTML guardado de la referencia y capturas) queda solo en local, en `.gitignore`. Tampoco se sube `planificacion/pantallas-v2/`, que quedó vieja.
+- `referencias/` (material de referencia de terceros) queda solo en local, en `.gitignore`. Tampoco se sube `planificacion/pantallas-v2/`, que quedó vieja.
 
 **Pendiente**
 - Confirmar hosting y servicio de formulario.

@@ -6,7 +6,7 @@ Pantallas de referencia: canvas https://claude.ai/artifact/VWjKp6rFuYvFHv5M8XVUR
 ## Stack (recomendado, a confirmar por Lucas)
 - **Astro** (última estable), sitio estático. TypeScript.
 - **GSAP** (+ ScrollTrigger) para animaciones. **Lenis** para scroll suave.
-- CSS propio con variables (sin framework de UI). Tokens tomados de `ESTRUCTURA-WEB.md`.
+- CSS propio con variables (sin framework de UI). Tokens tomados de `design-system/`.
 - Fuentes self-hosted: Rajdhani (500/600/700) y Big Shoulders Display (variable, 800).
 - Deploy: Netlify o Vercel (a definir). Formulario: Netlify Forms o Formspree (a definir).
 
@@ -50,18 +50,16 @@ Lucas va a sumar varios proyectos después, así que cargar uno NO debe requerir
 | `404` | Mismo estilo, botón al Home |
 
 ## Componentes
-`Nav` (con ES/EN y menú hamburguesa en mobile), `Hero`, `Marquee`, `MagneticButton` (circular y pill), `WorkRow` + `HoverImage`, `WorkCard`, `Filters`, `ViewToggle`, `ServiceCard`, `Footer` (borde curvo, hora local en vivo), `ContactForm`, `PageTransition`.
+`Nav` (fija, con ES/EN y menú lateral en mobile), `Button` (primary, secondary, ghost), `SectionHeader`, `DiagonalBand`, `WorkRows` (con imagen flotante), `ProjectCard`, `Footer` (hora local en vivo), `Loader` y la cortina de transición.
 
-## Motion (calcado de la referencia)
-- **Transición entre páginas:** cortina oscura que sube con el nombre de la página destino; easing `cubic-bezier(.7,0,.3,1)`, ~0.7 s. Astro View Transitions + GSAP.
-- **Loader inicial:** saludo en varios idiomas ("Hola", "Hello", …) sobre fondo oscuro, luego cortina.
-- **Hero:** marquesina infinita del nombre, velocidad ligada al scroll (cambia de sentido al subir/bajar).
-- **Textos:** reveal por línea (máscara + translateY) al entrar en pantalla.
-- **Botones:** magnéticos (siguen el cursor con `strength`), relleno circular que sube en hover.
-- **Filas de trabajo:** imagen flotante que sigue el mouse + círculo "Ver caso"; el nombre se corre y baja opacidad.
-- **Footer:** el borde curvo se aplana al scrollear; el botón "Escribime" se mueve con parallax.
-- **Nav:** al scrollear aparece un botón circular "Menú" fijo arriba a la derecha que abre un panel lateral oscuro.
-- Todo respeta `prefers-reduced-motion` (sin marquesina, sin cortina, sin magnetismo).
+## Motion
+- **Transición entre páginas:** cortina en diagonal (-30°) con el nombre de la página destino.
+- **Carga inicial:** contador de 0 a 100 con barra de avance en diagonal, solo en la primera visita de la sesión.
+- **Hero:** las bandas de color entran deslizando y el nombre hace glitch.
+- **Textos:** los titulares entran por línea con 24px y fade.
+- **Bloques:** wipe diagonal en tarjetas e imágenes; los stats cuentan una sola vez.
+- **Filas de trabajo:** imagen flotante con corte diagonal y etiqueta "Ver caso".
+- Todo respeta `prefers-reduced-motion`.
 
 ## Responsive
 - Breakpoints: 540 / 800 / 1024 / 1440.
