@@ -10,6 +10,24 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-15 (noche, 5) — v5: Michroma en el nombre, retrato de frente y textos sin etermax
+
+**Hecho**
+- **Tipografía del nombre:** Michroma (OFL, alojada en `src/assets/fonts/`) solo para "Lucas Lyo". Es ancha y técnica, contrasta con Rajdhani y su contorno queda limpio.
+  - Comparativa de 7 opciones con la explicación de cada una: https://claude.ai/artifact/75D3pvJbD9Ki6fR5gprCEg (fuente en `planificacion/tipografias-nombre.html`).
+  - Se descartó Abolition (la de la guía de estilo): es pesada y probablemente tiene licencia comercial para web.
+- **Foto del hero:** retrato mirando a cámara (`Perfil.png`), en blanco y negro teñido con la marca (navy a azul).
+- **Transiciones:** se corrigió lo que hacía raro el texto.
+  - Se precargan Rajdhani Regular y Medium, y Michroma en el Home, así ya no aparece una fuente de reemplazo al llegar.
+  - Los textos quedan ocultos hasta que los anima el script, así no se ven un instante antes de entrar.
+  - La máscara de cada línea deja aire abajo para no cortar las colas (g, p, y).
+- **Etermax solo en los casos:** se sacó de "Quién soy", de la bio y de la lista de marcas. Lucas ya no trabaja ahí, así que los textos pasan a pasado.
+  - El stat "+9 años en la industria" se reemplazó por "4 disciplinas" (UX/UI, game, motion y dirección de arte), porque no hay fecha de salida para calcular años.
+
+**Versiones:** `v4-foto-claro` (anterior) y `v5-michroma` (esta).
+
+---
+
 ## 2026-12-15 (noche, 4) — v4: foto en el hero, secciones claras y tipografía más liviana
 
 **Versiones guardadas** (etiquetas de git, para volver atrás): `v2-ds-angular`, `v3-suave` y `v4-foto-claro`. A partir de ahora, cada propuesta se etiqueta antes de cambiarla.

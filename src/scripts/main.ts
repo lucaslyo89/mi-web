@@ -197,6 +197,7 @@ function initHero() {
   const bars = hero.querySelectorAll<HTMLElement>('.hero__bar');
   const lines = hero.querySelectorAll<HTMLElement>('.hero__line');
   const photo = hero.querySelector<HTMLElement>('.hero__photo');
+  gsap.set([photo, words, items], { visibility: 'visible' });
   gsap.timeline()
     .from(photo, { opacity: 0, scale: 1.08, duration: 2, ease: 'power3.out' })
     .from(bars, { xPercent: 120, opacity: 0, duration: 1.6, ease: EASE_OUT, stagger: 0.12 }, '<0.2')
@@ -210,11 +211,14 @@ function initReveal() {
   // Cada línea sube dentro de su máscara.
   document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
     SplitText.create(el, {
-      type: 'lines', mask: 'lines', autoSplit: true,
-      onSplit: (self) => gsap.from(self.lines, {
-        yPercent: 100, duration: 1.1, ease: EASE_OUT, stagger: 0.08,
-        scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-      }),
+      type: 'lines', mask: 'lines', linesClass: 'rl', autoSplit: true,
+      onSplit: (self) => {
+        gsap.set(el, { visibility: 'visible' });
+        return gsap.from(self.lines, {
+          yPercent: 115, duration: 1.1, ease: EASE_OUT, stagger: 0.08,
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+        });
+      },
     });
   });
 

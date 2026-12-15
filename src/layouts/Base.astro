@@ -5,7 +5,9 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Loader from '../components/Loader.astro';
 import isotipo from '../assets/brand/isotipo.png';
-import rajdhaniUrl from '../assets/fonts/Rajdhani-Medium.ttf?url';
+import rajdhaniUrl from '../assets/fonts/Rajdhani-Regular.ttf?url';
+import rajdhaniMediumUrl from '../assets/fonts/Rajdhani-Medium.ttf?url';
+import michromaUrl from '../assets/fonts/Michroma-Regular.woff2?url';
 import { t, url, withBase, locales, type Lang, type Page } from '../i18n/utils';
 
 interface Props {
@@ -47,6 +49,8 @@ const touchIcon = await getImage({ src: isotipo, width: 180, height: 180, format
     <link rel="icon" type="image/png" href={favicon.src} />
     <link rel="apple-touch-icon" href={touchIcon.src} />
     <link rel="preload" href={rajdhaniUrl} as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href={rajdhaniMediumUrl} as="font" type="font/ttf" crossorigin />
+    {page === 'home' && <link rel="preload" href={michromaUrl} as="font" type="font/woff2" crossorigin />}
     {alternates && locales.map((l) => (
       <link rel="alternate" hreflang={l} href={new URL(alternates[l], site).href} />
     ))}

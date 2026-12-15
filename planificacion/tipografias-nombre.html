@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tipografías para el nombre</title>
+<meta name="claude:search" content="Comparativa de tipografías para el nombre de la portada de un portfolio, en mayúsculas sobre fondo navy, con la primera palabra rellena y la segunda en contorno. Cada tarjeta muestra una fuente de Google Fonts con su carácter y cómo combina con Rajdhani.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Big+Shoulders+Display:wght@300&family=Saira+Condensed:wght@200&family=Unbounded:wght@300&family=Space+Grotesk:wght@300&family=Chakra+Petch:wght@300&family=Archivo:wdth,wght@125,200&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#001a33;--card:#002951;--ink:#fff;--muted:#bcbec0;--acc:#f4a44f;--act:#dc5200}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rajdhani,system-ui,sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:56px 24px 24px}
+h1{font:500 clamp(32px,5vw,48px)/1.05 Rajdhani,sans-serif;margin:0 0 12px}
+header p{color:var(--muted);max-width:68ch;margin:0}
+main{max-width:1240px;margin:0 auto;padding:16px 24px 72px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px}
+article{background:var(--card);border-radius:24px;padding:28px 32px 26px;display:grid;gap:14px;border:1px solid transparent}
+article.pick{border-color:var(--act)}
+.name{text-transform:uppercase;line-height:1.02;font-size:var(--s,96px);overflow-wrap:normal}
+.name span{display:block}
+.name .o{color:transparent;-webkit-text-stroke:1.2px var(--ink)}
+.meta{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.meta b{font-weight:600;font-size:19px}
+.tag{font-size:14px;font-weight:600;color:#001a33;background:var(--acc);border-radius:999px;padding:2px 12px}
+.why{color:var(--muted);margin:0}
+.lead{color:var(--muted);font-size:17px;margin:0;border-top:1px solid #003c68;padding-top:14px}
+@media(max-width:600px){.name{font-size:calc(var(--s,96px)*.62)}article{padding:22px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tipografías para "Lucas Lyo"</h1>
+  <p>Cada tarjeta muestra el nombre como en la portada: "Lucas" relleno y "Lyo" en contorno, sobre el navy de la marca y con la bajada en Rajdhani. La recomendada, que ya está aplicada en la web, tiene el borde naranja.</p>
+</header>
+<main id="grid"></main>
+<script>
+{
+  const fonts = [
+    { n: 'Michroma', f: "'Michroma'", s: 74, pick: true, why: 'Ancha, técnica y limpia. Se siente producto y videojuego a la vez, contrasta con Rajdhani (que es angosta) y su contorno queda prolijo porque tiene un solo peso.' },
+    { n: 'Unbounded Light', f: "'Unbounded'", w: 300, s: 80, why: 'Geométrica y redondeada, muy de juego moderno. Sus esquinas suaves conversan con el isotipo. Es variable, así que en el contorno se ven algunos cruces de trazo.' },
+    { n: 'Archivo Expanded ExtraLight', f: "'Archivo'", w: 200, st: '125%', s: 82, why: 'Editorial y elegante, la más sutil de las anchas. Es menos "gamer" y más estudio de diseño.' },
+    { n: 'Saira Condensed ExtraLight', f: "'Saira Condensed'", w: 200, s: 112, why: 'Es la más parecida a la anterior, pero más fina y con mejor dibujo. Funciona si preferís un nombre alto y angosto.' },
+    { n: 'Space Grotesk Light', f: "'Space Grotesk'", w: 300, s: 100, ls: '-0.03em', why: 'Neutra, contemporánea y tech. Es segura, pero tiene menos personalidad.' },
+    { n: 'Chakra Petch Light', f: "'Chakra Petch'", w: 300, s: 100, why: 'Tiene cortes en las esquinas, de la misma familia visual que Rajdhani. Es muy coherente, aunque se diferencia poco del resto de la web.' },
+    { n: 'Big Shoulders Light (v4)', f: "'Big Shoulders Display'", w: 300, s: 118, why: 'La de la versión anterior, como referencia.' },
+  ];
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  document.getElementById('grid').innerHTML = fonts.map((x) => `
+    <article class="${x.pick ? 'pick' : ''}">
+      <div class="meta"><b>${esc(x.n)}</b>${x.pick ? '<span class="tag">Recomendada</span>' : ''}</div>
+      <div class="name" style="font-family:${x.f};font-weight:${x.w || 400};font-stretch:${x.st || '100%'};letter-spacing:${x.ls || '-0.01em'};--s:${x.s}px">
+        <span>Lucas</span><span class="o">Lyo</span>
+      </div>
+      <p class="lead">Diseño juegos y productos digitales que la gente entiende al instante y quiere volver a usar.</p>
+      <p class="why">${esc(x.why)}</p>
+    </article>`).join('');
+}
+</script>
+</body>
+</html>

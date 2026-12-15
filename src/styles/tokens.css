@@ -4,6 +4,7 @@
 @font-face { font-family: "Rajdhani"; src: url("../assets/fonts/Rajdhani-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Rajdhani"; src: url("../assets/fonts/Rajdhani-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
 @font-face { font-family: "Rajdhani"; src: url("../assets/fonts/Rajdhani-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Michroma"; src: url("../assets/fonts/Michroma-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Big Shoulders Display"; src: url("../assets/fonts/BigShouldersDisplay-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 
 :root {
@@ -60,6 +61,7 @@
   /* Formas */
   --radius-0: 0;
   --font-heading: "Rajdhani", system-ui, sans-serif;
+  --font-name: "Michroma", "Rajdhani", sans-serif;   /* solo el nombre del hero */
   --radius-sm: 6px;
   --radius-md: 14px;
   --radius-lg: 24px;
@@ -71,7 +73,7 @@
   /* Tipografía */
   --font-display: "Big Shoulders Display", "Rajdhani", Impact, sans-serif;
   --font-text: "Rajdhani", system-ui, sans-serif;
-  --fs-hero: clamp(4.5rem, 14vw, 14rem);
+  --fs-hero: clamp(3rem, 8.4vw, 8.75rem);
   --fs-display-xl: clamp(3rem, 6.5vw, 6.5rem);
   --fs-display-l: clamp(2.5rem, 4.6vw, 4.5rem);
   --fs-display-m: clamp(2.1rem, 3.6vw, 3.25rem);

@@ -13,7 +13,7 @@ export const site = {
     { label: 'Instagram', href: null },
   ],
   /** Sale del CV. Falta confirmar cuáles se pueden nombrar (COPY-WEB.md). */
-  brands: ['etermax', 'Trivia Crack', 'PlayStation', 'Nintendo', 'Mercado Pago', 'Huawei', 'Allianz', 'Mercedes-Benz', 'Arcor', 'Huggies'],
+  brands: ['Trivia Crack', 'PlayStation', 'Nintendo', 'Mercado Pago', 'Huawei', 'Allianz', 'Mercedes-Benz', 'Arcor', 'Huggies'],
   /** PDF del CV dentro de public/, por ejemplo '/cv-lucas-benitez.pdf'. */
   cvUrl: null as string | null,
 } as const;

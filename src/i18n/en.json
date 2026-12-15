@@ -16,7 +16,7 @@
   "hero.location": "Buenos Aires, Argentina",
   "hero.role": "Product & Game Designer",
   "home.intro": "I started out drawing comics in San Telmo. Today I design how a product plays and how it looks.",
-  "home.intro2": "I was an art director at agencies, designed launch activations for PlayStation's God of War and Marvel's Spider-Man, and since 2019 I've been designing the experience of Trivia Crack and CrackMe at etermax. I like taking a project and leaving it better than I found it.",
+  "home.intro2": "I was an art director at agencies, designed launch activations for PlayStation's God of War and Marvel's Spider-Man, and then designed the experience of games like Trivia Crack and CrackMe. I like taking a project and leaving it better than I found it.",
   "home.recent": "Recent work",
   "home.more": "More work",
   "work.title": "Games and products people love to use",
@@ -42,7 +42,7 @@
   "about.title": "I think like a player. I design like a product team.",
   "about.metaDescription": "Lucas Benítez, Product & Game Designer from Buenos Aires: seven years designing for video games.",
   "about.bio": "I'm Lucas Benítez, a designer from Buenos Aires. I started as an art director in advertising and now I design games and digital products.",
-  "about.bioLong": "Since 2019 I've been at etermax designing apps, games and internal tools alongside engineering and product: research, wireframes, prototypes, assets for Unity and Flutter, and user testing. Before that, at agencies, I designed launch activations for PlayStation's God of War and Marvel's Spider-Man, and campaigns for brands like Huawei, Allianz and Arcor.",
+  "about.bioLong": "In the video game industry I designed apps, games and internal tools alongside engineering and product: research, wireframes, prototypes, assets for Unity and Flutter, and user testing. Before that, at agencies, I designed launch activations for PlayStation's God of War and Marvel's Spider-Man, and campaigns for brands like Huawei, Allianz and Arcor.",
   "about.stat1": "years designing for video games",
   "about.stat2": "years of design and art direction",
   "about.photo": "[MISSING: photo or work image]",
@@ -101,7 +101,7 @@
   "contact.lead": "Tell me what you're building: a role on your team, a project or consulting.",
   "footer.eyebrow": "Got a project?",
   "home.stat1": "years in the craft, since 2012",
-  "home.stat2": "years in the video game industry",
+  "home.stat2": "disciplines: UX/UI, game, motion and art direction",
   "about.photoAlt": "Lucas Benítez smiling with arms crossed on a light background",
-  "hero.photoAlt": "Lucas playing a keyboard in front of diagonal neon lights"
+  "hero.photoAlt": "Portrait of Lucas looking at the camera, chin resting on his hands"
 }

@@ -34,7 +34,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Tipografía ---------- */
 /* Nombre del hero: Big Shoulders. Títulos: Rajdhani 600 en tipo oración, más livianos. */
-.display-hero { font-family: var(--font-display); font-weight: 300; text-transform: uppercase; letter-spacing: 0.01em; font-size: var(--fs-hero); line-height: 0.86; }
+.display-hero { font-family: var(--font-name); font-weight: 400; text-transform: uppercase; letter-spacing: -0.02em; font-size: var(--fs-hero); line-height: 1.02; }
 .display-xl, .display-l, .display-m, .display-s { font-family: var(--font-heading); font-weight: 400; letter-spacing: -0.015em; }
 .display-xl { font-size: var(--fs-display-xl); line-height: 1; }
 .display-l { font-size: var(--fs-display-l); line-height: 1.02; }
@@ -79,6 +79,14 @@ button { font: inherit; color: inherit; }
 .btn[aria-disabled='true'] { background: var(--surface-raised); color: var(--text-muted); border-color: transparent; cursor: not-allowed; }
 .btn__arrow { display: inline-block; transition: transform var(--duration-fast) var(--ease-out); }
 .btn:hover .btn__arrow { transform: translateX(4px); }
+
+/* ---------- Revelado de textos ----------
+   Hasta que el script los anima, los textos que entran quedan ocultos: así no se ven un instante
+   y saltan. La máscara de cada línea deja aire abajo para no cortar las colas (g, p, y). */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal], .js [data-hero-word], .js [data-hero-in], .js .hero__photo { visibility: hidden; }
+}
+.rl-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
 
 /* ---------- Tema claro: secciones con fondo blanco ----------
    Reasigna los roles de color; los componentes se adaptan solos. */
