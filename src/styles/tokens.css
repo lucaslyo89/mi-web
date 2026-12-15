@@ -1,50 +1,95 @@
-/* Tokens de la web (ESTRUCTURA-WEB.md: colores y medidas calcados de la referencia; acento del DS Lucaslyo) */
+/* Tokens de la web. Valores del design system Lucaslyo (design-system/tokens.css), tema dark. */
 @font-face { font-family: "Rajdhani"; src: url("../assets/fonts/Rajdhani-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Rajdhani"; src: url("../assets/fonts/Rajdhani-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
 @font-face { font-family: "Rajdhani"; src: url("../assets/fonts/Rajdhani-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Big Shoulders Display"; src: url("../assets/fonts/BigShouldersDisplay-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 
 :root {
-  /* Color */
-  --color-hero: #999d9e;
-  --color-white: #ffffff;
-  --color-dark: #1c1d20;
-  --color-darker: #141517;
-  --color-dark-soft: #2a2b2f;
-  --color-muted: #6d6e71;
-  --color-muted-on-dark: #b4b6b8;
-  --color-border: rgba(28, 29, 32, 0.175);
-  --color-border-on-dark: rgba(255, 255, 255, 0.2);
-  --color-accent: #dc5200;      /* naranja DS, botones circulares */
-  --color-accent-hover: #b84400;
-  --color-focus: #f4a44f;
-  --color-accent-text: #b84400; /* naranja legible sobre blanco (AA) */
-  --color-card: #e9eaeb;
+  /* Paleta */
+  --navy-950: #001a33;
+  --navy-900: #002951;
+  --navy-800: #003c68;
+  --blue-600: #0175a4;
+  --green-500: #45bb89;
+  --mint-300: #92d3c1;
+  --orange-600: #dc5200;
+  --orange-300: #f4a44f;
+  --orange-700: #b84400;
+  --gray-400: #a7a9ac;
+  --gray-300: #bcbec0;
+  --white: #ffffff;
+
+  /* Roles (tema dark) */
+  --bg: var(--navy-950);
+  --surface: var(--navy-900);
+  --surface-raised: var(--navy-800);
+  --border: var(--navy-800);
+  --text: var(--white);
+  --text-muted: var(--gray-300);
+  --action: var(--orange-600);
+  --action-hover: var(--orange-700);
+  --on-action: var(--white);
+  --accent-text: var(--orange-300);
+  --brand: var(--blue-600);
+  --highlight: var(--green-500);
+  --on-highlight: var(--navy-950);
+  --focus: var(--orange-300);
+  --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --shadow-action: 0 8px 24px rgba(220, 82, 0, 0.35);
+
+  /* Gradientes */
+  --gradient-navy: linear-gradient(90deg, #002951 0%, #0175a4 100%);
+  --gradient-orange: linear-gradient(90deg, #dc5200 0%, #f4a44f 100%);
+  --gradient-navy-orange: linear-gradient(90deg, #003c68 0%, #dc5200 100%);
+  --gradient-navy-green: linear-gradient(90deg, #003c68 0%, #45bb89 100%);
+
+  /* Espaciado (escala de 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Formas */
+  --radius-0: 0;
+  --radius-sm: 2px;
+  --radius-pill: 999px;
+  --angle-brand: -30deg;
+  --hairline: 1px;
 
   /* Tipografía */
-  --font-body: "Rajdhani", system-ui, sans-serif;
-  --font-display: "Big Shoulders Display", Impact, sans-serif;
-  --fs-body: clamp(16px, 1.2vw, 19px);
-  --fs-small: 0.75rem;           /* etiquetas en mayúsculas */
-  --fs-h1: calc(clamp(3.25em, 7vw, 8em) * 0.875);
-  --fs-hero-name: 15vw;
-  --fs-work-row: calc(clamp(3.25em, 7vw, 8em) * 0.75);
-  --fs-intro: clamp(1.55em, 2.3vw, 2.5em);
-  --lh-body: 1.6;
+  --font-display: "Big Shoulders Display", "Rajdhani", Impact, sans-serif;
+  --font-text: "Rajdhani", system-ui, sans-serif;
+  --fs-hero: clamp(4.5rem, 15vw, 15rem);
+  --fs-display-xl: clamp(4rem, 9vw, 7.5rem);   /* 120 desktop, 64 mobile */
+  --fs-display-l: clamp(3rem, 6vw, 5rem);      /* 80 desktop, 48 mobile */
+  --fs-display-m: clamp(2.5rem, 4.2vw, 3.5rem);
+  --fs-display-s: 2.5rem;
 
-  /* Espaciado y medidas */
-  --container-pad: clamp(2.5em, 8vw, 8em);
-  --section-pad: clamp(5em, 21vh, 12em);
-  --nav-pad-y: 2.5rem;
-  --nav-pad-x: clamp(20px, 3vw, 44px);
-  --btn-round: clamp(9em, 12vw, 11em);
-  --radius-pill: 999px;
+  /* Layout */
+  --container-max: 1240px;
+  --container-pad: var(--space-8);
+  --section-pad: var(--space-24);
+  --measure: 68ch;
+  --nav-h: 76px;
 
   /* Motion */
-  --ease: cubic-bezier(0.7, 0, 0.3, 1);
-  --dur-fast: 0.5s;
-  --dur-slow: 0.7s;
+  --duration-fast: 120ms;
+  --duration-base: 240ms;
+  --duration-slow: 480ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-/* Breakpoints de referencia (no se pueden usar como variables en media queries):
-   540 / 800 / 1024 / 1440 */
+@media (max-width: 720px) {
+  :root {
+    --container-pad: var(--space-6);
+    --section-pad: var(--space-16);
+    --nav-h: 64px;
+  }
+}

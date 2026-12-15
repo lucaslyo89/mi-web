@@ -1,7 +1,7 @@
 ---
 /**
- * Filas de trabajos: nombre grande a la izquierda y servicio a la derecha.
- * En desktop, una imagen flotante sigue al mouse (scripts/motion.ts).
+ * Lista numerada de trabajos: índice, nombre display y servicios.
+ * En desktop, una imagen con corte diagonal sigue al mouse (scripts/main.ts).
  * En mobile, la portada se ve dentro de cada fila.
  */
 import { Image } from 'astro:assets';
@@ -16,26 +16,28 @@ interface Props {
 }
 const { lang, projects, detailed = false } = Astro.props;
 ---
-<div class:list={['work-rows', { 'work-rows--detailed': detailed }]} data-hover-list>
+<div class:list={['rows', { 'rows--detailed': detailed }]} data-hover-list>
   {detailed && (
-    <div class="work-rows__head label" aria-hidden="true">
+    <div class="rows__head label" aria-hidden="true">
+      <span></span>
       <span>{t(lang, 'work.colProject')}</span>
       <span>{t(lang, 'work.colClient')}</span>
       <span>{t(lang, 'work.colServices')}</span>
       <span>{t(lang, 'work.colYear')}</span>
     </div>
   )}
-  <ul class="work-rows__list">
+  <ul class="rows__list">
     {projects.map((p, i) => (
-      <li class="work-row" data-index={i} data-categories={p.data.categories.join(' ')}>
-        <a href={projectUrl(lang, p.slug)} class="work-row__link">
-          <span class="work-row__name">{p.data.title}</span>
-          {detailed && <span class="work-row__client">{p.data.client}</span>}
-          <span class="work-row__services">{detailed ? p.data.services.join(', ') : p.data.servicesLine}</span>
-          {detailed && (
-            <span class="work-row__year">{p.data.year ?? <span class="missing">[FALTA: año]</span>}</span>
-          )}
-          <span class="work-row__thumb" style={`background:${p.data.hoverColor}`} aria-hidden="true">
+      <li class="row" data-index={i} data-categories={p.data.categories.join(' ')}>
+        <a href={projectUrl(lang, p.slug)} class="row__link" data-curtain={p.data.title}>
+          <span class="row__index">{String(i + 1).padStart(2, '0')}</span>
+          <span class="row__name">{p.data.title}</span>
+          {detailed && <span class="row__client">{p.data.client}</span>}
+          <span class="row__services">{detailed ? p.data.services.join(', ') : p.data.servicesLine}</span>
+          {detailed
+            ? <span class="row__year">{p.data.year ?? <span class="missing">[FALTA: año]</span>}</span>
+            : <span class="row__arrow" aria-hidden="true">→</span>}
+          <span class="row__thumb" aria-hidden="true">
             <Image src={p.data.cover} alt="" widths={[480, 800]} sizes="100vw" />
           </span>
         </a>
@@ -43,76 +45,83 @@ const { lang, projects, detailed = false } = Astro.props;
     ))}
   </ul>
 
-  <!-- Imagen flotante (desktop) -->
   <div class="hover-media" aria-hidden="true">
     <div class="hover-media__track">
       {projects.map((p) => (
-        <div class="hover-media__slide" style={`background:${p.data.hoverColor}`}>
-          <Image src={p.data.cover} alt="" widths={[400, 800]} sizes="400px" loading="lazy" />
+        <div class="hover-media__slide">
+          <Image src={p.data.cover} alt="" widths={[420, 840]} sizes="420px" loading="lazy" />
         </div>
       ))}
     </div>
   </div>
-  <div class="hover-cursor" aria-hidden="true">{t(lang, 'work.viewCase')}</div>
+  <div class="hover-cursor" aria-hidden="true"><span>{t(lang, 'work.viewCase')}</span></div>
 </div>
 
 <style>
-  .work-rows { position: relative; }
-  .work-rows__list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--color-border); }
-  .work-row { border-top: 1px solid var(--color-border); }
-  .work-row__link {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem;
-    padding: clamp(2rem, 4vw, 3.5rem) clamp(0px, 4vw, 4rem);
+  .rows { position: relative; }
+  .rows__list { list-style: none; margin: 0; padding: 0; border-bottom: var(--hairline) solid var(--border); }
+  .row { border-top: var(--hairline) solid var(--border); position: relative; }
+  .row__link {
+    position: relative; display: grid; grid-template-columns: 4rem 1fr auto auto; align-items: center; gap: var(--space-6);
+    padding: var(--space-8) 0;
   }
-  .work-row__name {
-    font-size: var(--fs-work-row); line-height: 1;
-    transition: transform var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
+  /* Barra de acento que entra en diagonal en hover */
+  .row__link::before {
+    content: ''; position: absolute; left: -12px; top: 0; bottom: 0; width: 4px;
+    background: var(--action); transform: skewX(var(--angle-brand)) scaleY(0); transform-origin: 50% 100%;
+    transition: transform var(--duration-base) var(--ease-out);
   }
-  .work-row__link:hover .work-row__name, .work-row__link:focus-visible .work-row__name {
-    transform: translateX(-1rem); opacity: 0.5;
+  .row__link:hover::before, .row__link:focus-visible::before { transform: skewX(var(--angle-brand)) scaleY(1); }
+  .row__index { font-family: var(--font-display); font-weight: 800; font-size: 24px; color: var(--accent-text); letter-spacing: 0.02em; }
+  .row__name {
+    font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+    font-size: var(--fs-display-m); line-height: 0.95; letter-spacing: 0.01em;
+    transition: transform var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out);
   }
-  .work-row__services { transition: transform var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease); }
-  .work-row__link:hover .work-row__services { transform: translateX(1rem); opacity: 0.5; }
-  .work-row__thumb { display: none; }
+  .row__link:hover .row__name { transform: translateX(var(--space-4)); color: var(--accent-text); }
+  .row__services { color: var(--text-muted); font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+  .row__arrow { font-size: 28px; color: var(--text-muted); transition: transform var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out); }
+  .row__link:hover .row__arrow { transform: translateX(4px); color: var(--text); }
+  .row__thumb { display: none; }
 
   /* Vista lista con columnas */
-  .work-rows__head, .work-rows--detailed .work-row__link {
-    display: grid; grid-template-columns: 4fr 2fr 2fr 1fr; gap: 1.5rem; align-items: center;
-  }
-  .work-rows__head { padding: 0 clamp(0px, 4vw, 4rem) 2rem; }
-  .work-rows--detailed .work-row__name { font-size: calc(var(--fs-work-row) * 0.6); }
-  .work-rows--detailed .work-row__year { text-align: right; }
-  .work-rows--detailed .work-rows__head span:last-child { text-align: right; }
+  .rows__head, .rows--detailed .row__link { grid-template-columns: 4rem 3fr 2fr 2fr 1fr; }
+  .rows__head { display: grid; gap: var(--space-6); padding-bottom: var(--space-4); }
+  .rows--detailed .row__name { font-size: var(--fs-display-s); }
+  .rows--detailed .row__client { color: var(--text-muted); }
+  .rows--detailed .row__year, .rows__head span:last-child { text-align: right; }
 
-  /* Imagen flotante y círculo "Ver caso" */
+  /* Imagen flotante y etiqueta "Ver caso" */
   .hover-media {
     position: fixed; left: 0; top: 0; z-index: 25; pointer-events: none;
-    width: clamp(18rem, 26vw, 25rem); height: clamp(15rem, 22vw, 21rem); overflow: hidden;
-    transform: translate(-50%, -50%) scale(0);
+    width: clamp(18rem, 26vw, 26rem); aspect-ratio: 16 / 10; overflow: hidden;
+    background: var(--surface-raised);
+    clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+    visibility: hidden;
   }
-  .hover-media__track { width: 100%; height: 100%; transition: transform var(--dur-fast) var(--ease); }
-  .hover-media__slide { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
-  .hover-media__slide :global(img) { width: 82%; height: 78%; object-fit: cover; }
+  .hover-media__track { width: 100%; height: 100%; transition: transform var(--duration-slow) var(--ease-in-out); }
+  .hover-media__slide { width: 100%; height: 100%; }
+  .hover-media__slide :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .hover-cursor {
-    position: fixed; left: 0; top: 0; z-index: 26; pointer-events: none;
-    width: 5.5rem; height: 5.5rem; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    background: var(--color-accent); color: var(--color-white);
-    font-size: 0.95rem; font-weight: 700;
-    transform: translate(-50%, -50%) scale(0);
+    position: fixed; left: 0; top: 0; z-index: 26; pointer-events: none; visibility: hidden;
+    padding: var(--space-2) var(--space-6);
+    background: var(--orange-300); color: var(--navy-950);
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap;
   }
 
   @media (hover: none), (max-width: 800px) {
     .hover-media, .hover-cursor { display: none; }
-    .work-rows__head { display: none; }
-    .work-row__link, .work-rows--detailed .work-row__link {
-      display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; padding-inline: 0;
+    .rows__head { display: none; }
+    .row__link, .rows--detailed .row__link { grid-template-columns: 3rem 1fr; row-gap: var(--space-2); }
+    .row__name, .rows--detailed .row__name { font-size: var(--fs-display-m); }
+    .row__services, .row__client, .row__year { grid-column: 2; text-align: left !important; }
+    .row__arrow { display: none; }
+    .row__thumb {
+      display: block; grid-column: 1 / -1; order: -1; margin-bottom: var(--space-4);
+      aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-raised);
+      clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
     }
-    .work-row__thumb {
-      order: -1; display: flex; align-items: center; justify-content: center;
-      width: 100%; aspect-ratio: 4 / 3; margin-bottom: 1rem;
-    }
-    .work-row__thumb :global(img) { width: 86%; height: 80%; object-fit: cover; }
-    .work-rows--detailed .work-row__name { font-size: var(--fs-work-row); }
+    .row__thumb :global(img) { width: 100%; height: 100%; object-fit: cover; }
   }
 </style>

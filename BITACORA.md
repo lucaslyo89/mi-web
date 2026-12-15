@@ -10,6 +10,42 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-15 (noche) — Rediseño con el design system Lucaslyo
+
+**Hecho**
+- Se rehízo la capa visual entera siguiendo `design-system/`, para que la web tenga identidad propia:
+  - **Color:** tema dark (`navy-950` de fondo, `navy-900` y `navy-800` en superficies). El naranja queda solo para la acción principal, `orange-300` en eyebrows y links, y azul y verde en bandas y tags.
+  - **Forma:** esquinas rectas (`radius-0`), botón primario con los laterales cortados en diagonal, imágenes de tarjetas, del caso y de la foto con el borde inferior en diagonal, y bandas diagonales (`DiagonalBand`) como separadores.
+  - **Tipografía:** Big Shoulders 800 en mayúsculas para los display; Rajdhani 500 a 18px para el texto; labels de 14px con tracking 0.18em.
+  - **Nav fija:** isotipo, wordmark LUCASLYO y links en label con subrayado naranja en el activo. Se esconde al bajar y vuelve al subir.
+  - **Home:** hero con el nombre en dos líneas (relleno y contorno) con efecto glitch, bandas de color que sangran por la derecha, CTA "Ver trabajos" y un indicador "Bajá para empezar". Le siguen "01 · Quién soy" con stats y "02 · Trabajos recientes" en filas numeradas.
+  - **Trabajos:** grilla de `ProjectCard` (3, 2 o 1 columnas), tags por disciplina (UX verde, Game naranja, Motion azul) y filtros como tags.
+  - **Caso:** tags, título display, datos, portada en diagonal, cuerpo a 68ch con eyebrows y siguiente proyecto.
+  - **Sobre mí:** stats con barra inclinada, espacio de foto con `gradient-navy-orange`, servicios en tarjetas con tag y marcas en display.
+  - **Contacto:** campos del DS (`surface-raised` con borde inferior) y un lateral con borde de acción.
+  - **Footer:** banda diagonal, "Trabajemos juntos", CTA "Escribime" y la barra con versión, hora local y redes.
+- **Motion nuevo:**
+  - Pantalla de carga tipo juego, con contador de 0 a 100 y barra de avance en diagonal.
+  - Cortina en diagonal entre páginas con el nombre del destino.
+  - Glitch al entrar al hero, titulares que entran 24px más fade, wipes diagonales en tarjetas e imágenes, stats que cuentan y bandas que entran deslizando.
+  - Se quitaron la marquesina, los botones magnéticos y el parallax, que el DS desaconseja.
+- **Favicon:** el isotipo de la marca.
+- Se sacaron del código todas las referencias a la web usada como referencia (comentarios y estructura calcada).
+
+**Decisiones**
+- Se mantienen la arquitectura (páginas, rutas, colección, i18n) y los textos de `COPY-WEB.md`. Cambia solo la identidad visual y el motion.
+- El caso ya no lleva un CTA propio: el del footer alcanza (una acción primaria por vista).
+
+**Pendiente**
+- Revisión de Lucas en la vista previa.
+- `planificacion/` y la bitácora todavía nombran la web de referencia (documentos de trabajo, no código). Decidir si se limpian.
+- Exportar el isotipo en SVG (hoy es un PNG con fondo `navy-900`).
+
+**Archivos**
+- `src/styles/`, `src/components/` (Button, SectionHeader, DiagonalBand y ProjectCard nuevos; Nav, Footer, Loader y WorkRows rehechos), `src/views/`, `src/scripts/main.ts`, `src/assets/brand/isotipo.png`, `src/i18n/*.json`, `BITACORA.md`
+
+---
+
 ## 2026-12-15 (tarde) — Web en Astro: etapas 2 a 5 y vista previa en GitHub Pages
 
 **Hecho**

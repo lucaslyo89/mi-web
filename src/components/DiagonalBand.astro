@@ -1,0 +1,29 @@
+---
+/** Motivo de marca: barras y hairlines a angle-brand. Decorativo. Máximo 3 barras y entre 3 y 6 líneas. */
+interface Props {
+  bars?: { left: string; width: string; color: string }[];
+  lines?: string[];
+  height?: string;
+  class?: string;
+}
+const {
+  bars = [
+    { left: '52%', width: '120px', color: 'var(--action)' },
+    { left: '66%', width: '56px', color: 'var(--orange-300)' },
+    { left: '76%', width: '180px', color: 'var(--brand)' },
+  ],
+  lines = ['18%', '28%', '94%'],
+  height = '96px',
+  class: cls,
+} = Astro.props;
+---
+<div class:list={['band', cls]} style={`height:${height}`} aria-hidden="true" data-band>
+  {bars.map((b) => <span class="band__bar" style={`left:${b.left};width:${b.width};background:${b.color}`}></span>)}
+  {lines.map((l) => <span class="band__line" style={`left:${l}`}></span>)}
+</div>
+
+<style>
+  .band { position: relative; overflow: hidden; }
+  .band__bar { position: absolute; top: 0; bottom: 0; transform: skewX(var(--angle-brand)); }
+  .band__line { position: absolute; top: 0; bottom: 0; width: var(--hairline); background: var(--gray-400); opacity: 0.6; transform: skewX(var(--angle-brand)); }
+</style>

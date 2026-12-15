@@ -1,97 +1,91 @@
 ---
 import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import SectionHeader from '../components/SectionHeader.astro';
 import { t, type Lang } from '../i18n/utils';
 import { site } from '../data/site';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const services = [1, 2, 3] as const;
+const serviceTag = { 1: 'tag--ux', 2: 'tag--game', 3: 'tag--motion' } as const;
 ---
 <Base lang={lang} page="about" title={t(lang, 'nav.about')} description={t(lang, 'about.metaDescription')}>
-  <section class="container page-head">
-    <h1 class="h1 about__title" data-reveal>{t(lang, 'about.title')}</h1>
-    <div class="about__line">
-      <div class="about__arrow" data-parallax="-0.12" aria-hidden="true">
-        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 7l10 10M17 9v8H9"></path></svg>
-      </div>
-    </div>
+  <section class="container page-head about__head">
+    <SectionHeader as="h1" size="xl" eyebrow={t(lang, 'nav.about')} title={t(lang, 'about.title')} />
   </section>
 
   <section class="container section about__bio">
     <div class="about__text">
-      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 8v10H8"></path></svg>
-      <p class="about__lead" data-reveal>{t(lang, 'about.bio')}</p>
-      <p class="about__long" data-reveal>{t(lang, 'about.bioLong')}</p>
+      <p class="h3 about__lead" data-reveal>{t(lang, 'about.bio')}</p>
+      <p class="muted">{t(lang, 'about.bioLong')}</p>
       <div class="about__stats">
-        <div><p class="about__stat">7</p><p class="about__stat-label">{t(lang, 'about.stat1')}</p></div>
-        <div><p class="about__stat">+10</p><p class="about__stat-label">{t(lang, 'about.stat2')}</p></div>
+        <div class="stat"><p class="stat__value" data-count="7">7</p><p class="stat__label">{t(lang, 'about.stat1')}</p></div>
+        <div class="stat"><p class="stat__value" data-count="10" data-prefix="+">+10</p><p class="stat__label">{t(lang, 'about.stat2')}</p></div>
       </div>
     </div>
-    <div class="about__photo missing" data-parallax="0.08">{t(lang, 'about.photo')}</div>
+    <div data-wipe>
+      <div class="about__photo">
+        <span class="missing">{t(lang, 'about.photo')}</span>
+      </div>
+    </div>
   </section>
 
-  <section class="container about__services">
-    <h2 class="about__h2" data-reveal>{t(lang, 'about.servicesTitle')}</h2>
+  <section class="container section">
+    <SectionHeader index="01" eyebrow={t(lang, 'about.servicesEyebrow')} title={t(lang, 'about.servicesTitle')} />
     <ol class="services">
       {services.map((n) => (
         <li class="service">
-          <p class="service__num">{String(n).padStart(2, '0')}</p>
-          <h3 class="service__title">{t(lang, `about.s${n}.title`)}</h3>
-          <p>{t(lang, `about.s${n}.text`)}</p>
+          <div class="service__top">
+            <span class="service__num">{String(n).padStart(2, '0')}</span>
+            <span class:list={['tag', serviceTag[n]]}>{t(lang, `about.s${n}.tag`)}</span>
+          </div>
+          <h3 class="h3">{t(lang, `about.s${n}.title`)}</h3>
+          <p class="muted">{t(lang, `about.s${n}.text`)}</p>
         </li>
       ))}
     </ol>
   </section>
 
-  <section class="container about__brands">
-    <p class="label">{t(lang, 'about.brandsTitle')}</p>
-    <p class="about__brand-list" data-reveal>{site.brands.join(' · ')}</p>
+  <section class="container section about__brands">
+    <SectionHeader index="02" eyebrow={t(lang, 'about.brandsTitle')} />
+    <ul class="brands">
+      {site.brands.map((b) => <li>{b}</li>)}
+    </ul>
     {site.cvUrl
-      ? <a class="pill" data-magnetic="0.25" href={site.cvUrl} download>{t(lang, 'about.cv')}</a>
-      : <span class="pill pill--disabled">{t(lang, 'about.cv')} <span class="missing">{t(lang, 'about.cvMissing')}</span></span>}
+      ? <Button href={site.cvUrl} variant="secondary" download>{t(lang, 'about.cv')}</Button>
+      : <span class="btn btn--secondary" aria-disabled="true">{t(lang, 'about.cv')} <span class="missing">{t(lang, 'about.cvMissing')}</span></span>}
   </section>
 </Base>
 
 <style>
-  .about__title { max-width: 20ch; margin-bottom: clamp(4rem, 8vw, 7.5rem); }
-  .about__line { position: relative; height: 1px; background: var(--color-border); }
-  .about__arrow {
-    position: absolute; right: 18%; top: 50%; translate: 0 -50%;
-    width: var(--btn-round); height: var(--btn-round); border-radius: 50%;
-    background: var(--color-dark); color: var(--color-white);
-    display: flex; align-items: center; justify-content: center;
-  }
-
-  .about__bio { display: flex; flex-wrap: wrap; gap: 5rem; padding-top: clamp(8rem, 12vw, 12.5rem); }
-  .about__text { flex: 1 1 22rem; max-width: 32rem; display: flex; flex-direction: column; gap: 1.5rem; }
-  .about__lead { font-size: clamp(1.4rem, 1.8vw, 1.75rem); line-height: 1.5; }
-  .about__long { color: var(--color-muted); line-height: 1.66; }
-  .about__stats { display: flex; flex-wrap: wrap; gap: 3.5rem; margin-top: 1.5rem; }
-  .about__stat { font-size: clamp(3.5rem, 5vw, 5.5rem); line-height: 1; }
-  .about__stat-label { margin-top: 0.5rem; color: var(--color-muted); }
+  .about__head { padding-bottom: 0; }
+  .about__bio { display: grid; grid-template-columns: 7fr 5fr; gap: var(--space-16); align-items: start; }
+  .about__text { display: grid; gap: var(--space-6); max-width: var(--measure); }
+  .about__lead { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.3; font-weight: 600; }
+  .about__stats { display: flex; flex-wrap: wrap; gap: var(--space-12); margin-top: var(--space-6); }
   .about__photo {
-    flex: 1 1 30rem; aspect-ratio: 4 / 5; background: var(--color-card);
-    display: flex; align-items: center; justify-content: center; padding: 2rem; text-align: center;
+    aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; padding: var(--space-8); text-align: center;
+    background: var(--gradient-navy-orange);
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
   }
+  .about__photo .missing { color: var(--white); }
 
-  .about__services { padding-bottom: clamp(6rem, 10vw, 10rem); }
-  .about__h2 { margin-bottom: 5rem; font-size: clamp(2.5rem, 4vw, 4.5rem); line-height: 1.065; }
-  .services { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4rem; }
-  .service { flex: 1 1 18rem; }
-  .service__num {
-    font-size: 0.875rem; color: var(--color-muted);
-    padding-bottom: 2rem; margin-bottom: 2.5rem; border-bottom: 1px solid var(--color-border);
+  .services { list-style: none; margin: var(--space-12) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8); }
+  .service { display: grid; align-content: start; gap: var(--space-4); padding: var(--space-6); background: var(--surface); border-top: 4px solid var(--action); }
+  .service__top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); margin-bottom: var(--space-4); }
+  .service__num { font-family: var(--font-display); font-weight: 800; font-size: 56px; line-height: 0.95; color: var(--surface-raised); -webkit-text-stroke: 1px var(--text-muted); }
+
+  .brands {
+    list-style: none; margin: var(--space-12) 0; padding: 0;
+    display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-8);
+    font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: var(--fs-display-s); line-height: 1.1;
   }
-  .service__title { margin-bottom: 1.25rem; font-size: clamp(1.75rem, 2.3vw, 2.5rem); line-height: 1.3; }
-  .service p:last-child { line-height: 1.66; }
+  .brands li { color: var(--text-muted); transition: color var(--duration-fast) var(--ease-out); }
+  .brands li:hover { color: var(--text); }
 
-  .about__brands { padding-bottom: clamp(6rem, 10vw, 10rem); }
-  .about__brand-list {
-    margin: 1.75rem 0 4.5rem; padding-top: 2.5rem; border-top: 1px solid var(--color-border);
-    font-size: var(--fs-intro); line-height: 1.4;
-  }
-
-  @media (max-width: 800px) {
-    .about__arrow { right: 0; }
+  @media (max-width: 900px) {
+    .about__bio { grid-template-columns: 1fr; }
+    .services { grid-template-columns: 1fr; }
   }
 </style>

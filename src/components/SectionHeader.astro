@@ -1,0 +1,33 @@
+---
+/** Encabezado de sección: eyebrow numerado en accent-text, hairline inclinada y título display. */
+interface Props {
+  index?: string;
+  eyebrow: string;
+  title?: string;
+  lead?: string;
+  /** h1 en la cabecera de una página; h2 en las secciones. */
+  as?: 'h1' | 'h2';
+  size?: 'xl' | 'l' | 'm';
+}
+const { index, eyebrow, title, lead, as: Tag = 'h2', size = 'l' } = Astro.props;
+---
+<header class="sh">
+  <p class="sh__eyebrow">
+    {index && <span class="sh__index">{index}</span>}
+    <span class="rule" aria-hidden="true"></span>
+    <span>{eyebrow}</span>
+  </p>
+  {title && <Tag class:list={['sh__title', `display-${size}`]} data-reveal set:html={title} />}
+  {lead && <p class="sh__lead body-l">{lead}</p>}
+  <slot />
+</header>
+
+<style>
+  .sh { display: grid; gap: var(--space-6); }
+  .sh__eyebrow {
+    display: flex; align-items: center; gap: var(--space-3);
+    color: var(--accent-text); font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+  }
+  .sh__index { font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: 0.02em; }
+  .sh__lead { max-width: var(--measure); color: var(--text-muted); }
+</style>

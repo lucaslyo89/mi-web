@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import MagneticButton from '../components/MagneticButton.astro';
+import Button from '../components/Button.astro';
+import SectionHeader from '../components/SectionHeader.astro';
 import { t, type Lang } from '../i18n/utils';
 import { site } from '../data/site';
 
@@ -14,52 +15,46 @@ const fields = [
   { n: 5, name: 'message', type: 'textarea', required: true, autocomplete: 'off' },
 ] as const;
 ---
-<Base lang={lang} page="contact" title={t(lang, 'nav.contact')} description={t(lang, 'contact.metaDescription')} navTone="light" dark footer="bar">
+<Base lang={lang} page="contact" title={t(lang, 'nav.contact')} description={t(lang, 'contact.metaDescription')} footer="bar">
   <section class="container page-head contact">
     <div class="contact__main">
-      <div class="contact__head">
-        <h1 class="h1" data-reveal set:html={t(lang, 'contact.title')} />
-        <div class="avatar" aria-hidden="true">LB</div>
-      </div>
+      <SectionHeader as="h1" size="xl" eyebrow={t(lang, 'nav.contact')} title={t(lang, 'contact.title')} lead={t(lang, 'contact.lead')} />
 
-      <!-- Sin servicio de formulario todavía: arma un mail con los datos (scripts en esta página). -->
+      <!-- Sin servicio de formulario todavía: arma un mail con los datos. -->
       <form class="form" action={`mailto:${site.email}`} method="post" enctype="text/plain"
         data-contact-form data-email={site.email} data-subject={t(lang, 'contact.subject')} novalidate>
         {fields.map((f) => (
-          <div class="field">
-            <span class="field__num" aria-hidden="true">{String(f.n).padStart(2, '0')}</span>
-            <label class="field__body">
-              <span class="field__q">{t(lang, `contact.q${f.n}`)}</span>
-              {f.type === 'textarea'
-                ? <textarea name={f.name} rows="3" required={f.required} placeholder={t(lang, `contact.p${f.n}`)}></textarea>
-                : <input name={f.name} type={f.type} required={f.required} autocomplete={f.autocomplete} placeholder={t(lang, `contact.p${f.n}`)} />}
+          <div class:list={['field', { 'field--wide': f.type === 'textarea' }]}>
+            <label class="field__label" for={`f-${f.name}`}>
+              <span class="field__num">{String(f.n).padStart(2, '0')}</span>{t(lang, `contact.q${f.n}`)}{f.required && <span aria-hidden="true"> *</span>}
             </label>
+            {f.type === 'textarea'
+              ? <textarea class="input" id={`f-${f.name}`} name={f.name} rows="5" required={f.required} placeholder={t(lang, `contact.p${f.n}`)}></textarea>
+              : <input class="input" id={`f-${f.name}`} name={f.name} type={f.type} required={f.required} autocomplete={f.autocomplete} placeholder={t(lang, `contact.p${f.n}`)} />}
           </div>
         ))}
         <p class="form__error" role="alert" hidden>{t(lang, 'contact.error')}</p>
-        <div class="form__line">
-          <div class="form__submit">
-            <MagneticButton type="submit" variant="accent">{t(lang, 'contact.send')}</MagneticButton>
-          </div>
+        <div class="form__submit">
+          <Button type="submit" arrow>{t(lang, 'contact.send')}</Button>
+          <p class="form__note">{t(lang, 'contact.note')}</p>
         </div>
-        <p class="form__note">{t(lang, 'contact.note')}</p>
       </form>
     </div>
 
     <aside class="contact__aside">
       <div>
-        <p class="label">{t(lang, 'contact.contact')}</p>
+        <p class="label label--accent">{t(lang, 'contact.contact')}</p>
         <p><a class="link" href={`mailto:${site.email}`}>{site.email}</a></p>
       </div>
       <div>
-        <p class="label">{t(lang, 'contact.details')}</p>
+        <p class="label label--accent">{t(lang, 'contact.details')}</p>
         <p set:html={t(lang, 'contact.detailsValue')} />
       </div>
       <div>
-        <p class="label">{t(lang, 'footer.socials')}</p>
+        <p class="label label--accent">{t(lang, 'footer.socials')}</p>
         <ul class="contact__socials">
           {site.socials.map((s) => (
-            <li>{s.href ? <a class="link" href={s.href} target="_blank" rel="noopener">{s.label}</a> : <span class="missing">{s.label} [FALTA: link]</span>}</li>
+            <li>{s.href ? <a class="link" href={s.href} target="_blank" rel="noopener">{s.label} ↗</a> : <span class="missing">{s.label} [FALTA: link]</span>}</li>
           ))}
         </ul>
       </div>
@@ -73,22 +68,18 @@ const fields = [
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const error = form.querySelector<HTMLElement>('.form__error')!;
+      form.querySelectorAll('.field').forEach((f) => f.classList.remove('field--error'));
       if (!form.checkValidity()) {
         error.hidden = false;
+        form.querySelectorAll<HTMLElement>(':invalid').forEach((el) => el.closest('.field')?.classList.add('field--error'));
         form.querySelector<HTMLElement>(':invalid')?.focus();
         return;
       }
       error.hidden = true;
       const data = new FormData(form);
       const get = (k: string) => String(data.get(k) ?? '').trim();
-      const body = [
-        get('message'),
-        '',
-        '—',
-        `${get('name')} <${get('email')}>`,
-        get('company'),
-        get('looking'),
-      ].filter((line, i) => i < 4 || line).join('\n');
+      const body = [get('message'), '', '—', `${get('name')} <${get('email')}>`, get('company'), get('looking')]
+        .filter((line, i) => i < 4 || line).join('\n');
       const subject = `${form.dataset.subject} — ${get('name')}`;
       window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
@@ -96,39 +87,35 @@ const fields = [
 </script>
 
 <style>
-  .contact { display: flex; flex-wrap: wrap; gap: 5rem; padding-bottom: 7.5rem; }
-  .contact__main { flex: 1 1 40rem; max-width: 56rem; }
-  .contact__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 2rem; margin-bottom: 6rem; }
-
-  .field {
-    display: flex; gap: 2.5rem; padding: 3rem 0;
-    border-top: 1px solid var(--color-border-on-dark);
+  .contact { display: grid; grid-template-columns: 8fr 4fr; gap: var(--space-16); padding-bottom: var(--section-pad); }
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8) var(--space-6); margin-top: var(--space-16); }
+  .field { display: grid; gap: var(--space-2); }
+  .field--wide, .form__error, .form__submit { grid-column: 1 / -1; }
+  .field__label { display: flex; align-items: baseline; gap: var(--space-3); font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); }
+  .field__num { font-family: var(--font-display); font-weight: 800; font-size: 20px; letter-spacing: 0.02em; color: var(--accent-text); }
+  .input {
+    width: 100%; font: inherit; font-size: 18px; line-height: 28px; color: var(--text);
+    background: var(--surface-raised); border: 1px solid var(--border); border-bottom: 2px solid var(--text-muted);
+    border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); resize: vertical;
+    transition: border-color var(--duration-fast) var(--ease-out);
   }
-  .field__num { width: 1.75rem; padding-top: 0.5rem; font-size: 0.875rem; color: var(--color-muted-on-dark); }
-  .field__body { flex: 1; display: flex; flex-direction: column; }
-  .field__q { font-size: clamp(1.4rem, 1.8vw, 1.75rem); }
-  .field input, .field textarea {
-    width: 100%; border: 0; background: transparent; color: var(--color-white);
-    padding: 0.5rem 0 0; font: 500 clamp(1.4rem, 1.8vw, 1.75rem) var(--font-body); resize: vertical;
-  }
-  .field input::placeholder, .field textarea::placeholder { color: var(--color-muted-on-dark); opacity: 0.7; }
-  .field input:focus-visible, .field textarea:focus-visible { outline: none; }
-  .field:focus-within { border-top-color: var(--color-white); }
-  .field:focus-within .field__num { color: var(--color-white); }
+  .input::placeholder { color: var(--text-muted); opacity: 0.8; }
+  .input:hover { border-bottom-color: var(--text); }
+  .input:focus-visible { border-bottom-color: var(--action); }
+  .field--error .input { border-bottom-color: var(--action); }
+  .form__error { color: var(--accent-text); font-weight: 600; }
+  .form__submit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); margin-top: var(--space-4); }
+  .form__note { font-size: 16px; line-height: 24px; color: var(--text-muted); }
 
-  .form__error { color: var(--color-focus); padding-bottom: 1.5rem; }
-  .form__line { position: relative; height: 1px; background: var(--color-border-on-dark); margin-bottom: 7rem; }
-  .form__submit { position: absolute; right: 10%; top: 50%; translate: 0 -50%; }
-  .form__note { font-size: 0.95rem; color: var(--color-muted-on-dark); }
+  .contact__aside { display: grid; align-content: start; gap: var(--space-8); padding: var(--space-8); margin-top: calc(var(--space-24) + 40px); background: var(--surface); border-left: 4px solid var(--action); }
+  .contact__aside .label { margin-bottom: var(--space-2); }
+  .contact__socials { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+  .link { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 6px; transition: text-decoration-color var(--duration-fast) var(--ease-out); }
+  .link:hover { text-decoration-color: currentColor; }
 
-  .contact__aside { flex: 0 1 17.5rem; display: flex; flex-direction: column; gap: 3rem; padding-top: clamp(0rem, 14vw, 13.75rem); }
-  .contact__aside .label { margin-bottom: 0.75rem; }
-  .contact__socials { list-style: none; margin: 0; padding: 0; }
-  .link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size var(--dur-fast) var(--ease); }
-  .link:hover { background-size: 100% 1px; }
-
-  @media (max-width: 800px) {
-    .field { gap: 1.25rem; }
-    .form__submit { right: 0; }
+  @media (max-width: 900px) {
+    .contact { grid-template-columns: 1fr; }
+    .contact__aside { margin-top: 0; }
+    .form { grid-template-columns: 1fr; }
   }
 </style>
