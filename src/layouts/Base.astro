@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import Isotipo from '../components/Isotipo.astro';
 import Loader from '../components/Loader.astro';
 import isotipo from '../assets/brand/isotipo.png';
 import rajdhaniUrl from '../assets/fonts/Rajdhani-Regular.ttf?url';
@@ -51,7 +52,7 @@ const touchIcon = await getImage({ src: isotipo, width: 180, height: 180, format
     <link rel="apple-touch-icon" href={touchIcon.src} />
     <link rel="preload" href={rajdhaniUrl} as="font" type="font/ttf" crossorigin />
     <link rel="preload" href={rajdhaniMediumUrl} as="font" type="font/ttf" crossorigin />
-    {page === 'home' && <link rel="preload" href={michromaUrl} as="font" type="font/woff2" crossorigin />}
+    <link rel="preload" href={michromaUrl} as="font" type="font/woff2" crossorigin />
     {alternates && locales.map((l) => (
       <link rel="alternate" hreflang={l} href={new URL(alternates[l], site).href} />
     ))}
@@ -76,9 +77,11 @@ const touchIcon = await getImage({ src: isotipo, width: 180, height: 180, format
   <body>
     <a class="skip-link" href="#main">{t(lang, 'nav.skip')}</a>
     <Loader lang={lang} />
-    <div class="curtain" aria-hidden="true">
+    <div class:list={['curtain', page === 'home' && 'curtain--home']} aria-hidden="true">
       <div class="curtain__panel curtain__panel--accent"></div>
       <div class="curtain__panel"></div>
+      <!-- Hacia la home la cortina muestra el isotipo en vez del nombre de la página -->
+      <div class="curtain__logo"><Isotipo /></div>
       <p class="curtain__title">
         <span class="curtain__mask"><span class="curtain__text">{curtainTitle ?? title ?? 'Lucaslyo'}</span></span>
         <span class="curtain__line"></span>

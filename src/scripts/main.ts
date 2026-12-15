@@ -106,8 +106,8 @@ function initMagnetic() {
 }
 
 /* ---------- Pantalla de carga (primera visita) ----------
-   El isotipo se dibuja en contorno, se llena de abajo hacia arriba con un borde diagonal que sigue
-   el porcentaje y, al completarse, la "L" chica hace un pequeño impulso. Después la pantalla sale
+   Las tres L se dibujan en contorno, se llena de abajo hacia arriba con un borde diagonal que sigue
+   el porcentaje y, al completarse, las L se abren en diagonal y vuelven a su lugar. Después la pantalla sale
    hacia arriba con el borde inferior inclinado. */
 function initLoader(): Promise<void> {
   const loader = document.querySelector<HTMLElement>('.loader');
@@ -117,14 +117,15 @@ function initLoader(): Promise<void> {
   const inner = loader.querySelector<HTMLElement>('.loader__inner')!;
   const outline = loader.querySelectorAll<SVGPathElement>('.loader__outline path');
   const poly = loader.querySelector<SVGPolygonElement>('[data-loader-poly]')!;
-  const small = loader.querySelector<SVGPathElement>('.iso__small')!;
+  const layers = loader.querySelectorAll<SVGPathElement>('.iso__l');
   const count = loader.querySelector<HTMLElement>('[data-loader-count]')!;
   const meta = loader.querySelector<HTMLElement>('.loader__meta')!;
   const state = { p: 0 };
-  const SLANT = 6; // inclinación del borde de llenado, en unidades del isotipo
+  const W = 568, H = 459;
+  const SLANT = 90; // inclinación del borde de llenado, en unidades del isotipo
   const draw = () => {
-    const level = 34 - state.p * 35;
-    poly.setAttribute('points', `0,${level + SLANT} 48,${level} 48,40 0,40`);
+    const level = H - state.p * (H + SLANT);
+    poly.setAttribute('points', `0,${level + SLANT} ${W},${level} ${W},${H} 0,${H}`);
     count.textContent = String(Math.round(state.p * 100));
   };
   draw();
@@ -144,8 +145,8 @@ function initLoader(): Promise<void> {
       .to(state, { p: 1, duration: 1.7, ease: 'power2.inOut', onUpdate: draw }, 0.35)
       .to(outline, { opacity: 0, duration: 0.5, ease: 'power2.out' }, '-=0.3')
       // La "L" chica toma impulso en diagonal y vuelve a su lugar.
-      .to(small, { x: 1.4, y: -1.4, duration: 0.35, ease: 'power2.out' }, '<')
-      .to(small, { x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, 0.45)' })
+      .to(layers, { x: (i) => i * 14, y: (i) => -i * 14, duration: 0.35, ease: 'power2.out', stagger: 0.05 }, '<')
+      .to(layers, { x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, 0.45)', stagger: 0.05 })
       .to(inner, { y: -30, opacity: 0, duration: 0.6, ease: 'power2.in' }, '-=0.35')
       .to(loader, { clipPath: 'polygon(0% 0%, 100% 0%, 100% -15%, 0% 0%)', duration: 1.1, ease: EASE }, '<0.15');
   });
@@ -163,6 +164,7 @@ function initCurtain() {
   const text = curtain.querySelector<HTMLElement>('.curtain__text')!;
   const line = curtain.querySelector<HTMLElement>('.curtain__line')!;
   const title = curtain.querySelector<HTMLElement>('.curtain__title')!;
+  const logoLayers = curtain.querySelectorAll<SVGPathElement>('.curtain__logo .iso__l');
   const page = () => document.querySelectorAll<HTMLElement>('#main, .footer, .nav');
   const arriving = root.classList.contains('is-arriving');
   // x: 0 anula el translateX del CSS: el movimiento va solo por xPercent.
@@ -170,11 +172,14 @@ function initCurtain() {
   gsap.set(title, { opacity: 1 });
   gsap.set(text, { yPercent: arriving ? 0 : 110 });
   gsap.set(line, { scaleX: arriving ? 1 : 0 });
+  gsap.set(logoLayers, arriving ? { opacity: 1 } : { x: -120, y: 120, opacity: 0 });
 
   if (arriving) {
     const content = document.querySelectorAll<HTMLElement>('#main, .footer');
     gsap.timeline({ onComplete: () => root.classList.remove('is-arriving') })
       .to(text, { yPercent: -110, duration: 0.6, ease: 'power3.in', delay: 0.1 })
+      // Las L del isotipo salen en diagonal, de la chica a la grande.
+      .to([...logoLayers].reverse(), { x: 150, y: -150, opacity: 0, duration: 0.6, ease: 'power3.in', stagger: 0.06 }, '<')
       .to(line, { scaleX: 0, transformOrigin: '100% 50%', duration: 0.6, ease: 'power3.in' }, '<')
       // El panel navy sale primero y deja ver por un instante la capa de acento.
       .to([...panels].reverse(), { xPercent: 130, duration: 1.2, ease: EASE, stagger: 0.09 }, '-=0.15')
@@ -197,6 +202,8 @@ function initCurtain() {
     leaving = true;
     const name = (a.dataset.curtain ?? a.textContent ?? '').replace(/[→↗←]/g, '').replace(/^\s*\d{2}\s*/, '').trim();
     text.textContent = name && name.length < 40 ? name : 'Lucaslyo';
+    const toHome = /\/(es|en)\/?$/.test(dest.pathname) || a.classList.contains('nav__brand');
+    curtain.classList.toggle('curtain--home', toHome);
     try { sessionStorage.setItem('lb-transition', '1'); } catch { /* sin storage */ }
     curtain.classList.add('is-active');
 
@@ -210,7 +217,8 @@ function initCurtain() {
       .fromTo(panels, { xPercent: -130 }, { xPercent: 0, duration: 1, ease: EASE, stagger: 0.09 }, '<')
       // El título entra recién con la pantalla tapada.
       .to(text, { yPercent: 0, duration: 0.7, ease: EASE_OUT }, '>-0.05')
-      .to(line, { scaleX: 1, transformOrigin: '0% 50%', duration: 0.7, ease: 'power3.inOut' }, '<0.1');
+      .to(line, { scaleX: 1, transformOrigin: '0% 50%', duration: 0.7, ease: 'power3.inOut' }, '<0.1')
+      .to(logoLayers, { x: 0, y: 0, opacity: 1, duration: 0.8, ease: EASE_OUT, stagger: 0.08 }, '<-0.1');
   });
 
   // Volver con "atrás" (bfcache): la cortina no debe quedar tapando.
@@ -221,12 +229,15 @@ function initCurtain() {
     gsap.set(panels, { xPercent: -130 });
     gsap.set(text, { yPercent: 110 });
     gsap.set(line, { scaleX: 0 });
+    gsap.set(logoLayers, { x: -120, y: 120, opacity: 0 });
     gsap.set(page(), { clearProps: 'transform,opacity' });
     document.querySelectorAll<HTMLElement>('.menu__label, .menu__links a, .menu__lang, .menu__close').forEach((el) => gsap.set(el, { clearProps: 'transform,opacity' }));
   });
 }
 
-/* ---------- Entrada del hero ---------- */
+/* ---------- Entrada del hero y sus escenas ----------
+   Escena 1: retrato delante del isotipo. Escena 2: el retrato baja y las tres L se separan.
+   Se alternan cada 7 s mientras el hero está a la vista. */
 function initHero(delay = 0) {
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   if (!hero) return;
@@ -236,25 +247,53 @@ function initHero(delay = 0) {
   const lines = hero.querySelectorAll<HTMLElement>('.hero__line');
   const photo = hero.querySelector<HTMLElement>('.hero__photo');
   const mark = hero.querySelector<HTMLElement>('.hero__mark');
-  const ghost = hero.querySelector<SVGElement>('.hero__iso--ghost');
-  const small = mark?.querySelector<SVGPathElement>('.hero__iso:not(.hero__iso--ghost) .iso__small');
-  gsap.set([photo, mark, words, items], { visibility: 'visible' });
+  const art = hero.querySelector<HTMLElement>('.hero__ba');
+  const ghost = hero.querySelector<SVGElement>('.ba__ghost');
+  const [l1, l2, l3] = [...hero.querySelectorAll<HTMLElement>('.ba__l')];
+  const dots = hero.querySelectorAll<HTMLElement>('.hero__dots li');
+  gsap.set([photo, mark, words, items, hero.querySelector('.hero__dots')], { visibility: 'visible' });
+  dots[0]?.classList.add('is-on');
 
   gsap.timeline({ delay })
-    // El isotipo aparece con un barrido diagonal y se asienta; su contorno se separa después.
-    .fromTo(mark, { clipPath: 'polygon(0% 100%, 0% 100%, -30% 100%, -30% 100%)', scale: 0.94 },
-      { clipPath: 'polygon(0% -20%, 130% -20%, 100% 120%, -30% 120%)', scale: 1, duration: 1.8, ease: EASE, clearProps: 'clipPath' })
-    .from(ghost, { xPercent: -3.5, yPercent: 4, opacity: 0, duration: 1.4, ease: EASE_OUT }, '-=0.7')
-    .from(small ?? [], { x: -2, y: 2, duration: 1.2, ease: 'elastic.out(1, 0.5)' }, '<')
+    // Las tres L entran escalonadas en diagonal, de la grande a la chica.
+    .from([l1, l2, l3], { xPercent: -6, yPercent: 8, opacity: 0, duration: 1.6, ease: EASE_OUT, stagger: 0.14 })
+    .from(ghost, { xPercent: -3, yPercent: 4, opacity: 0, duration: 1.4, ease: EASE_OUT }, 0.6)
     .from(photo, { y: 80, opacity: 0, duration: 1.6, ease: EASE_OUT }, 0.45)
     .from(bars, { xPercent: 120, opacity: 0, duration: 1.6, ease: EASE_OUT, stagger: 0.12 }, 0.6)
     .from(lines, { opacity: 0, duration: 1.2, ease: 'power2.out', stagger: 0.1 }, 0.4)
     .from(words, { yPercent: 110, duration: 1.3, ease: EASE_OUT, stagger: 0.12 }, 0.5)
-    .from(items, { y: 30, opacity: 0, duration: 1.1, ease: EASE_OUT, stagger: 0.1 }, 0.9);
+    .from(items, { y: 30, opacity: 0, duration: 1.1, ease: EASE_OUT, stagger: 0.1 }, 0.9)
+    .add(() => startScenes(), '+=1');
 
-  // Profundidad: con el mouse las capas se desplazan según data-depth; con el scroll se separan.
+  // Cambio de escena: una sola línea de tiempo que se reproduce hacia adelante o hacia atrás.
+  const scene = gsap.timeline({ paused: true, defaults: { duration: 1.6, ease: EASE } })
+    .to(photo, { y: 60, opacity: 0, duration: 1.1, ease: 'power3.in' }, 0)
+    .to(art, { scale: 1.14, xPercent: -10, yPercent: 2 }, 0.3)
+    .to(l1, { xPercent: -4, yPercent: 4 }, 0.3)
+    .to(l3, { xPercent: 6, yPercent: -7 }, 0.3)
+    .to(ghost, { opacity: 0, duration: 0.8 }, 0.3);
+  let current = 0;
+  let timer = 0;
+  let visible = true;
+  const show = (i: number) => {
+    current = i;
+    dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
+    if (i === 1) scene.timeScale(1).play();
+    else {
+      // De vuelta: las L se juntan y el retrato sube con su curva de entrada.
+      scene.timeScale(1.15).reverse();
+    }
+  };
+  function startScenes() {
+    clearInterval(timer);
+    timer = window.setInterval(() => { if (visible && !document.hidden) show(current ? 0 : 1); }, 6000);
+  }
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(hero);
+
+  // Profundidad: con el mouse las capas se desplazan según data-depth; con el scroll el isotipo sube
+  // más lento que el texto. El retrato no se mueve con el scroll para que nunca se vea su corte.
   const layers = [...hero.querySelectorAll<HTMLElement>('[data-depth]')];
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  if (canHover) {
     const movers = layers.map((el) => {
       const d = Number(el.dataset.depth);
       return { d, x: gsap.quickTo(el, 'x', { duration: 1.4, ease: 'power3.out' }), y: gsap.quickTo(el, 'y', { duration: 1.4, ease: 'power3.out' }) };
@@ -265,9 +304,9 @@ function initHero(delay = 0) {
       movers.forEach((m) => { m.x(nx * 18 * m.d); m.y(ny * 12 * m.d); });
     });
   }
-  layers.forEach((el) => {
+  layers.filter((el) => el !== photo).forEach((el) => {
     gsap.to(el, {
-      yPercent: -6 * Number(el.dataset.depth), ease: 'none',
+      yPercent: 8 * Number(el.dataset.depth), ease: 'none',
       scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
     });
   });

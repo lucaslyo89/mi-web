@@ -1,0 +1,52 @@
+---
+/**
+ * Isotipo con textura de fluido animada: cada "L" es una capa con la textura recortada por su forma
+ * (mask), que se desplaza lento y a distinta velocidad por capa, como líquido detrás del vidrio.
+ * - ghost: contorno naranja desplazado detrás de las capas.
+ * - Las capas llevan .ba__l1/2/3 para animarlas desde el script (entrada, cambios de escena).
+ * Con prefers-reduced-motion la textura queda quieta.
+ */
+import { getImage } from 'astro:assets';
+import fluido from '../assets/textures/fluido-azul.jpg';
+import { iso } from '../data/isotipo';
+
+interface Props { class?: string; ghost?: boolean; size?: number }
+const { class: cls, ghost = false, size = 1000 } = Astro.props;
+const tex = await getImage({ src: fluido, width: size, format: 'webp' });
+const mask = (d: string) =>
+  `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='${iso.viewBox}'><path d='${d}'/></svg>`)}")`;
+---
+<div class:list={['ba', cls]} aria-hidden="true" style={`--tex:url(${tex.src})`}>
+  {ghost && (
+    <svg class="ba__ghost" viewBox={iso.viewBox} xmlns="http://www.w3.org/2000/svg" focusable="false">
+      {iso.layers.map((d) => <path d={d} />)}
+    </svg>
+  )}
+  {iso.layers.map((d, i) => (
+    <span class={`ba__l ba__l${i + 1}`} style={`-webkit-mask-image:${mask(d)};mask-image:${mask(d)}`}></span>
+  ))}
+</div>
+
+<style>
+  /* :where para que quien lo use pueda posicionarlo sin pelear especificidad */
+  :global(:where(.ba)) { position: relative; aspect-ratio: 567.78 / 458.98; }
+  .ba__l {
+    position: absolute; inset: 0; display: block;
+    -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    background-image: var(--shade), var(--tex);
+    background-size: 100% 100%, 170% auto;
+    animation: ba-drift var(--speed) ease-in-out infinite alternate;
+  }
+  /* Cada capa con su luz y su velocidad: la de afuera más oscura, la chica más luminosa */
+  .ba__l1 { --shade: linear-gradient(200deg, rgba(0, 20, 45, 0.1), rgba(0, 20, 45, 0.55)); --speed: 26s; }
+  .ba__l2 { --shade: linear-gradient(200deg, rgba(0, 20, 45, 0), rgba(0, 20, 45, 0.3)); --speed: 20s; animation-delay: -6s; }
+  .ba__l3 { --shade: linear-gradient(200deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0)); --speed: 15s; animation-delay: -3s; }
+  @keyframes ba-drift {
+    0% { background-position: 0 0, 0% 20%; }
+    50% { background-position: 0 0, 60% 70%; }
+    100% { background-position: 0 0, 100% 35%; }
+  }
+  .ba__ghost { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; translate: 3% -4%; }
+  .ba__ghost path { fill: none; stroke: var(--orange-300); stroke-width: 1.4; opacity: 0.55; vector-effect: non-scaling-stroke; }
+  @media (prefers-reduced-motion: reduce) { .ba__l { animation: none; } }
+</style>

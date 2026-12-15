@@ -61,7 +61,9 @@
   /* Formas */
   --radius-0: 0;
   --font-heading: "Rajdhani", system-ui, sans-serif;
-  --font-name: "Michroma", "Rajdhani", sans-serif;   /* solo el nombre del hero */
+  --font-name: "Michroma", "Rajdhani", sans-serif;
+  /* Números (stats, índices, contadores): Michroma, ancha y técnica, en lugar de una condensada */
+  --font-num: "Michroma", "Rajdhani", sans-serif;   /* solo el nombre del hero */
   --radius-sm: 6px;
   --radius-md: 14px;
   --radius-lg: 24px;

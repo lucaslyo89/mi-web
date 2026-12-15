@@ -31,6 +31,21 @@ button { font: inherit; color: inherit; }
 .container { width: 100%; max-width: calc(var(--container-max) + 2 * var(--container-pad)); margin-inline: auto; padding-inline: var(--container-pad); }
 .section { padding-block: var(--section-pad); }
 .page-head { padding-top: calc(var(--nav-h) + var(--space-24)); }
+/* Encabezado con el isotipo de textura animada, recortado contra el borde derecho */
+.head-art { position: relative; overflow: hidden; }
+.head-art__text { position: relative; z-index: 1; }
+.head-art .head-art__ba { position: absolute; pointer-events: none; }
+.head-art .head-art__ba--about { width: min(52vw, 760px); right: -8vw; top: 50%; translate: 0 -38%; opacity: 0.9; }
+/* Contacto: más grande y girado, solo asoma una parte; las L flotan separadas */
+.head-art .head-art__ba--contact { width: min(70vw, 1000px); right: -26vw; top: 60%; translate: 0 -50%; rotate: -8deg; opacity: 0.75; }
+.head-art .head-art__ba .ba__l2 { animation-name: ba-drift, ba-float; animation-duration: 20s, 9s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
+.head-art .head-art__ba .ba__l3 { animation-name: ba-drift, ba-float; animation-duration: 15s, 7s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
+@keyframes ba-float { from { translate: 0 0; } to { translate: 1.5% -2%; } }
+@media (max-width: 900px) {
+  .head-art .head-art__ba--about { width: 90vw; right: -40vw; opacity: 0.45; }
+  .head-art .head-art__ba--contact { width: 120vw; right: -70vw; opacity: 0.4; }
+}
+@media (prefers-reduced-motion: reduce) { .head-art__ba .ba__l { animation: none; } }
 
 /* ---------- Tipografía ---------- */
 /* Nombre del hero: Big Shoulders. Títulos: Rajdhani 600 en tipo oración, más livianos. */
@@ -90,7 +105,7 @@ button { font: inherit; color: inherit; }
    Hasta que el script los anima, los textos que entran quedan ocultos: así no se ven un instante
    y saltan. La máscara de cada línea deja aire abajo para no cortar las colas (g, p, y). */
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal], .js [data-hero-word], .js [data-hero-in], .js .hero__photo, .js .hero__mark { visibility: hidden; }
+  .js [data-reveal], .js [data-hero-word], .js [data-hero-in], .js .hero__photo, .js .hero__mark, .js .hero__dots { visibility: hidden; }
 }
 .rl-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
 
@@ -152,6 +167,9 @@ button.tag:hover { color: var(--text); border-color: var(--text-muted); }
 .curtain__text { display: block; }
 .curtain__line { display: block; width: min(240px, 40vw); height: 1px; background: var(--accent-text); transform-origin: 0 50%; }
 .curtain.is-active { pointer-events: auto; }
+.curtain__logo { position: absolute; left: 50%; top: 50%; width: clamp(110px, 14vw, 170px); translate: -50% -50%; display: none; }
+.curtain--home .curtain__logo { display: block; }
+.curtain--home .curtain__title { display: none; }
 /* Al llegar desde otra página, el contenido espera tapado hasta que la cortina se va */
 .is-arriving #main, .is-arriving .footer { opacity: 0; }
 .is-arriving .curtain__panel { transform: translateX(0) skewX(var(--angle-soft)); }
@@ -164,7 +182,7 @@ button.tag:hover { color: var(--text); border-color: var(--text-muted); }
 /* ---------- Stat (barra de acción inclinada a la izquierda) ---------- */
 .stat { position: relative; display: grid; gap: var(--space-2); padding-left: var(--space-6); }
 .stat::before { content: ''; position: absolute; left: 0; top: 6px; height: 44px; width: 3px; border-radius: 3px; background: var(--action); }
-.stat__value { font-family: var(--font-display); font-weight: 300; font-size: 56px; line-height: 0.95; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
+.stat__value { font-family: var(--font-num); font-weight: 400; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .stat__label { font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); max-width: 24ch; }
 
 /* ---------- Barrido diagonal suave de entrada (scripts/main.ts anima --wipe de 0 a 1) ----------

@@ -10,6 +10,27 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-15 (noche, 8) — v8: logo de tres capas, hero en dos escenas y números en Michroma
+
+**Hecho**
+- `v7-base` quedó guardada antes de los cambios.
+- Logo nuevo (`Logo Animacion.svg`): tres L escalonadas, cada una en su path. Se usa en la carga, en el menú, en el favicon y en la cortina cuando vas a la home (las L entran y salen en diagonal).
+- `BrandArt`: isotipo con la textura de fluido recortada por cada L y en movimiento lento, a distinta velocidad por capa.
+- Hero:
+  - Dos escenas que se alternan cada 6 s: retrato delante del isotipo, y el isotipo solo con las L separadas.
+  - El retrato arranca por debajo del borde y no se mueve con el scroll, así no se ve el corte.
+  - Sin la línea "Product & Game Designer · Buenos Aires".
+  - Ocupa toda la pantalla (antes tenía un alto máximo y en pantallas altas quedaba una franja abajo).
+  - En mobile: solo nombre y botones; la imagen arriba.
+- Sobre mí y Contacto: encabezado con el isotipo de textura animada, recortado contra el borde. En Contacto va girado y las L flotan.
+- Números (stats, índices, contador de carga, menú): Michroma con el token `--font-num`, en lugar de Big Shoulders, que era muy condensada.
+- 404: la L chica del logo nuevo se cae.
+- Design system: logo, tipografía y motion actualizados; `assets/logos/isotipo.svg` es el vector nuevo.
+
+**Pendiente**
+- Imagen para compartir en redes.
+- Sincronizar el design system con su artifact.
+
 ## 2026-12-15 (noche, 7) — v7: logo animado, hero de marca y cierre de la base
 
 **Prioridad:** cerrar primero el diseño base. Casos, CV, formulario y dominio van después.

@@ -1,12 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
-import Isotipo from '../components/Isotipo.astro';
-import { getImage } from 'astro:assets';
-import fluido from '../assets/textures/fluido-azul.jpg';
+import BrandArt from '../components/BrandArt.astro';
 import { t, url } from '../i18n/utils';
 // En un sitio estático el 404 es uno solo: va en español con salida a ambos idiomas.
-const tex = await getImage({ src: fluido, width: 800, format: 'webp' });
 ---
 <Base lang="es" title="404" curtainTitle="404">
   <section class="nf container page-head">
@@ -21,13 +18,7 @@ const tex = await getImage({ src: fluido, width: 800, format: 'webp' });
     </div>
     <!-- El isotipo "perdió" su pieza chica: se cayó y quedó inclinada -->
     <div class="nf__art" aria-hidden="true">
-      <Isotipo id="nf" class="nf__iso" fill="url(#nf-tex)">
-        <Fragment slot="defs">
-          <pattern id="nf-tex" patternUnits="userSpaceOnUse" x="6.4" y="5.3" width="35.2" height="28.6">
-            <image href={tex.src} x="0" y="0" width="35.2" height="28.6" preserveAspectRatio="xMidYMid slice" />
-          </pattern>
-        </Fragment>
-      </Isotipo>
+      <BrandArt class="nf__iso" size={800} />
     </div>
   </section>
 </Base>
@@ -39,23 +30,23 @@ const tex = await getImage({ src: fluido, width: 800, format: 'webp' });
   }
   .nf__text { display: grid; gap: var(--space-6); }
   .nf__actions { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-6); }
-  .nf__art :global(.nf__iso) { width: 100%; height: auto; filter: drop-shadow(0 30px 60px rgba(0, 10, 25, 0.5)); }
-  .nf__art :global(.iso__small) {
-    transform-box: fill-box; transform-origin: 0% 100%;
-    transform: translate(1px, 16px) rotate(24deg);
-    animation: nf-fall 1.6s 0.6s cubic-bezier(0.5, 0, 0.75, 0) both;
+  .nf__art :global(.nf__iso) { width: 100%; filter: drop-shadow(0 30px 60px rgba(0, 10, 25, 0.5)); }
+  .nf__art :global(.ba__l3) {
+    transform-origin: 72% 43%;
+    transform: translate(1%, 52%) rotate(24deg);
+    animation: nf-fall 1.6s 0.6s cubic-bezier(0.5, 0, 0.75, 0) both, ba-drift 15s ease-in-out infinite alternate;
   }
   @keyframes nf-fall {
     0% { transform: translate(0, 0) rotate(0); }
-    70% { transform: translate(1px, 16px) rotate(18deg); }
-    85% { transform: translate(1px, 15px) rotate(26deg); }
-    100% { transform: translate(1px, 16px) rotate(24deg); }
+    70% { transform: translate(1%, 52%) rotate(18deg); }
+    85% { transform: translate(1%, 49%) rotate(26deg); }
+    100% { transform: translate(1%, 52%) rotate(24deg); }
   }
   @media (max-width: 900px) {
     .nf { grid-template-columns: 1fr; align-content: center; }
     .nf__art { order: -1; width: min(60vw, 320px); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .nf__art :global(.iso__small) { animation: none; }
+    .nf__art :global(.ba__l3) { animation: none; }
   }
 </style>

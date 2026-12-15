@@ -26,9 +26,10 @@ Sistema visual de **Lucaslyo**, la marca personal de Lucas Gastón Benítez. Aba
   - Blanco sobre `navy-800`, `green-500` u `orange-600`.
   - Navy, `green-500` u `orange-600` sobre blanco.
   - Negro (`black`) a una tinta.
-- **Vector:** `Logos/isotipo.svg`, extraído de `logo.ai`. Tiene dos piezas (la "L" grande y la chica) y el corte interno como máscara, así que se puede animar por partes.
-- **En la web:** en la UI (menú, favicon) va el isotipo plano: blanco sobre `bg` oscuro o navy sobre `bg` claro. El isotipo con textura es una pieza de arte: se usa en el hero, en el 404 y en redes, nunca como ícono de interfaz.
-- **Animación:** la pantalla de carga dibuja el contorno y llena el isotipo de abajo hacia arriba con un borde diagonal que sigue el porcentaje. Después la "L" chica da un pequeño impulso. En hover del menú, la "L" chica se adelanta 1px en diagonal.
+- **Vector:** `assets/logos/isotipo.svg` (de "Logo Animacion.svg"). Son tres "L" escalonadas, cada una en su propio path: grande (`#00204b`), media (`#00305b`) y chica (`#004583`). Así se pueden animar por separado.
+- **Sobre fondo oscuro:** las tres capas van de blanco a celeste (`#ffffff`, `#a8c3e0`, `#4f9ee3`).
+- **En la web:** en la UI (menú, favicon, cortina hacia la home) va el isotipo plano. El isotipo con textura de fluido animada es una pieza de arte: se usa en el hero, en los encabezados de Sobre mí y Contacto, en el 404 y en redes, nunca como ícono de interfaz.
+- **Animación:** en la carga se dibujan los contornos y las tres L se llenan de abajo hacia arriba con un borde diagonal que sigue el porcentaje; al final se abren en diagonal y vuelven. En la cortina hacia la home las L entran escalonadas. En el hero aparecen de la grande a la chica, y en la segunda escena se separan. En hover del menú se abren apenas en diagonal.
 - **No hagas:** rotar, deformar, cambiar el tracking del wordmark, aplicar sombras ni biseles (la versión 3D `logo_V1` es histórica, no se usa), ni poner el logo sobre fotos sin un velo `bg`.
 - **Área de resguardo:** como mínimo el alto del trazo corto de la "L" chica, alrededor de todo el logo.
 
@@ -72,9 +73,9 @@ Pedí siempre los colores por **rol**, no por valor crudo.
 
 | Familia | Uso |
 |---|---|
-| **Michroma** (`font-name`) | Solo el nombre del hero ("LUCAS LYO"), en mayúsculas, peso 400, con "LYO" en contorno de 1.2px. Licencia OFL, autoalojada. |
+| **Michroma** (`font-name`, `font-num`) | El nombre del hero ("LUCAS LYO") en mayúsculas con "LYO" en contorno, el wordmark del menú y **todos los números** (stats, índices, contadores). Peso 400. Licencia OFL, autoalojada. |
 | **Rajdhani** (`font-heading` / `font-text`) | Titulares display en peso **400**, en oración normal y con tracking -0.015em. También subtítulos (500), párrafos (400), UI y labels (500). |
-| **Big Shoulders Display** (`font-display`) | Solo números de stats y el wordmark del menú, en peso 300–400. Ya no se usa en titulares. Licencia OFL. |
+| ~~Big Shoulders Display~~ (`font-display`) | Ya no se usa: era demasiado condensada para los números. |
 
 **Escala**
 - **Display (fluido con `clamp`):** `display-hero` 48–140, `display-xl` 48–104, `display-l` 40–72, `display-m` 34–52, `display-s` 28–36. Todos en peso 400.

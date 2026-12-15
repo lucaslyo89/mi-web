@@ -1,41 +1,37 @@
 ---
 /**
- * Isotipo Lucaslyo en SVG, extraído del archivo vectorial original (logo.ai).
- * - La forma grande lleva un corte interno (la línea paralela) hecho con máscara: queda transparente
- *   sobre cualquier fondo.
- * - `fill` acepta un color o `url(#id)` (por ejemplo un patrón con textura).
- * - Las partes llevan clases para animarlas: .iso__big, .iso__small y .iso__cut.
+ * Isotipo Lucaslyo en SVG: tres "L" escalonadas (.iso__l1 grande, .iso__l2 media, .iso__l3 chica).
+ * Color por capa con las variables --iso-1, --iso-2 y --iso-3:
+ *  - tone="light" (por defecto): para fondo oscuro, de blanco a celeste.
+ *  - tone="brand": los azules del archivo de marca, para fondo claro.
+ *  - fill: un solo color o `url(#id)` para las tres capas.
  */
 interface Props {
   class?: string;
+  tone?: 'light' | 'brand';
   fill?: string;
   /** Texto accesible. Sin título el SVG queda decorativo (aria-hidden). */
   title?: string;
-  /** Prefijo único para los ids internos cuando hay varios isotipos en la página. */
-  id?: string;
 }
 
 import { iso } from '../data/isotipo';
-const { class: cls, fill = 'currentColor', title, id = 'iso' } = Astro.props;
-const { big, small, cut } = iso;
+const { class: cls, tone = 'light', fill, title } = Astro.props;
 ---
-<svg class:list={['iso', cls]} viewBox={iso.viewBox} xmlns="http://www.w3.org/2000/svg"
+<svg class:list={['iso', `iso--${tone}`, cls]} viewBox={iso.viewBox} xmlns="http://www.w3.org/2000/svg"
   role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : 'true'} focusable="false">
-  <defs>
-    <mask id={`${id}-cut`} maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="40">
-      <rect x="0" y="0" width="48" height="40" fill="#fff" />
-      <path class="iso__cut" d={cut} fill="none" stroke="#000" stroke-width="1" />
-    </mask>
-    <slot name="defs" />
-  </defs>
+  <defs><slot name="defs" /></defs>
   <slot name="under" />
-  <g class="iso__shapes" mask={`url(#${id}-cut)`} fill={fill}>
-    <path class="iso__big" d={big} />
-    <path class="iso__small" d={small} />
+  <g class="iso__shapes">
+    {iso.layers.map((d, i) => (
+      <path class={`iso__l iso__l${i + 1}`} d={d} style={fill ? `fill:${fill}` : `fill:var(--iso-${i + 1})`} />
+    ))}
   </g>
   <slot />
 </svg>
 
 <style>
   .iso { display: block; overflow: visible; }
+  .iso--light { --iso-1: #ffffff; --iso-2: #a8c3e0; --iso-3: #4f9ee3; }
+  .iso--brand { --iso-1: #00204b; --iso-2: #00305b; --iso-3: #004583; }
+  .iso :global(.iso__l) { transform-box: fill-box; }
 </style>

@@ -16,7 +16,7 @@ const links: Page[] = ['work', 'about', 'contact'];
 ---
 <header class="nav">
   <a class="nav__brand" href={url(lang, 'home')} aria-label={t(lang, 'nav.homeLabel')}>
-    <Isotipo id="nav-iso" class="nav__logo" />
+    <Isotipo class="nav__logo" />
     <span class="nav__wordmark" aria-hidden="true">Lucaslyo</span>
   </a>
 
@@ -65,10 +65,12 @@ const links: Page[] = ['work', 'about', 'contact'];
   }
 
   .nav__brand { display: inline-flex; align-items: center; gap: var(--space-3); }
-  .nav__brand :global(.nav__logo) { width: 38px; height: auto; color: var(--text); }
-  .nav__brand :global(.nav__logo .iso__small) { transition: transform var(--dur-med) var(--ease-out); }
-  .nav__brand:hover :global(.nav__logo .iso__small) { transform: translate(1.2px, -1.2px); }
-  .nav__wordmark { font-family: var(--font-display); font-weight: 400; font-size: 22px; letter-spacing: 0.22em; text-transform: uppercase; }
+  .nav__brand :global(.nav__logo) { width: 36px; height: auto; }
+  .nav__brand :global(.nav__logo .iso__l) { transition: transform var(--duration-base) var(--ease-out); }
+  /* Al pasar el mouse las L se abren apenas en diagonal */
+  .nav__brand:hover :global(.nav__logo .iso__l2) { transform: translate(14px, -14px); }
+  .nav__brand:hover :global(.nav__logo .iso__l3) { transform: translate(28px, -28px); }
+  .nav__wordmark { font-family: var(--font-name); font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; }
 
   .nav__links { display: flex; align-items: center; gap: var(--space-8); }
   .nav__link { position: relative; display: inline-block; padding: var(--space-2) 0; color: var(--text-muted); font-weight: 500; transition: color var(--duration-fast) var(--ease-out); }
@@ -143,6 +145,6 @@ const links: Page[] = ['work', 'about', 'contact'];
   }
   .menu__links a:hover { transform: translateX(0.3em); }
   .menu__links a[aria-current='page'] { color: var(--accent-text); }
-  .menu__index { font-family: var(--font-display); font-weight: 400; font-size: 16px; color: var(--text-muted); }
+  .menu__index { font-family: var(--font-num); font-size: 12px; letter-spacing: 0.04em; color: var(--text-muted); }
   .menu__lang { align-self: flex-start; margin-top: auto; }
 </style>

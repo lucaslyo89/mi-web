@@ -90,6 +90,7 @@
   --font-text: "Rajdhani", system-ui, sans-serif;
   --font-heading: "Rajdhani", system-ui, sans-serif;
   --font-name: "Michroma", "Rajdhani", sans-serif;
+  --font-num: "Michroma", "Rajdhani", sans-serif;
 }
 .display-hero { font-family: var(--font-name); font-size: clamp(3rem, 8.4vw, 8.75rem); line-height: 1.02; font-weight: 400; letter-spacing: -0.02em; text-transform: uppercase; }
 .display-xl { font-family: var(--font-heading); font-size: clamp(3rem, 6.5vw, 6.5rem); line-height: 1; font-weight: 400; letter-spacing: -0.015em; }

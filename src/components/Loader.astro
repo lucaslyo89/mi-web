@@ -1,7 +1,7 @@
 ---
 /**
- * Pantalla de carga de la primera visita: el isotipo se dibuja en contorno y se llena de abajo
- * hacia arriba con un borde diagonal que sigue el porcentaje. La animación vive en scripts/main.ts.
+ * Pantalla de carga de la primera visita: las tres L del isotipo se dibujan en contorno y se llenan
+ * de abajo hacia arriba con un borde diagonal que sigue el porcentaje. La animación vive en scripts/main.ts.
  */
 import Isotipo from './Isotipo.astro';
 import { iso } from '../data/isotipo';
@@ -17,20 +17,15 @@ const { lang } = Astro.props;
 </script>
 <div class="loader" aria-hidden="true">
   <div class="loader__inner">
-    <Isotipo id="ld" class="loader__logo" fill="url(#ld-grad)">
+    <Isotipo class="loader__logo">
       <Fragment slot="defs">
-        <linearGradient id="ld-grad" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stop-color="#ffffff" />
-          <stop offset="1" stop-color="#f4a44f" />
-        </linearGradient>
         <!-- Relleno: polígono con el borde superior en diagonal; el script lo sube según el avance -->
         <clipPath id="ld-clip" clipPathUnits="userSpaceOnUse">
-          <polygon data-loader-poly points="0,40 48,40 48,40 0,40" />
+          <polygon data-loader-poly points="0,0 0,0 0,0 0,0" />
         </clipPath>
       </Fragment>
       <g slot="under" class="loader__outline" fill="none">
-        <path d={iso.big} pathLength="1" />
-        <path d={iso.small} pathLength="1" />
+        {iso.layers.map((d) => <path d={d} pathLength="1" />)}
       </g>
     </Isotipo>
     <p class="loader__meta">
@@ -51,9 +46,9 @@ const { lang } = Astro.props;
   .loader :global(.loader__logo) { width: clamp(120px, 16vw, 180px); }
   .loader :global(.loader__logo .iso__shapes) { clip-path: url(#ld-clip); }
   .loader__outline path {
-    stroke: rgba(255, 255, 255, 0.35); stroke-width: 0.18; stroke-linejoin: round;
+    stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-linejoin: round;
     stroke-dasharray: 1; stroke-dashoffset: 1;
   }
   .loader__meta { display: flex; align-items: baseline; gap: var(--space-4); min-width: 12rem; justify-content: space-between; }
-  .loader__count { font-family: var(--font-display); font-weight: 300; font-size: 22px; font-variant-numeric: tabular-nums; color: var(--accent-text); }
+  .loader__count { font-family: var(--font-num); font-size: 15px; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; color: var(--accent-text); }
 </style>
