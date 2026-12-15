@@ -1,0 +1,131 @@
+---
+import { t, url, otherLang, type Lang, type Page } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  page?: Page;
+  tone?: 'light' | 'dark';
+  /** URLs de esta página en cada idioma, para el selector ES/EN. */
+  alternates?: Record<Lang, string>;
+}
+
+const { lang, page, tone = 'dark' } = Astro.props;
+const other = otherLang(lang);
+const otherHref = Astro.props.alternates?.[other] ?? url(other, page ?? 'home');
+const links: Page[] = ['work', 'about', 'contact'];
+const pagesInMenu: Page[] = ['home', ...links];
+---
+<header class:list={['nav', `nav--${tone}`]}>
+  <a class="nav__credits" href={url(lang, 'home')}>{t(lang, 'nav.credits')}</a>
+
+  <nav class="nav__links" aria-label={t(lang, 'nav.main')}>
+    {links.map((p) => (
+      <a class="nav__link" data-magnetic="0.25" href={url(lang, p)} aria-current={p === page ? 'page' : undefined}>{t(lang, `nav.${p}`)}</a>
+    ))}
+    <a class="nav__lang" href={otherHref} hreflang={other} lang={other} aria-label={t(lang, 'nav.switch')}>
+      {other.toUpperCase()}
+    </a>
+  </nav>
+
+  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-panel" data-menu-open>
+    {t(lang, 'nav.menu')}
+  </button>
+</header>
+
+<!-- Botón circular fijo que aparece al scrollear -->
+<button class="menu-fab" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label={t(lang, 'nav.menu')} data-menu-open data-magnetic="0.35">
+  <span class="menu-fab__lines" aria-hidden="true"></span>
+</button>
+
+<div class="menu" id="menu-panel" hidden>
+  <div class="menu__backdrop" data-menu-close></div>
+  <div class="menu__panel" role="dialog" aria-modal="true" aria-label={t(lang, 'nav.menu')}>
+    <button class="menu__close" type="button" data-menu-close>{t(lang, 'nav.close')}</button>
+    <p class="label menu__label">{t(lang, 'nav.navigation')}</p>
+    <nav class="menu__links">
+      {pagesInMenu.map((p) => (
+        <a href={url(lang, p)} aria-current={p === page ? 'page' : undefined}>{t(lang, `nav.${p}`)}</a>
+      ))}
+    </nav>
+    <a class="pill menu__lang" href={otherHref} hreflang={other} lang={other} aria-label={t(lang, 'nav.switch')}>
+      {t(lang, 'nav.switchLong')}
+    </a>
+  </div>
+</div>
+
+<style>
+  .nav {
+    position: absolute; inset: 0 0 auto 0; z-index: 20;
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: var(--nav-pad-y) var(--nav-pad-x);
+    font-weight: 600;
+  }
+  .nav--light { color: var(--color-white); }
+  .nav--dark { color: var(--color-dark); }
+
+  .nav__links { display: flex; align-items: center; gap: 2.5rem; }
+  .nav__link { position: relative; display: inline-block; padding: 0.4em 0; }
+  .nav__link::after {
+    content: ''; position: absolute; left: 50%; bottom: -0.35em;
+    width: 5px; height: 5px; border-radius: 50%; background: currentColor;
+    transform: translateX(-50%) scale(0); transition: transform var(--dur-fast) var(--ease);
+  }
+  .nav__link:hover::after, .nav__link[aria-current='page']::after { transform: translateX(-50%) scale(1); }
+  .nav__lang { padding: 0.35em 0.9em; border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1px currentColor; }
+  .nav__lang:hover { background: currentColor; }
+  .nav--light .nav__lang:hover { color: var(--color-dark); background: var(--color-white); }
+  .nav--dark .nav__lang:hover { color: var(--color-white); background: var(--color-dark); }
+
+  .nav__toggle {
+    display: none;
+    font: inherit; color: inherit; background: none; border: 0; cursor: pointer;
+    padding: 0.5em 0;
+  }
+
+  @media (max-width: 800px) {
+    .nav__links { display: none; }
+    .nav__toggle { display: inline-flex; }
+  }
+
+  /* Botón circular fijo */
+  .menu-fab {
+    position: fixed; top: var(--nav-pad-x); right: var(--nav-pad-x); z-index: 40;
+    width: clamp(4.5rem, 6vw, 5.75rem); aspect-ratio: 1; border-radius: 50%; border: 0;
+    background: var(--color-dark); color: var(--color-white); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 1px var(--color-border-on-dark);
+    transform: scale(0); transition: transform 0.4s var(--ease), background var(--dur-fast) var(--ease);
+  }
+  .menu-fab:hover { background: var(--color-accent); }
+  :global(.is-scrolled) .menu-fab, :global(.menu-open) .menu-fab { transform: scale(1); }
+  .menu-fab__lines { position: relative; display: block; width: 1.6rem; height: 1.5px; }
+  .menu-fab__lines::before, .menu-fab__lines::after {
+    content: ''; position: absolute; left: 0; width: 100%; height: 1.5px; background: currentColor;
+    transition: transform 0.4s var(--ease);
+  }
+  .menu-fab__lines::before { top: -4px; }
+  .menu-fab__lines::after { top: 4px; }
+  :global(.menu-open) .menu-fab__lines::before { transform: translateY(4px) rotate(45deg); }
+  :global(.menu-open) .menu-fab__lines::after { transform: translateY(-4px) rotate(-45deg); }
+
+  /* Panel lateral oscuro */
+  .menu { position: fixed; inset: 0; z-index: 30; }
+  .menu[hidden] { display: none; }
+  .menu__backdrop { position: absolute; inset: 0; background: rgba(20, 21, 23, 0.4); }
+  .menu__panel {
+    position: absolute; top: 0; right: 0; bottom: 0;
+    width: min(100%, 34rem);
+    display: flex; flex-direction: column; gap: 2rem;
+    padding: clamp(2rem, 6vw, 5rem);
+    padding-top: calc(var(--nav-pad-x) + 6.5rem);
+    background: var(--color-dark); color: var(--color-white);
+  }
+  .menu__close { position: absolute; top: var(--nav-pad-y); left: clamp(2rem, 6vw, 5rem); font: inherit; font-weight: 600; color: inherit; background: none; border: 0; cursor: pointer; }
+  .menu__label { color: var(--color-muted-on-dark); padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border-on-dark); }
+  .menu__links { display: flex; flex-direction: column; gap: 0.25em; font-size: clamp(2.5rem, 8vw, 3.5rem); line-height: 1.2; }
+  .menu__links a { transition: transform var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease); }
+  .menu__links a:hover { transform: translateX(0.3em); }
+  .menu__links a[aria-current='page'] { opacity: 0.5; }
+  .menu__lang { align-self: flex-start; box-shadow: inset 0 0 0 1px var(--color-border-on-dark); }
+  .menu__lang:hover { background: var(--color-white); color: var(--color-dark); }
+</style>

@@ -1,0 +1,107 @@
+---
+import { t, url, type Lang } from '../i18n/utils';
+import { site } from '../data/site';
+import MagneticButton from './MagneticButton.astro';
+
+interface Props { lang: Lang; variant?: 'full' | 'bar' }
+const { lang, variant = 'full' } = Astro.props;
+const linkedin = site.socials.find((s) => s.label === 'LinkedIn')?.href;
+---
+{variant === 'full' && (
+  <div class="footer-curve" aria-hidden="true"><div class="footer-curve__shape" data-footer-curve></div></div>
+)}
+<footer class:list={['footer', 'on-dark', `footer--${variant}`]}>
+  <div class="container">
+    {variant === 'full' && (
+      <>
+        <div class="footer__head">
+          <div class="avatar" aria-hidden="true">LB</div>
+          <h2 class="footer__title" data-reveal set:html={t(lang, 'footer.title')} />
+        </div>
+
+        <div class="footer__line">
+          <div class="footer__cta" data-parallax="-0.15">
+            <MagneticButton href={url(lang, 'contact')} variant="accent">{t(lang, 'footer.cta')}</MagneticButton>
+          </div>
+        </div>
+
+        <div class="footer__pills">
+          <a class="pill" data-magnetic="0.2" href={`mailto:${site.email}`}>{site.email}</a>
+          {linkedin && <a class="pill" data-magnetic="0.2" href={linkedin} target="_blank" rel="noopener">linkedin.com/in/lucasbenitez</a>}
+        </div>
+      </>
+    )}
+
+    <div class="footer__bar">
+      <div class="footer__meta">
+        <div>
+          <p class="label">{t(lang, 'footer.version')}</p>
+          <p>{t(lang, 'footer.versionValue')}</p>
+        </div>
+        <div>
+          <p class="label">{t(lang, 'footer.time')}</p>
+          <p><time class="footer__clock" data-tz={site.timeZone} data-lang={lang}>--:--</time> {site.timeZoneLabel}</p>
+        </div>
+      </div>
+      <div>
+        <p class="label">{t(lang, 'footer.socials')}</p>
+        <ul class="footer__socials">
+          {site.socials.map((s) => (
+            <li>
+              {s.href
+                ? <a href={s.href} target="_blank" rel="noopener">{s.label}</a>
+                : <span class="missing">{s.label} [FALTA: link]</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  /* Borde superior curvo: se aplana al scrollear (scripts/motion.ts) */
+  .footer-curve { position: relative; height: 140px; background: var(--color-dark); overflow: hidden; }
+  .footer-curve__shape {
+    position: absolute; left: -25%; top: -140px; width: 150%; height: 280px;
+    transform-origin: 50% 0;
+    background: var(--color-white); border-radius: 50%;
+  }
+  :global(.page-dark) .footer-curve__shape { background: var(--color-dark); }
+
+  .footer { background: var(--color-dark); color: var(--color-white); }
+  .footer--full { padding-top: 2.5rem; }
+  .page-dark .footer, :global(.page-dark) .footer { background: transparent; }
+  .footer .label { color: var(--color-muted-on-dark); margin-bottom: 0.75rem; }
+
+  .footer__head { display: flex; align-items: center; gap: 2rem; margin-bottom: 4.5rem; }
+  .footer__title { font-size: var(--fs-h1); line-height: 1.065; }
+
+  .footer__line { position: relative; height: 1px; background: var(--color-border-on-dark); margin-bottom: 7.5rem; }
+  .footer__cta { position: absolute; right: 10%; top: 50%; translate: 0 -50%; }
+
+  .footer__pills { display: flex; flex-wrap: wrap; gap: 1rem; padding-bottom: 7.5rem; }
+
+  .footer__bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem;
+    padding: 2rem 0 2.5rem; font-size: 1rem;
+  }
+  .footer__meta { display: flex; gap: 3.5rem; }
+  .footer__socials { display: flex; flex-wrap: wrap; gap: 1.75rem; margin: 0; padding: 0; list-style: none; }
+  .footer__socials a { position: relative; }
+  .footer__socials a::after {
+    content: ''; position: absolute; left: 0; bottom: -2px; width: 100%; height: 1px;
+    background: currentColor; transform: scaleX(0); transform-origin: right;
+    transition: transform var(--dur-fast) var(--ease);
+  }
+  .footer__socials a:hover::after { transform: scaleX(1); transform-origin: left; }
+  .missing { color: var(--color-focus); }
+
+  @media (max-width: 800px) {
+    .footer__line { margin-bottom: 6rem; }
+    .footer__cta { right: 0; }
+    .footer__pills { padding-bottom: 4rem; }
+    .footer__pills .pill { width: 100%; justify-content: center; }
+    .footer__bar { flex-direction: column; }
+  }
+</style>

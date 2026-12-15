@@ -1,0 +1,18 @@
+---
+import CasePage from '../../../views/CasePage.astro';
+import { getProjects } from '../../../data/projects';
+
+export async function getStaticPaths() {
+  const lang = 'es';
+  const other = lang === 'es' ? 'en' : 'es';
+  const projects = await getProjects(lang);
+  const otherSlugs = new Set((await getProjects(other)).map((p) => p.slug));
+  return projects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, next: projects[(i + 1) % projects.length], otherSlugExists: otherSlugs.has(project.slug) },
+  }));
+}
+
+const { project, next, otherSlugExists } = Astro.props;
+---
+<CasePage lang="es" project={project} next={next.slug === project.slug ? undefined : next} otherSlugExists={otherSlugExists} />

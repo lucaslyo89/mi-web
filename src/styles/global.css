@@ -1,0 +1,132 @@
+@import "./tokens.css";
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  margin: 0;
+  background: var(--color-white);
+  color: var(--color-dark);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3, h4, p { margin: 0; font-weight: 500; }
+button { font: inherit; }
+
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+.container { padding-inline: var(--container-pad); }
+.section { padding-block: var(--section-pad); }
+
+.label {
+  font-size: var(--fs-small);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.on-dark .label, .page-dark .label { color: var(--color-muted-on-dark); }
+
+.h1 { font-size: var(--fs-h1); line-height: 1.065; }
+.page-head { padding-top: clamp(9rem, 14vw, 13rem); }
+
+.missing { color: var(--color-accent-text); }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 300;
+  padding: 0.75rem 1.25rem; border-radius: var(--radius-pill);
+  background: var(--color-dark); color: var(--color-white);
+}
+.skip-link:focus { top: 1rem; }
+
+/* Avatar con iniciales (hasta tener foto) */
+.avatar {
+  flex: none; width: clamp(64px, 6vw, 96px); aspect-ratio: 1; border-radius: 50%;
+  background: var(--color-hero); color: var(--color-white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; font-weight: 700;
+}
+
+/* Botón pill (bordes finos, se rellena en hover) */
+.pill {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 1.4em 2.6em; border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  font-weight: 600; color: inherit; background: transparent; border: 0; cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.pill:hover, .pill.is-active { background: var(--color-dark); color: var(--color-white); }
+.pill sup { font-size: 0.65em; }
+.on-dark .pill, .page-dark .pill { box-shadow: inset 0 0 0 1px var(--color-border-on-dark); }
+.on-dark .pill:hover, .page-dark .pill:hover { background: var(--color-white); color: var(--color-dark); }
+.pill--disabled { cursor: default; color: var(--color-muted); }
+.pill--disabled:hover { background: transparent; color: var(--color-muted); }
+
+/* Etiqueta chica */
+.tag {
+  display: inline-block; padding: 0.45em 1em; border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  font-size: 0.85rem; font-weight: 600; line-height: 1.3;
+}
+
+/* Botón circular magnético */
+.btn-round {
+  position: relative; overflow: hidden; isolation: isolate;
+  width: var(--btn-round); height: var(--btn-round); flex: none;
+  border-radius: 50%; border: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-weight: 700; font-size: 1.05em; line-height: 1.2;
+  background: var(--color-dark); color: var(--color-white);
+}
+.btn-round--accent { background: var(--color-accent); }
+.btn-round__fill {
+  position: absolute; z-index: -1; left: -10%; top: 100%; width: 120%; height: 120%;
+  border-radius: 50%; background: var(--color-accent);
+  transition: top var(--dur-fast) var(--ease);
+}
+.btn-round--accent .btn-round__fill { background: var(--color-accent-hover); }
+.btn-round:hover .btn-round__fill, .btn-round:focus-visible .btn-round__fill { top: -10%; }
+.btn-round__text { display: inline-block; padding: 0.5em; }
+
+/* Reveal: se activa solo con JS (scripts/motion.ts) */
+.js [data-reveal] { will-change: transform, opacity; }
+
+/* Cortina de transición entre páginas */
+.curtain {
+  position: fixed; inset: 0; z-index: 150; pointer-events: none;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--color-darker); color: var(--color-white);
+  transform: translateY(calc(100% + 10vh));
+}
+.curtain::before, .curtain::after {
+  content: ''; position: absolute; left: -10%; width: 120%; height: 18vh;
+  background: inherit; border-radius: 50%;
+}
+.curtain::before { top: -9vh; }
+.curtain::after { bottom: -9vh; }
+.curtain__title { position: relative; z-index: 1; display: flex; align-items: center; gap: 0.6em; font-size: clamp(2.5rem, 5vw, 4.5rem); }
+.curtain__title::before { content: ''; width: 0.25em; height: 0.25em; border-radius: 50%; background: currentColor; }
+.curtain.is-active { pointer-events: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+.on-dark .missing, .page-dark .missing { color: var(--color-focus); }
+.is-arriving .curtain { transform: none; }

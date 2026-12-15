@@ -1,0 +1,144 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import WorkRows from '../components/WorkRows.astro';
+import { t, projectUrl, type Lang } from '../i18n/utils';
+import { getProjects, categories } from '../data/projects';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const projects = await getProjects(lang);
+const counts = Object.fromEntries(
+  categories.map((c) => [c, projects.filter((p) => p.data.categories.includes(c)).length]),
+);
+const usedCategories = categories.filter((c) => counts[c] > 0);
+---
+<Base lang={lang} page="work" title={t(lang, 'nav.work')} description={t(lang, 'work.metaDescription')}>
+  <section class="container page-head" data-work>
+    <h1 class="h1 work__title" data-reveal>{t(lang, 'work.title')}</h1>
+
+    <div class="work__controls">
+      <div class="work__filters" role="group" aria-label={t(lang, 'work.filters')}>
+        <button class="pill is-active" type="button" data-filter="all" aria-pressed="true">
+          {t(lang, 'work.all')} <sup>{projects.length}</sup>
+        </button>
+        {usedCategories.map((c) => (
+          <button class="pill" type="button" data-filter={c} aria-pressed="false">
+            {t(lang, `work.cat.${c}`)} <sup>{counts[c]}</sup>
+          </button>
+        ))}
+      </div>
+      <div class="work__views" role="group" aria-label={t(lang, 'work.view')}>
+        <button class="view-btn" type="button" data-view="list" aria-pressed="false" aria-label={t(lang, 'work.list')}>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+        <button class="view-btn is-active" type="button" data-view="grid" aria-pressed="true" aria-label={t(lang, 'work.grid')}>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7"></rect><rect x="13" y="4" width="7" height="7"></rect><rect x="4" y="13" width="7" height="7"></rect><rect x="13" y="13" width="7" height="7"></rect></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="work__view" data-view-panel="list" hidden>
+      <WorkRows lang={lang} projects={projects} detailed />
+    </div>
+
+    <ul class="work__grid" data-view-panel="grid">
+      {projects.map((p) => (
+        <li class="card" data-categories={p.data.categories.join(' ')}>
+          <a href={projectUrl(lang, p.slug)}>
+            <div class="card__media" style={`background:${p.data.hoverColor}`}>
+              <Image src={p.data.cover} alt={p.data.coverAlt} widths={[600, 1000]} sizes="(max-width: 1024px) 100vw, 50vw" />
+            </div>
+            <div class="card__head">
+              <h2 class="card__title">{p.data.title}</h2>
+              <span class="card__meta">
+                {p.data.client} · {p.data.year ?? <span class="missing">[FALTA: año]</span>}
+              </span>
+            </div>
+            <p class="card__summary">{p.data.summary}</p>
+            <div class="card__tags">
+              {p.data.label && <span class="tag tag--label">{p.data.label}</span>}
+              {p.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="container work__soon">
+    <p>{t(lang, 'work.soon')}</p>
+  </section>
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-work]');
+  if (root) {
+    const filterBtns = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const viewBtns = root.querySelectorAll<HTMLButtonElement>('[data-view]');
+    const items = root.querySelectorAll<HTMLElement>('[data-categories]');
+
+    filterBtns.forEach((btn) => btn.addEventListener('click', () => {
+      const f = btn.dataset.filter!;
+      filterBtns.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      items.forEach((el) => {
+        el.hidden = f !== 'all' && !(el.dataset.categories ?? '').split(' ').includes(f);
+      });
+      window.dispatchEvent(new Event('resize'));
+    }));
+
+    viewBtns.forEach((btn) => btn.addEventListener('click', () => {
+      const v = btn.dataset.view!;
+      viewBtns.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      root.querySelectorAll<HTMLElement>('[data-view-panel]').forEach((p) => {
+        p.hidden = p.dataset.viewPanel !== v;
+      });
+      window.dispatchEvent(new Event('resize'));
+    }));
+  }
+</script>
+
+<style>
+  .work__title { max-width: 18ch; margin-bottom: clamp(4rem, 8vw, 7.5rem); }
+  .work__controls {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-bottom: 5rem;
+  }
+  .work__filters, .work__views { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .work__filters .pill { padding: 1.2em 2.2em; }
+  .view-btn {
+    width: 4.25rem; height: 4.25rem; border-radius: 50%; border: 0; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    background: transparent; color: var(--color-dark); box-shadow: inset 0 0 0 1px var(--color-border);
+    transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  }
+  .view-btn:hover, .view-btn.is-active { background: var(--color-dark); color: var(--color-white); }
+
+  .work__grid {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr));
+    column-gap: 4rem; row-gap: 7rem;
+  }
+  .card a { display: flex; flex-direction: column; gap: 1.75rem; }
+  .card__media { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .card__media :global(img) { width: 86%; height: 80%; object-fit: cover; transition: transform var(--dur-slow) var(--ease); }
+  .card a:hover .card__media :global(img) { transform: scale(1.04); }
+  .card__head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+    padding-bottom: 1.25rem; border-bottom: 1px solid var(--color-border);
+  }
+  .card__title { font-size: clamp(2rem, 3.2vw, 3.25rem); line-height: 1.1; }
+  .card__meta { flex: none; font-size: 1rem; color: var(--color-muted); }
+  .card__summary { max-width: 35rem; }
+  .card__tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag--label { background: var(--color-dark); color: var(--color-white); box-shadow: none; }
+
+  .work__soon { padding-block: 7rem 7.5rem; text-align: center; color: var(--color-muted); }
+</style>

@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import MagneticButton from '../components/MagneticButton.astro';
+import { t, url } from '../i18n/utils';
+// En un sitio estático el 404 es uno solo: va en español con salida a ambos idiomas.
+---
+<Base lang="es" title="404" curtainTitle="404">
+  <section class="nf container page-head">
+    <p class="label">404</p>
+    <h1 class="h1">{t('es', '404.title')}<br /><span lang="en">{t('en', '404.title')}</span></h1>
+    <div class="nf__actions">
+      <MagneticButton href={url('es', 'home')}>{t('es', '404.cta')}</MagneticButton>
+      <a class="pill" href={url('en', 'home')} lang="en">{t('en', '404.cta')}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { min-height: 80vh; padding-bottom: var(--section-pad); }
+  h1 { margin: 1rem 0 3rem; }
+  h1 span { color: var(--color-muted); }
+  .nf__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; }
+</style>

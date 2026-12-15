@@ -10,6 +10,79 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-15 (tarde) — Web en Astro: etapas 2 a 5 y vista previa en GitHub Pages
+
+**Hecho**
+- **Páginas completas en ES y EN**, según `planificacion/` (estructura, spec, textos y pantallas v3):
+  - Home: hero gris con la pastilla de ubicación, el rol, el nombre en marquesina, la intro con el botón "Sobre mí", los trabajos recientes y "Más trabajos".
+  - Trabajos: filtros por categoría con contador, toggle entre lista (proyecto, cliente, servicios y año) y grilla de tarjetas.
+  - Caso: plantilla única con portada, datos, cuerpo en Markdown, siguiente proyecto y CTA de contacto.
+  - Sobre mí: bio, stats, espacio para foto, servicios 01–03, marcas y CV.
+  - Contacto: página oscura con formulario 01–05, datos y redes.
+- **Proyectos como content collection** (`src/content/projects/es|en/*.md`): CrackMe, Trivia Crack en YouTube y Gloud VR. El slug sale del nombre del archivo. Para sumar un caso basta copiar un `.md`.
+- **Motion** (GSAP + Lenis), en `src/scripts/main.ts`:
+  - Saludo en varios idiomas en la primera visita y cortina con el nombre del destino entre páginas.
+  - Scroll suave, marquesina que cambia de sentido con el scroll y reveal de textos por línea.
+  - Botones magnéticos, imagen flotante con "Ver caso" en las filas de trabajos y parallax.
+  - Footer con el borde curvo que se aplana y botón circular fijo de menú al scrollear.
+  - Con `prefers-reduced-motion` se apaga todo el motion.
+- **Responsive**: en mobile las filas muestran la portada, el menú es hamburguesa y el footer va en una columna.
+- **SEO**: canonical, `hreflang` también en los casos, Open Graph básico y sitemap (`@astrojs/sitemap`).
+- **Vista previa en GitHub Pages**:
+  - `astro.config.mjs` toma `SITE` y `BASE` del entorno.
+  - `.github/workflows/deploy.yml` publica en `lucaslyo89.github.io/mi-web/` con cada push a `web-astro`.
+  - La vista previa lleva `noindex` para que los buscadores no la indexen.
+- Las fuentes pasaron de `public/fonts/` a `src/assets/fonts/` para que funcionen con la base `/mi-web/`.
+
+**Decisiones**
+- **Formulario:** mientras no haya servicio de formularios, "Enviar" abre el programa de correo con el mensaje armado (`mailto:`). Se cambia a Netlify Forms o Formspree cuando se elija hosting.
+- **Herramientas internas de etermax** no se publica, porque sigue pendiente la decisión de Lucas (repo público). La portada `planificacion/img/herramientas-internas.jpg` ya está en `main` desde el commit anterior.
+- **Contraste del naranja:** los textos de los botones circulares van en peso 700 para que cuenten como texto grande (alcanza 3:1). Los `[FALTA]` sobre blanco usan `#B84400`.
+- Los `[falta]` y `[supuesto]` de los casos se muestran como `[FALTA: …]` visibles.
+
+**Pendiente**
+- Contraste: el blanco sobre el gris del hero (`#999D9E`) da 2,7:1. Pasa solo en el nombre gigante, no en "Product & Game Designer" ni en la nav. Hay que decidir si se oscurece el gris o el texto.
+- Material: foto para Sobre mí, PDF del CV, años de los casos y los `[FALTA]` de cada caso.
+- Imagen para Open Graph y analítica (Plausible o GA4).
+- Confirmar las marcas que se pueden nombrar.
+- Revisar la web en el celular y ajustar.
+
+**Archivos**
+- `src/` (vistas, componentes, colección, scripts), `astro.config.mjs`, `package.json`, `.github/workflows/deploy.yml`, `BITACORA.md`
+
+---
+
+## 2026-12-15 — Web en Astro: etapa 1 (setup + layout base)
+
+**Hecho**
+- Se commiteó `planificacion/` en `main` y se pusheó.
+- Se armó la base del sitio nuevo en la rama `web-astro`:
+  - Astro 7.5 estático con i18n: `/es/...` y `/en/...`, con slugs propios por idioma (`/es/trabajos/`, `/en/work/`).
+  - La raíz `/` manda a `/en/` si el navegador está en inglés; si no, a `/es/`.
+  - Tokens de la web en `src/styles/tokens.css`: colores y medidas de `ESTRUCTURA-WEB.md` y acento naranja del DS.
+  - Fuentes propias en `public/fonts/`: Rajdhani 500/600/700 y Big Shoulders Display.
+  - Layout `Base` con `hreflang`, `lang`, título y descripción por idioma.
+  - `Nav` con selector ES/EN que lleva a la misma página en el otro idioma, y panel lateral oscuro en mobile (se cierra con Escape).
+  - `Footer` con borde curvo, CTA circular "Escribime", pills de email y LinkedIn, hora local en vivo de Buenos Aires y redes.
+  - Páginas provisorias para Inicio, Trabajos, Sobre mí y Contacto (oscura), más el 404.
+- El sitio viejo se movió a `sitio-anterior/`.
+
+**Decisiones**
+- La web nueva se arma en la rama `web-astro` para no tocar `main` hasta que esté lista.
+- Los datos de contacto y redes viven en `src/data/site.ts`. Los que faltan se muestran como `[FALTA: link]`.
+- Los textos de interfaz van en `src/i18n/es.json` y `en.json`.
+- Publicación en dos pasos. Mientras se arma, la vista previa va en GitHub Pages (`lucaslyo89.github.io/mi-web/`, con HTTPS automático). Cuando la web esté cerrada al 100 %, se elige hosting (recomendado Netlify) y se conecta el dominio `lucaslyo.com.ar` (de Lucas, en NIC Argentina), con headers de seguridad y HSTS.
+
+**Pendiente**
+- Hechos en la entrada siguiente: Home completa, deploy a GitHub Pages y contraste del naranja.
+- Al cerrar la web: hosting, DNS del dominio, headers de seguridad y prueba en SSL Labs y securityheaders.com.
+- Links de Behance e Instagram.
+
+**Archivos**
+- `package.json`, `astro.config.mjs`, `tsconfig.json`, `src/`, `public/`, `.gitignore`, `sitio-anterior/`, `BITACORA.md`
+
+---
+
 ## 2026-12-14 — Planificación de la web
 
 **Hecho**

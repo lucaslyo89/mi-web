@@ -1,0 +1,94 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Loader from '../components/Loader.astro';
+import rajdhaniUrl from '../assets/fonts/Rajdhani-Medium.ttf?url';
+import { t, url, withBase, locales, type Lang, type Page } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  /** Página actual: arma los links del selector de idioma y los hreflang. */
+  page?: Page;
+  /** URLs de esta misma página en cada idioma (casos). Si no está, se usa `page`. */
+  alternates?: Record<Lang, string>;
+  title?: string;
+  description?: string;
+  /** "light": nav blanca sobre fondo gris/oscuro (hero). "dark": nav oscura sobre blanco. */
+  navTone?: 'light' | 'dark';
+  /** Fondo oscuro para toda la página (Contacto). */
+  dark?: boolean;
+  /** "full": footer completo. "bar": solo la barra inferior (Contacto). */
+  footer?: 'full' | 'bar';
+  /** Texto de la cortina al llegar a esta página. */
+  curtainTitle?: string;
+}
+
+const {
+  lang, page, title, description,
+  navTone = 'dark', dark = false, footer = 'full', curtainTitle,
+} = Astro.props;
+const alternates: Record<Lang, string> | undefined =
+  Astro.props.alternates ?? (page ? { es: url('es', page), en: url('en', page) } : undefined);
+
+const fullTitle = title ? `${title} — Lucas Benítez` : t(lang, 'meta.siteName');
+const desc = description ?? t(lang, 'meta.description');
+const site = Astro.site ?? new URL('https://lucaslyo.com.ar');
+const canonical = new URL(Astro.url.pathname, site).href;
+// En la vista previa (GitHub Pages) el sitio no se indexa.
+const noindex = import.meta.env.BASE_URL !== '/';
+---
+<!doctype html>
+<html lang={lang} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="preload" href={rajdhaniUrl} as="font" type="font/ttf" crossorigin />
+    {alternates && locales.map((l) => (
+      <link rel="alternate" hreflang={l} href={new URL(alternates[l], site).href} />
+    ))}
+    {alternates && <link rel="alternate" hreflang="x-default" href={new URL(withBase('/'), site).href} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_AR' : 'en_US'} />
+    <meta name="theme-color" content="#1c1d20" />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.replace('no-js', 'js');
+        try {
+          if (sessionStorage.getItem('lb-transition') && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('is-arriving');
+          sessionStorage.removeItem('lb-transition');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class:list={[{ 'page-dark': dark }]}>
+    <a class="skip-link" href="#main">{t(lang, 'nav.skip')}</a>
+    <Loader lang={lang} />
+    <div class="curtain" aria-hidden="true">
+      <p class="curtain__title">{curtainTitle ?? title ?? 'Lucas Benítez'}</p>
+    </div>
+    <Nav lang={lang} page={page} tone={navTone} alternates={alternates} />
+    <div class="page">
+      <main id="main">
+        <slot />
+      </main>
+      <Footer lang={lang} variant={footer} />
+    </div>
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .page-dark { background: var(--color-dark); color: var(--color-white); }
+</style>

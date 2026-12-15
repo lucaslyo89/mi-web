@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, type Lang } from '../i18n/utils';
+import { site } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const services = [1, 2, 3] as const;
+---
+<Base lang={lang} page="about" title={t(lang, 'nav.about')} description={t(lang, 'about.metaDescription')}>
+  <section class="container page-head">
+    <h1 class="h1 about__title" data-reveal>{t(lang, 'about.title')}</h1>
+    <div class="about__line">
+      <div class="about__arrow" data-parallax="-0.12" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 7l10 10M17 9v8H9"></path></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section about__bio">
+    <div class="about__text">
+      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 8v10H8"></path></svg>
+      <p class="about__lead" data-reveal>{t(lang, 'about.bio')}</p>
+      <p class="about__long" data-reveal>{t(lang, 'about.bioLong')}</p>
+      <div class="about__stats">
+        <div><p class="about__stat">7</p><p class="about__stat-label">{t(lang, 'about.stat1')}</p></div>
+        <div><p class="about__stat">+10</p><p class="about__stat-label">{t(lang, 'about.stat2')}</p></div>
+      </div>
+    </div>
+    <div class="about__photo missing" data-parallax="0.08">{t(lang, 'about.photo')}</div>
+  </section>
+
+  <section class="container about__services">
+    <h2 class="about__h2" data-reveal>{t(lang, 'about.servicesTitle')}</h2>
+    <ol class="services">
+      {services.map((n) => (
+        <li class="service">
+          <p class="service__num">{String(n).padStart(2, '0')}</p>
+          <h3 class="service__title">{t(lang, `about.s${n}.title`)}</h3>
+          <p>{t(lang, `about.s${n}.text`)}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="container about__brands">
+    <p class="label">{t(lang, 'about.brandsTitle')}</p>
+    <p class="about__brand-list" data-reveal>{site.brands.join(' · ')}</p>
+    {site.cvUrl
+      ? <a class="pill" data-magnetic="0.25" href={site.cvUrl} download>{t(lang, 'about.cv')}</a>
+      : <span class="pill pill--disabled">{t(lang, 'about.cv')} <span class="missing">{t(lang, 'about.cvMissing')}</span></span>}
+  </section>
+</Base>
+
+<style>
+  .about__title { max-width: 20ch; margin-bottom: clamp(4rem, 8vw, 7.5rem); }
+  .about__line { position: relative; height: 1px; background: var(--color-border); }
+  .about__arrow {
+    position: absolute; right: 18%; top: 50%; translate: 0 -50%;
+    width: var(--btn-round); height: var(--btn-round); border-radius: 50%;
+    background: var(--color-dark); color: var(--color-white);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .about__bio { display: flex; flex-wrap: wrap; gap: 5rem; padding-top: clamp(8rem, 12vw, 12.5rem); }
+  .about__text { flex: 1 1 22rem; max-width: 32rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  .about__lead { font-size: clamp(1.4rem, 1.8vw, 1.75rem); line-height: 1.5; }
+  .about__long { color: var(--color-muted); line-height: 1.66; }
+  .about__stats { display: flex; flex-wrap: wrap; gap: 3.5rem; margin-top: 1.5rem; }
+  .about__stat { font-size: clamp(3.5rem, 5vw, 5.5rem); line-height: 1; }
+  .about__stat-label { margin-top: 0.5rem; color: var(--color-muted); }
+  .about__photo {
+    flex: 1 1 30rem; aspect-ratio: 4 / 5; background: var(--color-card);
+    display: flex; align-items: center; justify-content: center; padding: 2rem; text-align: center;
+  }
+
+  .about__services { padding-bottom: clamp(6rem, 10vw, 10rem); }
+  .about__h2 { margin-bottom: 5rem; font-size: clamp(2.5rem, 4vw, 4.5rem); line-height: 1.065; }
+  .services { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4rem; }
+  .service { flex: 1 1 18rem; }
+  .service__num {
+    font-size: 0.875rem; color: var(--color-muted);
+    padding-bottom: 2rem; margin-bottom: 2.5rem; border-bottom: 1px solid var(--color-border);
+  }
+  .service__title { margin-bottom: 1.25rem; font-size: clamp(1.75rem, 2.3vw, 2.5rem); line-height: 1.3; }
+  .service p:last-child { line-height: 1.66; }
+
+  .about__brands { padding-bottom: clamp(6rem, 10vw, 10rem); }
+  .about__brand-list {
+    margin: 1.75rem 0 4.5rem; padding-top: 2.5rem; border-top: 1px solid var(--color-border);
+    font-size: var(--fs-intro); line-height: 1.4;
+  }
+
+  @media (max-width: 800px) {
+    .about__arrow { right: 0; }
+  }
+</style>

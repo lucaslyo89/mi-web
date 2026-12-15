@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import MagneticButton from '../components/MagneticButton.astro';
+import { t, url, projectUrl, type Lang } from '../i18n/utils';
+import type { Project } from '../data/projects';
+
+interface Props { lang: Lang; project: Project; next?: Project; otherSlugExists: boolean }
+const { lang, project, next, otherSlugExists } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const alternates = otherSlugExists
+  ? { es: projectUrl('es', project.slug), en: projectUrl('en', project.slug) }
+  : undefined;
+---
+<Base lang={lang} title={d.title} description={d.summary} alternates={alternates} curtainTitle={d.title}>
+  <article>
+    <header class="container page-head case__head">
+      {d.label && <p class="tag tag--label">{d.label}</p>}
+      <h1 class="h1" data-reveal>{d.title}</h1>
+      <p class="case__summary" data-reveal>{d.summary}</p>
+
+      <dl class="case__meta">
+        <div><dt class="label">{t(lang, 'case.client')}</dt><dd>{d.client}</dd></div>
+        <div><dt class="label">{t(lang, 'case.year')}</dt><dd>{d.year ?? <span class="missing">[FALTA: año]</span>}</dd></div>
+        <div><dt class="label">{t(lang, 'case.services')}</dt><dd>{d.services.join(', ')}</dd></div>
+      </dl>
+    </header>
+
+    <div class="case__cover" style={`background:${d.hoverColor}`}>
+      <Image src={d.cover} alt={d.coverAlt} widths={[800, 1400, 2000]} sizes="100vw" loading="eager" />
+    </div>
+
+    <div class="container case__body">
+      <Content />
+    </div>
+  </article>
+
+  <section class="container case__end">
+    {next && (
+      <a class="case__next" href={projectUrl(lang, next.slug)}>
+        <span class="label">{t(lang, 'case.next')}</span>
+        <span class="case__next-title">{next.data.title}</span>
+      </a>
+    )}
+    <div class="case__contact">
+      <p class="case__contact-title">{t(lang, 'case.contactTitle')}</p>
+      <MagneticButton href={url(lang, 'contact')} variant="accent">{t(lang, 'case.contactCta')}</MagneticButton>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .case__head { display: flex; flex-direction: column; gap: 2rem; padding-bottom: 5rem; }
+  .case__head .tag { align-self: flex-start; }
+  .case__summary { max-width: 40rem; font-size: var(--fs-intro); line-height: 1.4; }
+  .case__meta {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 2rem;
+    margin: 2rem 0 0; padding-top: 2rem; border-top: 1px solid var(--color-border);
+  }
+  .case__meta dd { margin: 0.5rem 0 0; }
+
+  .case__cover {
+    display: flex; align-items: center; justify-content: center;
+    height: clamp(24rem, 70vh, 52rem); overflow: hidden;
+  }
+  .case__cover :global(img) { width: 80%; height: 82%; object-fit: cover; }
+
+  .case__body { max-width: calc(48rem + 2 * var(--container-pad)); margin-inline: auto; padding-block: var(--section-pad); }
+  .case__body :global(h2) {
+    margin: 4rem 0 1.25rem; padding-top: 2rem; border-top: 1px solid var(--color-border);
+    font-size: clamp(1.75rem, 2.3vw, 2.5rem); line-height: 1.2;
+  }
+  .case__body :global(h2:first-child) { margin-top: 0; }
+  .case__body :global(p), .case__body :global(li) { line-height: 1.7; }
+  .case__body :global(ol), .case__body :global(ul) { padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  .case__body :global(strong) { font-weight: 700; color: var(--color-accent-text); }
+  .case__body :global(img) { margin-block: 2rem; }
+
+  .case__end { padding-bottom: var(--section-pad); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 4rem; }
+  .case__next { display: flex; flex-direction: column; gap: 1rem; flex: 1 1 30rem; padding-top: 2rem; border-top: 1px solid var(--color-border); }
+  .case__next-title { font-size: var(--fs-work-row); line-height: 1; transition: transform var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease); }
+  .case__next:hover .case__next-title { transform: translateX(1rem); opacity: 0.5; }
+  .case__contact { display: flex; align-items: center; gap: 2rem; }
+  .case__contact-title { font-size: var(--fs-intro); line-height: 1.2; max-width: 10ch; }
+</style>

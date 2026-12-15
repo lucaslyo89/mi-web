@@ -1,0 +1,27 @@
+---
+// Raíz "/": manda a /en/ si el navegador está en inglés; si no, a /es/.
+import { withBase } from '../i18n/utils';
+const es = withBase('/es/');
+const en = withBase('/en/');
+const noindex = import.meta.env.BASE_URL !== '/';
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lucas Benítez — Product & Game Designer</title>
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="alternate" hreflang="es" href={es} />
+    <link rel="alternate" hreflang="en" href={en} />
+    <script is:inline define:vars={{ es, en }}>
+      var langs = navigator.languages || [navigator.language || 'es'];
+      var first = String(langs[0] || 'es').toLowerCase();
+      location.replace(first.indexOf('en') === 0 ? en : es);
+    </script>
+    <noscript><meta http-equiv="refresh" content={`0; url=${es}`} /></noscript>
+  </head>
+  <body>
+    <p><a href={es}>Español</a> · <a href={en}>English</a></p>
+  </body>
+</html>
