@@ -10,6 +10,33 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-15 (noche, 4) — v4: foto en el hero, secciones claras y tipografía más liviana
+
+**Versiones guardadas** (etiquetas de git, para volver atrás): `v2-ds-angular`, `v3-suave` y `v4-foto-claro`. A partir de ahora, cada propuesta se etiqueta antes de cambiarla.
+
+**Hecho**
+- **Portada:** el nombre pasa a "Lucas Lyo" (Lucas relleno, Lyo en contorno).
+- **Foto en el hero:** Lucas en el teclado frente a luces de neón en diagonal (`materiales/.../37-_RAN4506.jpg`, optimizada a 2400px). Ocupa la derecha y se funde con el navy. En mobile queda de fondo, atenuada.
+- **Fondo blanco:** nuevo tema claro (`.theme-light`) que reasigna los roles de color.
+  - En el Home lo usan "Quién soy" y "Trabajos recientes".
+  - En Sobre mí lo usa la bio.
+  - En fondo claro, el acento de texto pasa a `orange-700` para mantener el contraste.
+- **Foto en Sobre mí:** retrato de estudio (`121A7143.JPG`). Reemplaza el `[FALTA: foto]`.
+- **Tipografía más sutil:**
+  - Se suman Rajdhani Light y Regular.
+  - El texto pasa a 400 y los títulos a Rajdhani 400.
+  - El nombre del hero va en Big Shoulders 300 y los números en Big Shoulders 300–400.
+  - Labels y botones pasan a 500.
+- **"Quién soy" reescrito con datos reales** del CV y del brief: historietas en San Telmo, dirección de arte en agencias, los lanzamientos de PlayStation y etermax desde 2019.
+  - Stats: **+14** años de oficio (desde 2012) y **+9** en la industria de los videojuegos (desde Mil Grados, 2017). Son los mismos en el Home y en Sobre mí.
+  - Se sacó "cinco años en etermax" también de la bio larga, que ahora dice "Desde 2019".
+
+**Pendiente**
+- Confirmar si Lucas sigue en etermax: los textos dicen "desde 2019" en presente.
+- Las fotos son de Lucas y quedan públicas en el repo y en la web.
+
+---
+
 ## 2026-12-15 (noche, 3) — v3: mezcla suave entre la primera versión y el design system
 
 **Contexto:** a Lucas la v2 le resultó brusca y muy cuadrada. Pidió volver a la sutileza de la primera versión, con esquinas apenas redondeadas, tipografía más liviana, un barrido diagonal más suave y el menú anterior. La v2 quedó guardada como etiqueta `v2-ds-angular` en git.

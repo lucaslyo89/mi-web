@@ -196,8 +196,10 @@ function initHero() {
   const items = hero.querySelectorAll<HTMLElement>('[data-hero-in]');
   const bars = hero.querySelectorAll<HTMLElement>('.hero__bar');
   const lines = hero.querySelectorAll<HTMLElement>('.hero__line');
+  const photo = hero.querySelector<HTMLElement>('.hero__photo');
   gsap.timeline()
-    .from(bars, { xPercent: 120, opacity: 0, duration: 1.6, ease: EASE_OUT, stagger: 0.12 })
+    .from(photo, { opacity: 0, scale: 1.08, duration: 2, ease: 'power3.out' })
+    .from(bars, { xPercent: 120, opacity: 0, duration: 1.6, ease: EASE_OUT, stagger: 0.12 }, '<0.2')
     .from(lines, { opacity: 0, duration: 1.2, ease: 'power2.out', stagger: 0.1 }, '<0.3')
     .from(words, { yPercent: 110, duration: 1.3, ease: EASE_OUT, stagger: 0.12 }, '<0.1')
     .from(items, { y: 30, opacity: 0, duration: 1.1, ease: EASE_OUT, stagger: 0.1 }, '<0.35');

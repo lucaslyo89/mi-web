@@ -4,6 +4,8 @@ import WorkRows from '../components/WorkRows.astro';
 import Button from '../components/Button.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import DiagonalBand from '../components/DiagonalBand.astro';
+import { Image } from 'astro:assets';
+import heroPhoto from '../assets/photos/hero-lucas.jpg';
 import { t, url, type Lang } from '../i18n/utils';
 import { getProjects } from '../data/projects';
 
@@ -14,14 +16,14 @@ const featured = projects.filter((p) => p.data.featured);
 ---
 <Base lang={lang} page="home" curtainTitle="Lucaslyo">
   <section class="hero" data-hero>
-    <!-- Bloques de color que empujan hacia la derecha y sangran por el borde -->
+    <!-- Foto a la derecha, fundida con el navy; una barra fina de marca la cruza -->
     <div class="hero__art" aria-hidden="true">
-      <span class="hero__bar hero__bar--1"></span>
+      <div class="hero__photo">
+        <Image src={heroPhoto} alt={t(lang, 'hero.photoAlt')} widths={[900, 1400, 2000]} sizes="(max-width: 900px) 100vw, 62vw" loading="eager" fetchpriority="high" />
+      </div>
       <span class="hero__bar hero__bar--2"></span>
-      <span class="hero__bar hero__bar--3"></span>
+      <span class="hero__line" style="left:52%"></span>
       <span class="hero__line" style="left:58%"></span>
-      <span class="hero__line" style="left:64%"></span>
-      <span class="hero__line" style="left:96%"></span>
     </div>
 
     <div class="container hero__content">
@@ -30,7 +32,7 @@ const featured = projects.filter((p) => p.data.featured);
       </p>
       <h1 class="display-hero hero__name">
         <span class="hero__line-mask"><span class="hero__word" data-hero-word>Lucas</span></span>
-        <span class="hero__line-mask"><span class="hero__word hero__word--outline" data-hero-word>Benítez</span></span>
+        <span class="hero__line-mask"><span class="hero__word hero__word--outline" data-hero-word>Lyo</span></span>
       </h1>
       <div class="hero__bottom">
         <p class="body-l hero__lead" data-hero-in>{t(lang, 'hero.lead')}</p>
@@ -44,6 +46,7 @@ const featured = projects.filter((p) => p.data.featured);
     <p class="label hero__start" aria-hidden="true"><span class="hero__scroll"></span>{t(lang, 'hero.start')}</p>
   </section>
 
+  <div class="theme-light">
   <section class="container section intro">
     <SectionHeader index="01" eyebrow={t(lang, 'home.introEyebrow')} />
     <div class="intro__grid">
@@ -51,8 +54,8 @@ const featured = projects.filter((p) => p.data.featured);
       <div class="intro__side">
         <p class="muted" data-reveal>{t(lang, 'home.intro2')}</p>
         <div class="intro__stats">
-          <div class="stat"><p class="stat__value" data-count="7">7</p><p class="stat__label">{t(lang, 'about.stat1')}</p></div>
-          <div class="stat"><p class="stat__value" data-count="10" data-prefix="+">+10</p><p class="stat__label">{t(lang, 'about.stat2')}</p></div>
+          <div class="stat"><p class="stat__value" data-count="14" data-prefix="+">+14</p><p class="stat__label">{t(lang, 'home.stat1')}</p></div>
+          <div class="stat"><p class="stat__value" data-count="9" data-prefix="+">+9</p><p class="stat__label">{t(lang, 'home.stat2')}</p></div>
         </div>
       </div>
     </div>
@@ -69,6 +72,7 @@ const featured = projects.filter((p) => p.data.featured);
       <Button href={url(lang, 'work')} variant="ghost" arrow>{t(lang, 'home.more')} ({projects.length})</Button>
     </div>
   </section>
+  </div>
 </Base>
 
 <style>
@@ -81,15 +85,26 @@ const featured = projects.filter((p) => p.data.featured);
       var(--bg);
   }
   .hero__art { position: absolute; inset: 0; pointer-events: none; }
-  .hero__bar { position: absolute; top: -10%; bottom: -10%; border-radius: var(--radius-lg); transform: skewX(var(--angle-brand)); }
-  .hero__bar--1 { left: 74%; width: 16vw; background: var(--gradient-navy-orange); opacity: 0.7; }
-  .hero__bar--2 { left: 89%; width: 2.5vw; background: var(--orange-300); opacity: 0.9; }
-  .hero__bar--3 { left: 97%; width: 16vw; background: var(--brand); opacity: 0.85; }
+  .hero__photo {
+    position: absolute; top: 0; right: 0; bottom: 0; width: 64%;
+  }
+  /* Fundido hacia el navy a la izquierda y arriba (nav legible) */
+  .hero__photo::before {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background:
+      linear-gradient(90deg, var(--bg) 0%, rgba(0, 26, 51, 0.75) 22%, rgba(0, 26, 51, 0) 55%),
+      linear-gradient(180deg, rgba(0, 26, 51, 0.6) 0%, rgba(0, 26, 51, 0) 22%);
+  }
+  .hero__photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  /* Velo navy abajo para que el texto y el borde inferior respiren */
+  .hero__photo::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, var(--bg) 0%, rgba(0, 26, 51, 0) 35%); }
+  .hero__bar { position: absolute; top: -10%; bottom: -10%; border-radius: var(--radius-pill); transform: skewX(var(--angle-brand)); }
+  .hero__bar--2 { left: 93%; width: 6px; background: var(--orange-300); opacity: 0.85; }
   .hero__line { position: absolute; top: 0; bottom: 0; width: var(--hairline); background: var(--gray-400); opacity: 0.25; transform: skewX(var(--angle-brand)); }
 
   .hero__content { position: relative; z-index: 1; display: grid; gap: var(--space-8); }
   .hero__eyebrow { display: flex; align-items: center; gap: var(--space-3); }
-  .hero__name { display: grid; gap: 0.2em; }
+  .hero__name { display: grid; gap: 0.04em; }
   /* Cada línea del nombre entra desde abajo, recortada por su máscara */
   .hero__line-mask { display: block; overflow: hidden; padding-top: 0.14em; margin-top: -0.14em; }
   .hero__word { display: block; width: fit-content; }
@@ -124,8 +139,9 @@ const featured = projects.filter((p) => p.data.featured);
 
   @media (max-width: 900px) {
     .intro__grid { grid-template-columns: 1fr; gap: var(--space-8); }
-    .hero__bar--1 { left: 62%; width: 34vw; }
-    .hero__bar--2 { left: 86%; width: 6vw; }
+    .hero__photo { width: 100%; opacity: 0.5; }
+    .hero__photo::before { background: linear-gradient(0deg, var(--bg) 10%, rgba(0, 26, 51, 0.5) 60%, rgba(0, 26, 51, 0.3) 100%); }
+    .hero__bar--2 { display: none; }
   }
   @media (max-width: 720px) {
     .hero { padding-bottom: var(--space-24); }
