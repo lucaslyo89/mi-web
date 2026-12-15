@@ -1,0 +1,41 @@
+---
+/**
+ * Isotipo Lucaslyo en SVG, extraído del archivo vectorial original (logo.ai).
+ * - La forma grande lleva un corte interno (la línea paralela) hecho con máscara: queda transparente
+ *   sobre cualquier fondo.
+ * - `fill` acepta un color o `url(#id)` (por ejemplo un patrón con textura).
+ * - Las partes llevan clases para animarlas: .iso__big, .iso__small y .iso__cut.
+ */
+interface Props {
+  class?: string;
+  fill?: string;
+  /** Texto accesible. Sin título el SVG queda decorativo (aria-hidden). */
+  title?: string;
+  /** Prefijo único para los ids internos cuando hay varios isotipos en la página. */
+  id?: string;
+}
+
+import { iso } from '../data/isotipo';
+const { class: cls, fill = 'currentColor', title, id = 'iso' } = Astro.props;
+const { big, small, cut } = iso;
+---
+<svg class:list={['iso', cls]} viewBox={iso.viewBox} xmlns="http://www.w3.org/2000/svg"
+  role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : 'true'} focusable="false">
+  <defs>
+    <mask id={`${id}-cut`} maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="40">
+      <rect x="0" y="0" width="48" height="40" fill="#fff" />
+      <path class="iso__cut" d={cut} fill="none" stroke="#000" stroke-width="1" />
+    </mask>
+    <slot name="defs" />
+  </defs>
+  <slot name="under" />
+  <g class="iso__shapes" mask={`url(#${id}-cut)`} fill={fill}>
+    <path class="iso__big" d={big} />
+    <path class="iso__small" d={small} />
+  </g>
+  <slot />
+</svg>
+
+<style>
+  .iso { display: block; overflow: visible; }
+</style>

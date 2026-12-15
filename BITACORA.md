@@ -10,6 +10,38 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-15 (noche, 7) — v7: logo animado, hero de marca y cierre de la base
+
+**Prioridad:** cerrar primero el diseño base. Casos, CV, formulario y dominio van después.
+
+**Hecho**
+- **Isotipo vectorial:**
+  - Extraído de `materiales/2 - Logo Final/logo.ai` (el `.ai` es PDF por dentro).
+  - Guardado en `src/data/isotipo.ts` y en el componente `Isotipo.astro`, con la "L" grande, la chica y el corte interno como máscara.
+  - Asset `design-system/assets/logos/isotipo.svg`.
+- **Carga:** el isotipo se dibuja en contorno y se llena de abajo hacia arriba con un borde diagonal que sigue el porcentaje. Al final la "L" chica da un impulso elástico.
+- **Hero:**
+  - Retrato del About recortado localmente: la foto no salió de la máquina.
+  - Va delante de un isotipo grande con la textura de fluido azul (misma familia que las piezas de redes) y un contorno naranja desplazado.
+  - Barra naranja fina.
+  - Parallax leve con el mouse y el scroll.
+- **Menú y favicon:** usan el isotipo en SVG. En hover del menú, la "L" chica se adelanta.
+- **Páginas consistentes:**
+  - Trabajos, el caso y Contacto pasan a encabezado navy y contenido en blanco.
+  - En el caso, la portada queda a caballo entre el navy y el blanco.
+  - En Contacto, los campos son más livianos y los datos van en una tarjeta navy.
+- **Tags:** contorno con un punto de color por disciplina, en lugar de pastillas llenas.
+- **404:** "Game over" con el isotipo texturado al que se le cae la "L" chica.
+- **Hovers:**
+  - Los links del menú ruedan: el texto sube y entra una copia desde abajo.
+  - Los botones secundarios se llenan con un barrido diagonal.
+- **Mobile:** revisado en todas las páginas.
+- **Design system:** actualizado y sincronizado con su artifact (esquinas suaves, Michroma, Rajdhani 400 en display, tema claro web, `angle-soft` y motion nuevo).
+
+**Versión:** `v7-base`.
+
+---
+
 ## 2026-12-15 (noche, 6) — Transición entre páginas más elegante y sin texto cruzado
 
 **Problema:** al navegar desde el menú, el título de la cortina aparecía mientras el panel del menú seguía visible, y las letras se cruzaban. Además, la cortina de salida no se veía: el `translateX(-120%)` del CSS quedaba sumado como píxeles al `xPercent` de GSAP.

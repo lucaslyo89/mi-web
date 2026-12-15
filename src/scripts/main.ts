@@ -105,18 +105,29 @@ function initMagnetic() {
   });
 }
 
-/* ---------- Pantalla de carga (primera visita) ---------- */
+/* ---------- Pantalla de carga (primera visita) ----------
+   El isotipo se dibuja en contorno, se llena de abajo hacia arriba con un borde diagonal que sigue
+   el porcentaje y, al completarse, la "L" chica hace un pequeño impulso. Después la pantalla sale
+   hacia arriba con el borde inferior inclinado. */
 function initLoader(): Promise<void> {
   const loader = document.querySelector<HTMLElement>('.loader');
   if (!loader || !root.classList.contains('has-loader')) return Promise.resolve();
   try { sessionStorage.setItem('lb-seen', '1'); } catch { /* sin storage */ }
   lenis?.stop();
   const inner = loader.querySelector<HTMLElement>('.loader__inner')!;
+  const outline = loader.querySelectorAll<SVGPathElement>('.loader__outline path');
+  const poly = loader.querySelector<SVGPolygonElement>('[data-loader-poly]')!;
+  const small = loader.querySelector<SVGPathElement>('.iso__small')!;
   const count = loader.querySelector<HTMLElement>('[data-loader-count]')!;
-  const fill = loader.querySelector<HTMLElement>('[data-loader-fill]')!;
-  const start = loader.querySelector<HTMLElement>('[data-loader-start]')!;
+  const meta = loader.querySelector<HTMLElement>('.loader__meta')!;
   const state = { p: 0 };
-  // Sale hacia arriba con el borde inferior inclinado: barrido diagonal suave.
+  const SLANT = 6; // inclinación del borde de llenado, en unidades del isotipo
+  const draw = () => {
+    const level = 34 - state.p * 35;
+    poly.setAttribute('points', `0,${level + SLANT} 48,${level} 48,40 0,40`);
+    count.textContent = String(Math.round(state.p * 100));
+  };
+  draw();
   gsap.set(loader, { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 115%)' });
 
   return new Promise((resolve) => {
@@ -128,16 +139,14 @@ function initLoader(): Promise<void> {
         resolve();
       },
     })
-      .from(inner, { y: 20, opacity: 0, duration: 0.8, ease: EASE_OUT })
-      .to(state, {
-        p: 100, duration: 1.6, ease: 'power2.inOut',
-        onUpdate: () => {
-          count.textContent = String(Math.round(state.p));
-          fill.style.setProperty('--p', String(state.p));
-        },
-      }, '<0.1')
-      .to(start, { opacity: 1, duration: 0.5, ease: 'power2.out' }, '-=0.2')
-      .to(inner, { y: -30, opacity: 0, duration: 0.6, ease: 'power2.in' }, '+=0.25')
+      .from(meta, { opacity: 0, y: 12, duration: 0.8, ease: EASE_OUT })
+      .to(outline, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut', stagger: 0.15 }, 0)
+      .to(state, { p: 1, duration: 1.7, ease: 'power2.inOut', onUpdate: draw }, 0.35)
+      .to(outline, { opacity: 0, duration: 0.5, ease: 'power2.out' }, '-=0.3')
+      // La "L" chica toma impulso en diagonal y vuelve a su lugar.
+      .to(small, { x: 1.4, y: -1.4, duration: 0.35, ease: 'power2.out' }, '<')
+      .to(small, { x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, 0.45)' })
+      .to(inner, { y: -30, opacity: 0, duration: 0.6, ease: 'power2.in' }, '-=0.35')
       .to(loader, { clipPath: 'polygon(0% 0%, 100% 0%, 100% -15%, 0% 0%)', duration: 1.1, ease: EASE }, '<0.15');
   });
 }
@@ -226,13 +235,42 @@ function initHero(delay = 0) {
   const bars = hero.querySelectorAll<HTMLElement>('.hero__bar');
   const lines = hero.querySelectorAll<HTMLElement>('.hero__line');
   const photo = hero.querySelector<HTMLElement>('.hero__photo');
-  gsap.set([photo, words, items], { visibility: 'visible' });
+  const mark = hero.querySelector<HTMLElement>('.hero__mark');
+  const ghost = hero.querySelector<SVGElement>('.hero__iso--ghost');
+  const small = mark?.querySelector<SVGPathElement>('.hero__iso:not(.hero__iso--ghost) .iso__small');
+  gsap.set([photo, mark, words, items], { visibility: 'visible' });
+
   gsap.timeline({ delay })
-    .from(photo, { opacity: 0, scale: 1.08, duration: 2, ease: 'power3.out' })
-    .from(bars, { xPercent: 120, opacity: 0, duration: 1.6, ease: EASE_OUT, stagger: 0.12 }, '<0.2')
-    .from(lines, { opacity: 0, duration: 1.2, ease: 'power2.out', stagger: 0.1 }, '<0.3')
-    .from(words, { yPercent: 110, duration: 1.3, ease: EASE_OUT, stagger: 0.12 }, '<0.1')
-    .from(items, { y: 30, opacity: 0, duration: 1.1, ease: EASE_OUT, stagger: 0.1 }, '<0.35');
+    // El isotipo aparece con un barrido diagonal y se asienta; su contorno se separa después.
+    .fromTo(mark, { clipPath: 'polygon(0% 100%, 0% 100%, -30% 100%, -30% 100%)', scale: 0.94 },
+      { clipPath: 'polygon(0% -20%, 130% -20%, 100% 120%, -30% 120%)', scale: 1, duration: 1.8, ease: EASE, clearProps: 'clipPath' })
+    .from(ghost, { xPercent: -3.5, yPercent: 4, opacity: 0, duration: 1.4, ease: EASE_OUT }, '-=0.7')
+    .from(small ?? [], { x: -2, y: 2, duration: 1.2, ease: 'elastic.out(1, 0.5)' }, '<')
+    .from(photo, { y: 80, opacity: 0, duration: 1.6, ease: EASE_OUT }, 0.45)
+    .from(bars, { xPercent: 120, opacity: 0, duration: 1.6, ease: EASE_OUT, stagger: 0.12 }, 0.6)
+    .from(lines, { opacity: 0, duration: 1.2, ease: 'power2.out', stagger: 0.1 }, 0.4)
+    .from(words, { yPercent: 110, duration: 1.3, ease: EASE_OUT, stagger: 0.12 }, 0.5)
+    .from(items, { y: 30, opacity: 0, duration: 1.1, ease: EASE_OUT, stagger: 0.1 }, 0.9);
+
+  // Profundidad: con el mouse las capas se desplazan según data-depth; con el scroll se separan.
+  const layers = [...hero.querySelectorAll<HTMLElement>('[data-depth]')];
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const movers = layers.map((el) => {
+      const d = Number(el.dataset.depth);
+      return { d, x: gsap.quickTo(el, 'x', { duration: 1.4, ease: 'power3.out' }), y: gsap.quickTo(el, 'y', { duration: 1.4, ease: 'power3.out' }) };
+    });
+    hero.addEventListener('pointermove', (e) => {
+      const nx = e.clientX / innerWidth - 0.5;
+      const ny = e.clientY / innerHeight - 0.5;
+      movers.forEach((m) => { m.x(nx * 18 * m.d); m.y(ny * 12 * m.d); });
+    });
+  }
+  layers.forEach((el) => {
+    gsap.to(el, {
+      yPercent: -6 * Number(el.dataset.depth), ease: 'none',
+      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
+    });
+  });
 }
 
 /* ---------- Textos por línea, barridos, bandas y stats ---------- */

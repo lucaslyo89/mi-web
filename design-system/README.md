@@ -9,8 +9,8 @@ Sistema visual de **Lucaslyo**, la marca personal de Lucas Gastón Benítez. Aba
   - ✔ "Llevé Trivia Crack a YouTube sin perder la esencia del juego."
   - ✘ "Soy un apasionado del diseño que busca nuevos desafíos."
 - **Mayúsculas:**
-  - Titulares display (`display-*`), labels, tags, navegación y botones van siempre en MAYÚSCULAS.
-  - Párrafos y subtítulos (`h3`, `h4`) van en oración normal, nunca Title Case.
+  - Van en MAYÚSCULAS el nombre del hero, los labels (eyebrows), los tags y el wordmark del menú.
+  - Titulares display, párrafos, subtítulos, links del menú y botones van en oración normal, nunca en Title Case.
 - **Cifras:** solo reales y verificables ("+14 años", "2019 — Hoy"). Nada de porcentajes inventados.
 - **Emoji:** no se usan. Para separar se usa el punto medio `·` y para fechas la raya `—`.
 - **Nombres de proyectos y empresas:** se escriben como los escribe la empresa (etermax en minúscula dentro de su marca, Trivia Crack, Mercado Pago).
@@ -26,7 +26,9 @@ Sistema visual de **Lucaslyo**, la marca personal de Lucas Gastón Benítez. Aba
   - Blanco sobre `navy-800`, `green-500` u `orange-600`.
   - Navy, `green-500` u `orange-600` sobre blanco.
   - Negro (`black`) a una tinta.
-- **En la web:** usá el isotipo blanco sobre `bg` oscuro o navy sobre `bg` claro. El isotipo naranja con textura queda solo para piezas de arte (portadas y posteos), no para la UI.
+- **Vector:** `Logos/isotipo.svg`, extraído de `logo.ai`. Tiene dos piezas (la "L" grande y la chica) y el corte interno como máscara, así que se puede animar por partes.
+- **En la web:** en la UI (menú, favicon) va el isotipo plano: blanco sobre `bg` oscuro o navy sobre `bg` claro. El isotipo con textura es una pieza de arte: se usa en el hero, en el 404 y en redes, nunca como ícono de interfaz.
+- **Animación:** la pantalla de carga dibuja el contorno y llena el isotipo de abajo hacia arriba con un borde diagonal que sigue el porcentaje. Después la "L" chica da un pequeño impulso. En hover del menú, la "L" chica se adelanta 1px en diagonal.
 - **No hagas:** rotar, deformar, cambiar el tracking del wordmark, aplicar sombras ni biseles (la versión 3D `logo_V1` es histórica, no se usa), ni poner el logo sobre fotos sin un velo `bg`.
 - **Área de resguardo:** como mínimo el alto del trazo corto de la "L" chica, alrededor de todo el logo.
 
@@ -34,7 +36,7 @@ Sistema visual de **Lucaslyo**, la marca personal de Lucas Gastón Benítez. Aba
 
 Hay dos temas:
 - **`dark`:** el default de la web. Es el tono de las portadas y de la experiencia gaming.
-- **`light`:** para CV, documentos y casos que necesiten lectura larga.
+- **`light`:** para CV, documentos y lectura larga. En la web (clase `.theme-light`), cada página abre con un encabezado navy y sigue en blanco: el Home después del hero, el relato de Sobre mí, la grilla de Trabajos, el cuerpo de cada caso y el formulario de Contacto. Valores web: `bg` #fff, `surface` #f2f4f7, `surface-raised` #e6eaef, `border` #dde2e8, `text` `navy-950`, `text-muted` #4b5967, `accent-text` `orange-700`.
 
 Pedí siempre los colores por **rol**, no por valor crudo.
 
@@ -70,14 +72,15 @@ Pedí siempre los colores por **rol**, no por valor crudo.
 
 | Familia | Uso |
 |---|---|
-| **Big Shoulders Display** (`font-display`) | Display condensado, variable (100–900), licencia OFL: se autoaloja. Solo para `display-xl`, `display-l`, `display-m` y `display-s`, siempre en mayúsculas y en peso **800**. Para piezas más agresivas de gaming, 900. Reemplaza a Abolition, que se eliminó por licencia. |
-| **Rajdhani** (`font-text`) | Todo lo demás: subtítulos, párrafos, UI, labels. Pesos 300 a 700. |
+| **Michroma** (`font-name`) | Solo el nombre del hero ("LUCAS LYO"), en mayúsculas, peso 400, con "LYO" en contorno de 1.2px. Licencia OFL, autoalojada. |
+| **Rajdhani** (`font-heading` / `font-text`) | Titulares display en peso **400**, en oración normal y con tracking -0.015em. También subtítulos (500), párrafos (400), UI y labels (500). |
+| **Big Shoulders Display** (`font-display`) | Solo números de stats y el wordmark del menú, en peso 300–400. Ya no se usa en titulares. Licencia OFL. |
 
 **Escala**
-- **Display:** `display-xl` 120, `display-l` 80, `display-m` 56, `display-s` 40, todos en peso 800.
+- **Display (fluido con `clamp`):** `display-hero` 48–140, `display-xl` 48–104, `display-l` 40–72, `display-m` 34–52, `display-s` 28–36. Todos en peso 400.
 - **Texto:**
-  - `h3` 28/700
-  - `h4` 22/600
+  - `h3` 28/500
+  - `h4` 22/500
   - `body-l` 21
   - `body` 18
   - `body-s` 16
@@ -103,10 +106,14 @@ Pedí siempre los colores por **rol**, no por valor crudo.
 
 ## Formas, bordes y sombras
 
-- **Esquinas:** `radius-0` por defecto. La marca es angular: las curvas viven solo dentro del isotipo.
-  - `radius-sm` (2px) para inputs y tags.
-  - `radius-pill` solo para avatares y el sello circular "DG".
-- **Diagonal:** `angle-brand` (-30deg con `skewX`) para bandas, el corte inferior de imágenes de tarjeta, los laterales del botón primario y las hairlines del eyebrow.
+- **Esquinas suaves** (desde la v3; la versión angular quedó en el tag `v2-ds-angular`):
+  - `radius-sm` (6px) para detalles chicos.
+  - `radius-md` (14px) para botones e inputs.
+  - `radius-lg` (24px) para tarjetas, portadas y paneles.
+  - `radius-pill` para tags, el selector de idioma y el botón flotante del menú.
+- **Diagonal:**
+  - `angle-brand` (-30deg) para barras y hairlines decorativas.
+  - `angle-soft` (-14deg) para barridos: la cortina entre páginas, el hover de botones secundarios y la aparición de imágenes.
 - **Bordes y sombras:**
   - Los bordes van en `border` a `hairline` (1px).
   - Hay solo dos sombras: `shadow-card` para hover de tarjeta y modal, y `shadow-action` para hover del CTA. Sin sombras en reposo.
@@ -118,24 +125,31 @@ Pedí siempre los colores por **rol**, no por valor crudo.
   - Mockups limpios sobre `surface` o capturas reales en 16:10.
   - Nada de stock genérico de "gente en la oficina".
 - **Foto de perfil:**
-  - Retrato en blanco y negro.
-  - Si lleva fondo de color, usá un gradiente de la guía (`gradient-navy` o `gradient-navy-orange`), no el violeta de la foto actual.
+  - Hero: retrato recortado, a color y apenas desaturado, delante del isotipo con textura y apoyado en el borde inferior con un velo `bg`.
+  - Sobre mí: el retrato de estudio completo, con esquinas `radius-lg`.
 - **Texturas:** las de `materiales/` son de Unsplash o Envato. Usalas como overlay a menos del 15% de opacidad sobre `bg` y verificá su licencia antes de publicar.
 
 ## Motion
 
 Viene del motion graphics: la diagonal también se mueve.
 
+Suave y sin apuro: los movimientos se desaceleran largo (expo out) y nada rebota salvo la "L" chica del isotipo.
+
 - **Duraciones:**
-  - `duration-fast` (120ms) para hover.
-  - `duration-base` (240ms) para tarjetas, filtros y modal.
-  - `duration-slow` (480ms) para entradas de sección.
-- **Curvas:** `ease-out` para entradas; `ease-in-out` para wipes diagonales.
+  - `duration-fast` (300ms) para color en hover.
+  - `duration-base` (500ms) para hovers con movimiento: texto que rueda o barrido del botón.
+  - `duration-slow` (800ms) para imágenes en hover.
+  - Las entradas por scroll van de 1.1 a 1.4s y las de página, de 1 a 1.3s.
+- **Curvas:** `ease-out` (expo out) para entradas; `ease-in-out` (power4) para cortinas y barridos.
 - **Patrones:**
-  - Las secciones entran con un wipe diagonal a `angle-brand`.
-  - Los titulares display entran con desplazamiento de 24px más fade.
-  - Los números de stat cuentan hacia arriba una sola vez.
-- **Accesibilidad:** con `prefers-reduced-motion` todo pasa a cambio de estado sin animación. Nada de parallax ni autoplay con sonido.
+  - **Carga:** solo en la primera visita, con el isotipo que se dibuja y se llena.
+  - **Entre páginas:** dos capas en `angle-soft` (azul y navy), el nombre del destino sube desde una máscara y crece una línea naranja. La página nueva se asienta 40px.
+  - **Textos:** suben línea por línea dentro de una máscara.
+  - **Imágenes:** barrido diagonal con borde difuminado.
+  - **Stats:** cuentan hacia arriba una sola vez.
+  - **Hero:** el isotipo aparece con un barrido y las capas tienen profundidad (parallax leve con el mouse y el scroll).
+  - **Hover:** los links del menú ruedan, los secundarios se llenan en diagonal, las tarjetas suben 4px y su imagen se acerca un 4%.
+- **Accesibilidad:** con `prefers-reduced-motion` no hay carga, cortina ni parallax, y todo pasa a cambio de estado sin animación. Nunca hay autoplay con sonido.
 
 ## Iconografía
 

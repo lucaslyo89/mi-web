@@ -4,8 +4,10 @@ import WorkRows from '../components/WorkRows.astro';
 import Button from '../components/Button.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import DiagonalBand from '../components/DiagonalBand.astro';
-import { Image } from 'astro:assets';
-import heroPhoto from '../assets/photos/hero-lucas-frente.jpg';
+import Isotipo from '../components/Isotipo.astro';
+import { Image, getImage } from 'astro:assets';
+import heroPhoto from '../assets/photos/hero-lucas-recorte.png';
+import fluido from '../assets/textures/fluido-azul.jpg';
 import { t, url, type Lang } from '../i18n/utils';
 import { getProjects } from '../data/projects';
 
@@ -13,17 +15,29 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const projects = await getProjects(lang);
 const featured = projects.filter((p) => p.data.featured);
+const tex = await getImage({ src: fluido, width: 1000, format: 'webp' });
 ---
 <Base lang={lang} page="home" curtainTitle="Lucaslyo">
   <section class="hero" data-hero>
-    <!-- Foto a la derecha, fundida con el navy; una barra fina de marca la cruza -->
+    <!-- Composición de marca: isotipo grande con textura, retrato recortado delante y una barra fina.
+         Cada capa tiene su profundidad (data-depth) para el parallax del mouse y del scroll. -->
     <div class="hero__art" aria-hidden="true">
-      <div class="hero__photo">
-        <Image src={heroPhoto} alt={t(lang, 'hero.photoAlt')} widths={[700, 1166]} sizes="(max-width: 900px) 100vw, 62vw" loading="eager" fetchpriority="high" />
-      </div>
-      <span class="hero__bar hero__bar--2"></span>
+      <span class="hero__line" style="left:46%"></span>
       <span class="hero__line" style="left:52%"></span>
-      <span class="hero__line" style="left:58%"></span>
+      <div class="hero__mark" data-depth="0.6">
+        <Isotipo id="hm" class="hero__iso" fill="url(#hm-tex)">
+          <Fragment slot="defs">
+            <pattern id="hm-tex" patternUnits="userSpaceOnUse" x="6.4" y="5.3" width="35.2" height="28.6">
+              <image href={tex.src} x="0" y="0" width="35.2" height="28.6" preserveAspectRatio="xMidYMid slice" />
+            </pattern>
+          </Fragment>
+        </Isotipo>
+        <Isotipo id="hm2" class="hero__iso hero__iso--ghost" fill="none" />
+      </div>
+      <div class="hero__photo" data-depth="1">
+        <Image src={heroPhoto} alt="" widths={[600, 900, 1400]} sizes="(max-width: 900px) 70vw, 36vw" format="webp" quality={82} loading="eager" fetchpriority="high" />
+      </div>
+      <span class="hero__bar hero__bar--2" data-depth="1.4"></span>
     </div>
 
     <div class="container hero__content">
@@ -85,23 +99,20 @@ const featured = projects.filter((p) => p.data.featured);
       var(--bg);
   }
   .hero__art { position: absolute; inset: 0; pointer-events: none; }
-  .hero__photo {
-    position: absolute; top: 0; right: 0; bottom: 0; width: 64%;
-  }
-  /* Fundido hacia el navy a la izquierda y arriba (nav legible) */
-  .hero__photo::before {
-    content: ''; position: absolute; inset: 0; z-index: 1;
-    background:
-      linear-gradient(90deg, var(--bg) 0%, rgba(0, 26, 51, 0.75) 22%, rgba(0, 26, 51, 0) 55%),
-      linear-gradient(180deg, rgba(0, 26, 51, 0.6) 0%, rgba(0, 26, 51, 0) 22%);
-  }
-  /* Retrato en blanco y negro teñido con la marca (navy a azul) */
-  .hero__photo { background: linear-gradient(160deg, var(--navy-800) 0%, var(--blue-600) 100%); }
-  .hero__photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; mix-blend-mode: luminosity; opacity: 0.9; }
-  /* Velo navy abajo para que el texto y el borde inferior respiren */
-  .hero__photo::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, var(--bg) 0%, rgba(0, 26, 51, 0) 35%); }
+  /* Isotipo grande, apoyado a la derecha y un poco por debajo del centro */
+  .hero__mark { position: absolute; right: 2%; top: 50%; width: min(47vw, 780px); translate: 0 -44%; }
+  .hero__mark :global(.hero__iso) { width: 100%; height: auto; }
+  .hero__mark :global(.hero__iso:not(.hero__iso--ghost)) { filter: drop-shadow(0 40px 80px rgba(0, 10, 25, 0.5)); }
+  /* Copia en contorno desplazada: da profundidad, como las piezas de redes */
+  .hero__mark :global(.hero__iso--ghost) { position: absolute; inset: 0; translate: 3.5% -4%; }
+  .hero__mark :global(.hero__iso--ghost .iso__shapes) { stroke: var(--orange-300); stroke-width: 0.08; opacity: 0.55; }
+  /* Retrato recortado delante del isotipo, apoyado en el borde inferior */
+  .hero__photo { position: absolute; right: 12%; bottom: 0; height: 94%; aspect-ratio: 2 / 3; }
+  .hero__photo :global(img) { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: saturate(0.9) contrast(1.03); }
+  /* Velo inferior: el retrato se funde con el navy antes del borde */
+  .hero__photo::after { content: ''; position: absolute; inset: auto 0 0 0; height: 30%; background: linear-gradient(0deg, var(--bg) 8%, rgba(0, 26, 51, 0)); }
   .hero__bar { position: absolute; top: -10%; bottom: -10%; border-radius: var(--radius-pill); transform: skewX(var(--angle-brand)); }
-  .hero__bar--2 { left: 93%; width: 6px; background: var(--orange-300); opacity: 0.85; }
+  .hero__bar--2 { left: 95%; width: 6px; background: var(--orange-300); opacity: 0.85; }
   .hero__line { position: absolute; top: 0; bottom: 0; width: var(--hairline); background: var(--gray-400); opacity: 0.25; transform: skewX(var(--angle-brand)); }
 
   .hero__content { position: relative; z-index: 1; display: grid; gap: var(--space-8); }
@@ -141,8 +152,10 @@ const featured = projects.filter((p) => p.data.featured);
 
   @media (max-width: 900px) {
     .intro__grid { grid-template-columns: 1fr; gap: var(--space-8); }
-    .hero__photo { width: 100%; opacity: 0.5; }
-    .hero__photo::before { background: linear-gradient(0deg, var(--bg) 10%, rgba(0, 26, 51, 0.5) 60%, rgba(0, 26, 51, 0.3) 100%); }
+    /* En mobile la composición queda arriba a la derecha, detrás del texto y más tenue */
+    .hero__mark { width: 92vw; right: -14vw; top: 34%; opacity: 0.55; }
+    .hero__photo { right: -6vw; height: 64%; bottom: 30%; opacity: 0.6; }
+    .hero__photo::after { height: 45%; }
     .hero__bar--2 { display: none; }
   }
   @media (max-width: 720px) {

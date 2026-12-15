@@ -72,8 +72,14 @@ button { font: inherit; color: inherit; }
 }
 .btn--primary { background: var(--action); color: var(--on-action); padding: 16px 30px; }
 .btn--primary:hover { background: var(--action-hover); box-shadow: var(--shadow-action); transform: translateY(-2px); }
-.btn--secondary { border-color: rgba(255, 255, 255, 0.35); }
-.btn--secondary:hover { background: var(--text); color: var(--bg); }
+/* Secundario: se llena con un barrido en diagonal (mismo ángulo que la cortina) */
+.btn--secondary {
+  border-color: rgba(255, 255, 255, 0.35);
+  background-image: linear-gradient(104deg, var(--text) 50%, transparent 50%);
+  background-size: 250% 100%; background-position: 100% 0; background-repeat: no-repeat;
+  transition: background-position var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out);
+}
+.btn--secondary:hover { background-position: 0 0; color: var(--bg); border-color: var(--text); }
 .btn--ghost { color: var(--accent-text); padding-inline: 0; }
 .btn--ghost:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
 .btn[aria-disabled='true'] { background: var(--surface-raised); color: var(--text-muted); border-color: transparent; cursor: not-allowed; }
@@ -84,7 +90,7 @@ button { font: inherit; color: inherit; }
    Hasta que el script los anima, los textos que entran quedan ocultos: así no se ven un instante
    y saltan. La máscara de cada línea deja aire abajo para no cortar las colas (g, p, y). */
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal], .js [data-hero-word], .js [data-hero-in], .js .hero__photo { visibility: hidden; }
+  .js [data-reveal], .js [data-hero-word], .js [data-hero-in], .js .hero__photo, .js .hero__mark { visibility: hidden; }
 }
 .rl-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
 
@@ -102,7 +108,8 @@ button { font: inherit; color: inherit; }
   background: var(--bg); color: var(--text);
 }
 .theme-light .btn--secondary { border-color: rgba(0, 26, 51, 0.3); }
-.theme-light .btn--secondary:hover { background: var(--navy-950); color: var(--white); }
+.theme-light .btn--secondary { background-image: linear-gradient(104deg, var(--navy-950) 50%, transparent 50%); }
+.theme-light .btn--secondary:hover { color: var(--white); border-color: var(--navy-950); }
 
 /* ---------- Tags ---------- */
 .tag {
@@ -114,9 +121,13 @@ button { font: inherit; color: inherit; }
 button.tag { cursor: pointer; transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out); }
 button.tag:hover { color: var(--text); border-color: var(--text-muted); }
 .tag[aria-pressed='true'] { background: var(--text); color: var(--bg); border-color: var(--text); }
-.tag--ux { background: var(--highlight); color: var(--on-highlight); border-color: var(--highlight); }
-.tag--game { background: var(--orange-300); color: var(--navy-950); border-color: var(--orange-300); }
-.tag--motion { background: var(--brand); color: var(--white); border-color: var(--brand); }
+.tag--ux, .tag--game, .tag--motion { color: var(--text); }
+.tag--ux::before, .tag--game::before, .tag--motion::before {
+  content: ''; width: 7px; height: 7px; margin-right: 4px; border-radius: 50%; background: var(--dot);
+}
+.tag--ux { --dot: var(--highlight); }
+.tag--game { --dot: var(--orange-500, var(--orange-300)); }
+.tag--motion { --dot: var(--brand); }
 .tag--label { background: var(--text); color: var(--bg); border-color: var(--text); }
 
 /* ---------- Hairline inclinada del eyebrow ---------- */

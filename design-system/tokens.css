@@ -1,5 +1,6 @@
 /* Lucaslyo — generated from tokens.json */
 @font-face { font-family: "Big Shoulders Display"; src: url("fonts/BigShouldersDisplay-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Michroma"; src: url("fonts/Michroma-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Rajdhani"; src: url("fonts/Rajdhani-Light.ttf"); font-weight: 300; font-style: normal; font-display: swap; }
 @font-face { font-family: "Rajdhani"; src: url("fonts/Rajdhani-Regular.ttf"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Rajdhani"; src: url("fonts/Rajdhani-Medium.ttf"); font-weight: 500; font-style: normal; font-display: swap; }
@@ -66,7 +67,9 @@
   --space-24: 96px;
   --space-32: 128px;
   --radius-0: 0;
-  --radius-sm: 2px;
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
   --radius-pill: 999px;
   --gradient-navy: linear-gradient(90deg, #002951 0%, #0175a4 100%);
   --gradient-green: linear-gradient(90deg, #45bb89 0%, #92d3c1 100%);
@@ -74,23 +77,27 @@
   --gradient-navy-green: linear-gradient(90deg, #003c68 0%, #45bb89 100%);
   --gradient-navy-orange: linear-gradient(90deg, #003c68 0%, #dc5200 100%);
   --angle-brand: -30deg;
-  --duration-fast: 120ms;
-  --duration-base: 240ms;
-  --duration-slow: 480ms;
-  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --angle-soft: -14deg;
+  --duration-fast: 300ms;
+  --duration-base: 500ms;
+  --duration-slow: 800ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.7, 0, 0.3, 1);
   --container-max: 1240px;
   --measure: 68ch;
   --hairline: 1px;
   --font-display: "Big Shoulders Display", "Rajdhani", Impact, sans-serif;
   --font-text: "Rajdhani", system-ui, sans-serif;
+  --font-heading: "Rajdhani", system-ui, sans-serif;
+  --font-name: "Michroma", "Rajdhani", sans-serif;
 }
-.display-xl { font-family: var(--font-display); font-size: 120px; line-height: 0.9; font-weight: 800; letter-spacing: 0.01em; }
-.display-l { font-family: var(--font-display); font-size: 80px; line-height: 0.92; font-weight: 800; letter-spacing: 0.01em; }
-.display-m { font-family: var(--font-display); font-size: 56px; line-height: 0.95; font-weight: 800; letter-spacing: 0.01em; }
-.display-s { font-family: var(--font-display); font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: 0.02em; }
-.h3 { font-family: var(--font-text); font-size: 28px; line-height: 32px; font-weight: 700; }
-.h4 { font-family: var(--font-text); font-size: 22px; line-height: 28px; font-weight: 600; }
+.display-hero { font-family: var(--font-name); font-size: clamp(3rem, 8.4vw, 8.75rem); line-height: 1.02; font-weight: 400; letter-spacing: -0.02em; text-transform: uppercase; }
+.display-xl { font-family: var(--font-heading); font-size: clamp(3rem, 6.5vw, 6.5rem); line-height: 1; font-weight: 400; letter-spacing: -0.015em; }
+.display-l { font-family: var(--font-heading); font-size: clamp(2.5rem, 4.6vw, 4.5rem); line-height: 1.02; font-weight: 400; letter-spacing: -0.015em; }
+.display-m { font-family: var(--font-heading); font-size: clamp(2.1rem, 3.6vw, 3.25rem); line-height: 1.05; font-weight: 400; letter-spacing: -0.015em; }
+.display-s { font-family: var(--font-heading); font-size: clamp(1.75rem, 2.4vw, 2.25rem); line-height: 1.1; font-weight: 400; letter-spacing: -0.015em; }
+.h3 { font-family: var(--font-text); font-size: 28px; line-height: 34px; font-weight: 500; }
+.h4 { font-family: var(--font-text); font-size: 22px; line-height: 28px; font-weight: 500; }
 .body-l { font-family: var(--font-text); font-size: 21px; line-height: 32px; font-weight: 500; }
 .body { font-family: var(--font-text); font-size: 18px; line-height: 28px; font-weight: 500; }
 .body-s { font-family: var(--font-text); font-size: 16px; line-height: 24px; font-weight: 500; }

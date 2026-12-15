@@ -15,8 +15,12 @@ const counts = Object.fromEntries(
 const usedCategories = categories.filter((c) => counts[c] > 0);
 ---
 <Base lang={lang} page="work" title={t(lang, 'nav.work')} description={t(lang, 'work.metaDescription')}>
-  <section class="container page-head work" data-work>
+  <section class="container page-head work-head">
     <SectionHeader as="h1" size="xl" eyebrow={t(lang, 'nav.work')} title={t(lang, 'work.title')} />
+  </section>
+
+  <div class="theme-light">
+  <section class="container work" data-work>
 
     <div class="work__controls">
       <div class="work__filters" role="group" aria-label={t(lang, 'work.filters')}>
@@ -51,6 +55,7 @@ const usedCategories = categories.filter((c) => counts[c] > 0);
 
     <p class="work__soon"><span class="label label--accent">{t(lang, 'work.soonLabel')}</span> {t(lang, 'work.soon')}</p>
   </section>
+  </div>
 </Base>
 
 <script>
@@ -82,10 +87,11 @@ const usedCategories = categories.filter((c) => counts[c] > 0);
 </script>
 
 <style>
-  .work { padding-bottom: var(--section-pad); }
+  .work-head { padding-bottom: var(--space-16); }
+  .work { padding-block: var(--space-12) var(--section-pad); }
   .work__controls {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-4);
-    margin: var(--space-16) 0 var(--space-12); padding-bottom: var(--space-6); border-bottom: var(--hairline) solid var(--border);
+    margin: 0 0 var(--space-12); padding-bottom: var(--space-6); border-bottom: var(--hairline) solid var(--border);
   }
   .work__filters, .work__views { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .view-btn {

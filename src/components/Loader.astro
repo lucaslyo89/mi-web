@@ -1,5 +1,10 @@
 ---
-// Pantalla de carga tipo juego en la primera visita de la sesión. La animación vive en scripts/main.ts.
+/**
+ * Pantalla de carga de la primera visita: el isotipo se dibuja en contorno y se llena de abajo
+ * hacia arriba con un borde diagonal que sigue el porcentaje. La animación vive en scripts/main.ts.
+ */
+import Isotipo from './Isotipo.astro';
+import { iso } from '../data/isotipo';
 import { t, type Lang } from '../i18n/utils';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -12,10 +17,26 @@ const { lang } = Astro.props;
 </script>
 <div class="loader" aria-hidden="true">
   <div class="loader__inner">
-    <p class="label label--accent loader__label">{t(lang, 'loader.label')}</p>
-    <p class="loader__count"><span data-loader-count>0</span><span class="loader__pct">%</span></p>
-    <div class="loader__track"><span class="loader__fill" data-loader-fill></span></div>
-    <p class="label loader__start" data-loader-start>{t(lang, 'loader.start')}</p>
+    <Isotipo id="ld" class="loader__logo" fill="url(#ld-grad)">
+      <Fragment slot="defs">
+        <linearGradient id="ld-grad" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#ffffff" />
+          <stop offset="1" stop-color="#f4a44f" />
+        </linearGradient>
+        <!-- Relleno: polígono con el borde superior en diagonal; el script lo sube según el avance -->
+        <clipPath id="ld-clip" clipPathUnits="userSpaceOnUse">
+          <polygon data-loader-poly points="0,40 48,40 48,40 0,40" />
+        </clipPath>
+      </Fragment>
+      <g slot="under" class="loader__outline" fill="none">
+        <path d={iso.big} pathLength="1" />
+        <path d={iso.small} pathLength="1" />
+      </g>
+    </Isotipo>
+    <p class="loader__meta">
+      <span class="label">{t(lang, 'loader.label')}</span>
+      <span class="loader__count"><span data-loader-count>0</span>%</span>
+    </p>
   </div>
 </div>
 
@@ -25,17 +46,14 @@ const { lang } = Astro.props;
     position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center;
     background: var(--bg);
   }
-  .loader__inner { width: min(80vw, 28rem); display: grid; gap: var(--space-4); }
-  .loader__count {
-    font-family: var(--font-display); font-weight: 400; font-size: clamp(4.5rem, 12vw, 8rem); line-height: 0.85;
-    font-variant-numeric: tabular-nums;
+  .loader__inner { display: grid; justify-items: center; gap: var(--space-8); }
+  /* El SVG lo renderiza Isotipo: se le llega con selectores globales dentro de .loader */
+  .loader :global(.loader__logo) { width: clamp(120px, 16vw, 180px); }
+  .loader :global(.loader__logo .iso__shapes) { clip-path: url(#ld-clip); }
+  .loader__outline path {
+    stroke: rgba(255, 255, 255, 0.35); stroke-width: 0.18; stroke-linejoin: round;
+    stroke-dasharray: 1; stroke-dashoffset: 1;
   }
-  .loader__pct { font-size: 0.4em; color: var(--accent-text); margin-left: 0.1em; }
-  .loader__track { position: relative; height: 6px; border-radius: var(--radius-pill); background: var(--surface-raised); overflow: hidden; }
-  .loader__fill {
-    --p: 0;
-    position: absolute; inset: 0 auto 0 0; width: calc(var(--p) * 1%);
-    border-radius: inherit; background: var(--gradient-orange);
-  }
-  .loader__start { opacity: 0; }
+  .loader__meta { display: flex; align-items: baseline; gap: var(--space-4); min-width: 12rem; justify-content: space-between; }
+  .loader__count { font-family: var(--font-display); font-weight: 300; font-size: 22px; font-variant-numeric: tabular-nums; color: var(--accent-text); }
 </style>

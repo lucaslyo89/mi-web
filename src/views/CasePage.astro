@@ -32,17 +32,22 @@ const tagClass = { producto: 'tag--ux', 'game-design': 'tag--game', 'direccion-d
       </dl>
     </header>
 
-    <div class="container" data-wipe>
-      <div class="case__cover">
-        <Image src={d.cover} alt={d.coverAlt} widths={[800, 1240, 1800]} sizes="(max-width: 1300px) 100vw, 1240px" loading="eager" />
+    <div class="case__cover-band">
+      <div class="container" data-wipe>
+        <div class="case__cover">
+          <Image src={d.cover} alt={d.coverAlt} widths={[800, 1240, 1800]} sizes="(max-width: 1300px) 100vw, 1240px" loading="eager" />
+        </div>
       </div>
     </div>
 
-    <div class="container case__body">
-      <Content />
+    <div class="theme-light">
+      <div class="container case__body">
+        <Content />
+      </div>
     </div>
   </article>
 
+  <div class="theme-light">
   <section class="container section case__end">
     {next && (
       <a class="case__next" href={projectUrl(lang, next.slug)} data-curtain={next.data.title}>
@@ -51,6 +56,7 @@ const tagClass = { producto: 'tag--ux', 'game-design': 'tag--game', 'direccion-d
       </a>
     )}
   </section>
+  </div>
 </Base>
 
 <style>
@@ -66,13 +72,15 @@ const tagClass = { producto: 'tag--ux', 'game-design': 'tag--game', 'direccion-d
   .case__meta dt { margin-bottom: var(--space-2); }
   .case__meta dd { margin: 0; }
 
+  /* Mitad navy, mitad blanco: la portada une las dos zonas */
+  .case__cover-band { background: linear-gradient(180deg, var(--bg) 50%, var(--white) 50%); }
   .case__cover {
     aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-raised);
     border-radius: var(--radius-lg);
   }
   .case__cover :global(img) { width: 100%; height: 100%; object-fit: cover; }
 
-  .case__body { max-width: calc(var(--measure) + 2 * var(--container-pad)); padding-block: var(--space-24); }
+  .case__body { max-width: calc(var(--measure) + 2 * var(--container-pad)); padding-block: var(--space-24) var(--space-16); }
   .case__body :global(h2) {
     display: flex; align-items: center; gap: var(--space-3);
     margin: var(--space-16) 0 var(--space-4);
