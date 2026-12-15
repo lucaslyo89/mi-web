@@ -10,6 +10,28 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-14 — Planificación de la web
+
+**Hecho**
+- En el chat de claude.ai se armaron la estructura de la web (calcada de la web de referencia), los textos ES/EN, la spec técnica y el prompt de arranque para Claude Code.
+- Se diseñaron las pantallas v3: Main/Home, Trabajos/Work, SobreMi/About y Contacto/Contact, en español y en inglés.
+- Se sacaron del portfolio PDF las portadas de los 4 casos.
+- Todo quedó en `planificacion/`.
+
+**Decisiones**
+- Stack recomendado: Astro con i18n (`/es`, `/en`), GSAP + Lenis y CSS propio con tokens.
+- Los proyectos se cargan como Markdown en una content collection, para sumar casos sin programar.
+- `referencias/` (HTML guardado de la referencia y capturas) queda solo en local, en `.gitignore`. Tampoco se sube `planificacion/pantallas-v2/`, que quedó vieja.
+
+**Pendiente**
+- Confirmar hosting y servicio de formulario.
+- Completar los placeholders: email, redes y años de los casos.
+
+**Archivos**
+- `planificacion/` (nueva), `.gitignore`, `BITACORA.md`
+
+---
+
 ## 2026-12-12 — Casos del portfolio en el repo
 
 **Hecho**

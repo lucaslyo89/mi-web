@@ -4,6 +4,12 @@ materiales/
 # Bandeja de entrada de avances desde el chat de claude.ai (se vuelca a los archivos del repo)
 avances/
 
+# Referencias de terceros guardadas para medir (no se publican)
+referencias/
+
+# Pantallas viejas (v2); la versión vigente es planificacion/pantallas-v3/
+planificacion/pantallas-v2/
+
 # Sistema
 .DS_Store
 ._*
