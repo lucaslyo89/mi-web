@@ -16,17 +16,16 @@ const featured = projects.filter((p) => p.data.featured);
 <Base lang={lang} page="home" curtainTitle="Lucaslyo">
   <section class="hero" data-hero>
     <!-- Composición de marca en escenas que se alternan: en cada una el isotipo cambia de textura
-         (barrido diagonal capa por capa) y de pose (L juntas, separadas, giradas, apiladas).
-         Cada capa tiene su profundidad (data-depth) para el parallax del mouse. -->
+         (barrido diagonal capa por capa) y de pose (L juntas, separadas, giradas, apiladas). El isotipo queda fijo. -->
     <div class="hero__art" aria-hidden="true">
       <span class="hero__line" style="left:46%"></span>
       <span class="hero__line" style="left:52%"></span>
       <span class="hero__glow"></span>
-      <div class="hero__mark" data-depth="0.6">
+      <div class="hero__mark">
         <BrandArt class="hero__ba" ghost size={1200} textures={['azul', 'naranja', 'foil', 'acrilico']} />
       </div>
-      <span class="hero__bar hero__bar--2" data-depth="1.4"></span>
-      <span class="hero__bar hero__bar--3" data-depth="1.1"></span>
+      <span class="hero__bar hero__bar--2"></span>
+      <span class="hero__bar hero__bar--3"></span>
     </div>
 
     <div class="container hero__content">

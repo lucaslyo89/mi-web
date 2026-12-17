@@ -147,12 +147,12 @@ Suave y sin apuro: los movimientos se desaceleran largo (expo out) y nada rebota
 - **Curvas:** `ease-out` (expo out) para entradas; `ease-in-out` (power4) para cortinas y barridos.
 - **Patrones:**
   - **Carga:** solo en la primera visita, con el isotipo que se dibuja y se llena. Sale en dos capas hacia arriba (navy y acento) y la página entra mientras salen.
-  - **Entre páginas:** dos capas en `angle-soft`; la de acento toma el color del destino (naranja Trabajos, naranja claro Sobre mí, verde Contacto, azul Inicio). El nombre del destino entra letra por letra con un giro leve y crece una línea naranja. La página nueva sube 60px mientras las capas salen.
+  - **Entre páginas:** dos capas en `angle-soft`; la de acento toma el color del destino (naranja Trabajos, naranja claro Sobre mí, verde Contacto, azul Inicio). El nombre del destino entra letra por letra con un giro leve y crece una línea naranja. Al llegar, el título y las capas salen a la vez (sin pantalla vacía), el acento sigue al navy pegado como un filo de color y los textos del encabezado se animan recién cuando quedan a la vista.
   - **Textos:** suben línea por línea dentro de una máscara. Los títulos de los encabezados entran palabra por palabra.
   - **Isotipo con textura:** cambia de textura con un barrido diagonal capa por capa (de la L grande a la chica). Hero: cada 6s, con pose y luz nuevas. Encabezados: cada 7s.
   - **Imágenes:** barrido diagonal con borde difuminado.
   - **Stats:** cuentan hacia arriba una sola vez.
-  - **Hero:** el isotipo aparece con un barrido y las capas tienen profundidad (parallax leve con el mouse y el scroll). Indicador de escena con guiones finos.
+  - **Hero y encabezados:** el isotipo aparece con un barrido y después queda fijo: no sigue al mouse ni se desplaza con el scroll. Lo único que se mueve es su textura y el cambio de escena. Indicador de escena con guiones finos.
   - **Hover:** los links del menú ruedan, los secundarios se llenan en diagonal, las tarjetas suben 4px y su imagen se acerca un 4%.
 - **Accesibilidad:** con `prefers-reduced-motion` no hay carga, cortina ni parallax, y todo pasa a cambio de estado sin animación. Nunca hay autoplay con sonido.
 

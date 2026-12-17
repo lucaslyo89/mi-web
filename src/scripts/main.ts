@@ -197,14 +197,16 @@ function initCurtain() {
   if (arriving) {
     const content = document.querySelectorAll<HTMLElement>('#main, .footer');
     const chars = document.fonts.status === 'loaded' ? splitText() : [text];
-    gsap.timeline({ onComplete: () => root.classList.remove('is-arriving') })
-      .to(chars, { yPercent: -120, rotate: -6, duration: 0.45, ease: 'power3.in', stagger: 0.018, delay: 0.05 })
+    // El título y las capas salen a la vez (sin pantalla vacía). La página ya está debajo, quieta:
+    // sus textos se animan recién cuando las capas la destapan (initHero / initPageHead).
+    gsap.timeline({ onComplete: () => { root.classList.remove('is-arriving'); gsap.set(content, { clearProps: 'opacity' }); } })
+      .to(chars, { yPercent: -120, rotate: -6, duration: 0.4, ease: 'power3.in', stagger: 0.015 })
       // Las L del isotipo salen en diagonal, de la chica a la grande.
-      .to([...logoLayers].reverse(), { x: 150, y: -150, opacity: 0, duration: 0.55, ease: 'power3.in', stagger: 0.05 }, '<')
-      .to(line, { scaleX: 0, transformOrigin: '100% 50%', duration: 0.5, ease: 'power3.in' }, '<')
-      // El panel navy sale primero y deja ver por un instante la capa de acento.
-      .to([...panels].reverse(), { xPercent: 130, duration: 1, ease: EASE, stagger: 0.08 }, '-=0.2')
-      .fromTo(content, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1.2, ease: EASE_OUT, clearProps: 'transform,opacity' }, '<0.3');
+      .to([...logoLayers].reverse(), { x: 150, y: -150, opacity: 0, duration: 0.5, ease: 'power3.in', stagger: 0.04 }, 0)
+      .to(line, { scaleX: 0, transformOrigin: '100% 50%', duration: 0.4, ease: 'power3.in' }, 0)
+      .set(content, { opacity: 1 }, 0.1)
+      // El navy sale primero y el acento lo sigue pegado: se ve solo como un filo de color.
+      .to([...panels].reverse(), { xPercent: 130, duration: 0.9, ease: EASE, stagger: 0.025 }, 0.1);
   }
 
   if (reduced) return;
@@ -241,7 +243,7 @@ function initCurtain() {
       : null;
     if (menuItems) tl.to(menuItems, { opacity: 0, x: -24, duration: 0.3, ease: 'power2.in', stagger: 0.025 });
     tl.to(page(), { y: -50, opacity: 0.4, duration: 0.85, ease: EASE }, menuItems ? '-=0.1' : 0)
-      .fromTo(panels, { xPercent: -130 }, { xPercent: 0, duration: 0.85, ease: EASE, stagger: 0.07 }, '<')
+      .fromTo(panels, { xPercent: -130 }, { xPercent: 0, duration: 0.85, ease: EASE, stagger: 0.05 }, '<')
       // El título entra recién con la pantalla casi tapada, letra por letra.
       .fromTo(chars, { yPercent: 120, rotate: 8 }, { yPercent: 0, rotate: 0, duration: 0.6, ease: EASE_OUT, stagger: 0.022 }, '>-0.2')
       .to(line, { scaleX: 1, transformOrigin: '0% 50%', duration: 0.6, ease: 'power3.inOut' }, '<0.05')
@@ -348,26 +350,6 @@ function initHero(delay = 0) {
   }
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(hero);
 
-  // Profundidad: con el mouse las capas se desplazan según data-depth; con el scroll el isotipo sube
-  // más lento que el texto.
-  const layers = [...hero.querySelectorAll<HTMLElement>('[data-depth]')];
-  if (canHover) {
-    const movers = layers.map((el) => {
-      const d = Number(el.dataset.depth);
-      return { d, x: gsap.quickTo(el, 'x', { duration: 1.4, ease: 'power3.out' }), y: gsap.quickTo(el, 'y', { duration: 1.4, ease: 'power3.out' }) };
-    });
-    hero.addEventListener('pointermove', (e) => {
-      const nx = e.clientX / innerWidth - 0.5;
-      const ny = e.clientY / innerHeight - 0.5;
-      movers.forEach((m) => { m.x(nx * 18 * m.d); m.y(ny * 12 * m.d); });
-    });
-  }
-  layers.forEach((el) => {
-    gsap.to(el, {
-      yPercent: 8 * Number(el.dataset.depth), ease: 'none',
-      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
-    });
-  });
 }
 
 /* ---------- Encabezados de páginas internas ----------
@@ -404,15 +386,6 @@ function initPageHead(delay = 0) {
     let visible = true;
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(head);
     window.setInterval(() => { if (visible && !document.hidden) swapTexture(ba, ++i); }, 7000);
-  }
-  // Parallax: el isotipo sigue apenas al mouse y sube más lento con el scroll.
-  if (frame) {
-    if (canHover) {
-      const x = gsap.quickTo(frame, 'x', { duration: 1.4, ease: 'power3.out' });
-      const y = gsap.quickTo(frame, 'y', { duration: 1.4, ease: 'power3.out' });
-      head.addEventListener('pointermove', (e) => { x((e.clientX / innerWidth - 0.5) * 24); y((e.clientY / innerHeight - 0.5) * 16); });
-    }
-    gsap.to(frame, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: head, start: 'top top', end: 'bottom top', scrub: true } });
   }
 }
 
@@ -505,9 +478,10 @@ if (reduced) {
   initHoverList();
   // Si llega desde otra página, los encabezados entran cuando la cortina empieza a salir.
   const arriving = root.classList.contains('is-arriving');
-  const enterDelay = arriving ? 0.75 : 0.1;
+  // Las capas destapan primero la izquierda (donde están los títulos) a los ~0.5 s.
+  const enterDelay = arriving ? 0.4 : 0.1;
   Promise.all([initLoader(), document.fonts.ready]).then(() => {
-    initHero(arriving ? 0.6 : 0);
+    initHero(arriving ? 0.35 : 0);
     initPageHead(enterDelay);
   });
   document.fonts.ready.then(() => {

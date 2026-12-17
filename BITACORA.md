@@ -10,6 +10,18 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-17 (2) — Isotipos fijos y llegada de la transición más limpia
+
+**Hecho**
+- Los isotipos de fondo del hero y de los encabezados quedan fijos: se sacó el parallax con el mouse (que los hacía "caerse") y con el scroll.
+- Llegada entre páginas:
+  - El título y las capas salen a la vez, sin el instante de pantalla vacía.
+  - El acento sigue al navy pegado, como un filo de color en lugar de una franja grande.
+  - La página ya está debajo, quieta (antes subía 60px), y el título del encabezado empieza a animarse cuando la cortina lo destapa (antes se animaba tapado y parecía saltar).
+- Design system actualizado (motion).
+
+---
+
 ## 2026-12-17 — v9: hero sin foto con escenas de textura, encabezados animados y transición más dinámica
 
 **Hecho**
