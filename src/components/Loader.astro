@@ -16,6 +16,9 @@ const { lang } = Astro.props;
   } catch (e) {}
 </script>
 <div class="loader" aria-hidden="true">
+  <!-- Dos capas que salen hacia arriba en diagonal: primero el navy, después el acento -->
+  <div class="loader__accent"></div>
+  <div class="loader__bg"></div>
   <div class="loader__inner">
     <Isotipo class="loader__logo">
       <Fragment slot="defs">
@@ -39,9 +42,11 @@ const { lang } = Astro.props;
   .loader { display: none; }
   :global(.has-loader) .loader {
     position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center;
-    background: var(--bg);
   }
-  .loader__inner { display: grid; justify-items: center; gap: var(--space-8); }
+  .loader__bg, .loader__accent { position: absolute; inset: 0; }
+  .loader__bg { background: var(--bg); }
+  .loader__accent { background: var(--brand); }
+  .loader__inner { position: relative; display: grid; justify-items: center; gap: var(--space-8); }
   /* El SVG lo renderiza Isotipo: se le llega con selectores globales dentro de .loader */
   .loader :global(.loader__logo) { width: clamp(120px, 16vw, 180px); }
   .loader :global(.loader__logo .iso__shapes) { clip-path: url(#ld-clip); }

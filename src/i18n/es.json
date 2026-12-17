@@ -103,5 +103,8 @@
   "home.stat1": "años de oficio, desde 2012",
   "home.stat2": "disciplinas: UX/UI, game, motion y dirección de arte",
   "about.photoAlt": "Lucas Benítez sonriendo, de brazos cruzados, sobre fondo claro",
-  "hero.photoAlt": "Retrato de Lucas mirando a cámara, con las manos apoyadas en el mentón"
+  "hero.photoAlt": "Retrato de Lucas mirando a cámara, con las manos apoyadas en el mentón",
+  "hero.skills": "UX/UI · Game design · Motion · Dirección de arte",
+  "nav.closeMenu": "Cerrar menú",
+  "hero.scene": "Escena"
 }

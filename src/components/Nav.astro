@@ -29,20 +29,16 @@ const links: Page[] = ['work', 'about', 'contact'];
     </a>
   </nav>
 
-  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-panel" data-menu-open>
-    {t(lang, 'nav.menu')}
-  </button>
 </header>
 
-<!-- Botón circular fijo: aparece al bajar -->
-<button class="menu-fab" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label={t(lang, 'nav.menu')} data-menu-open data-magnetic="0.35">
+<!-- Botón circular fijo: en desktop aparece al bajar; en mobile está siempre. Abierto el menú, es la X para cerrarlo -->
+<button class="menu-fab" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label={t(lang, 'nav.menu')} data-label-open={t(lang, 'nav.menu')} data-label-close={t(lang, 'nav.closeMenu')} data-menu-open data-magnetic="0.35">
   <span class="menu-fab__lines" aria-hidden="true"></span>
 </button>
 
 <div class="menu" id="menu-panel" hidden>
   <div class="menu__backdrop" data-menu-close></div>
   <div class="menu__panel" role="dialog" aria-modal="true" aria-label={t(lang, 'nav.menu')}>
-    <button class="menu__close" type="button" data-menu-close>{t(lang, 'nav.close')}</button>
     <p class="label menu__label">{t(lang, 'nav.navigation')}</p>
     <nav class="menu__links">
       {(['home', ...links] as Page[]).map((p, i) => (
@@ -93,12 +89,11 @@ const links: Page[] = ['work', 'about', 'contact'];
   }
   .nav__lang:hover { background: var(--text); color: var(--bg); }
 
-  .nav__toggle { display: none; background: none; border: 0; cursor: pointer; padding: var(--space-2) 0; font-weight: 500; }
-
+  /* Mobile: solo el isotipo arriba a la izquierda y el botón redondo a la derecha */
   @media (max-width: 800px) {
     .nav__links { display: none; }
-    .nav__toggle { display: inline-flex; }
-    .nav__wordmark { font-size: 18px; }
+    .nav__wordmark { display: none; }
+    .nav__brand :global(.nav__logo) { width: 40px; }
   }
 
   /* Botón circular fijo */
@@ -113,6 +108,11 @@ const links: Page[] = ['work', 'about', 'contact'];
   }
   .menu-fab:hover { background: var(--action); }
   :global(.is-scrolled) .menu-fab, :global(.menu-open) .menu-fab { transform: scale(1); }
+  /* Mobile: mismo botón siempre visible, alineado con el isotipo y con un área de toque cómoda */
+  @media (max-width: 800px) {
+    .menu-fab { top: calc((var(--nav-h) - 52px) / 2); width: 52px; transform: scale(1); }
+    .menu-fab__lines { width: 1.35rem; }
+  }
   .menu-fab__lines { position: relative; display: block; width: 1.6rem; height: 2px; }
   .menu-fab__lines::before, .menu-fab__lines::after {
     content: ''; position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor;
@@ -130,20 +130,26 @@ const links: Page[] = ['work', 'about', 'contact'];
   .menu__panel {
     position: absolute; top: 0; right: 0; bottom: 0; width: min(100%, 34rem);
     display: flex; flex-direction: column; gap: var(--space-8);
-    padding: calc(var(--space-6) + 6rem) clamp(2rem, 6vw, 4.5rem) var(--space-12);
+    padding: calc(var(--space-6) + 6rem) clamp(1.5rem, 6vw, 4.5rem) var(--space-12);
     background: var(--surface);
     border-radius: var(--radius-lg) 0 0 var(--radius-lg);
   }
-  .menu__close { position: absolute; top: var(--space-8); left: clamp(2rem, 6vw, 4.5rem); background: none; border: 0; cursor: pointer; font-weight: 500; color: var(--text-muted); }
-  .menu__close:hover { color: var(--text); }
   .menu__label { padding-bottom: var(--space-6); border-bottom: var(--hairline) solid var(--border); }
-  .menu__links { display: grid; gap: var(--space-1); }
+  .menu__links { display: grid; }
+  /* Cada link ocupa la fila entera con el mismo alto: la zona de toque es pareja */
   .menu__links a {
-    display: flex; align-items: baseline; gap: var(--space-4);
+    display: flex; align-items: baseline; gap: var(--space-4); width: 100%; padding-block: var(--space-2);
+    border-bottom: var(--hairline) solid transparent;
     font-family: var(--font-heading); font-weight: 400; font-size: clamp(2.5rem, 7vw, 3.5rem); line-height: 1.15;
     transition: transform var(--duration-base) var(--ease-out), color var(--duration-fast) var(--ease-out);
   }
   .menu__links a:hover { transform: translateX(0.3em); }
+  .menu__links a:focus-visible { outline-offset: -2px; }
+  @media (max-width: 800px) {
+    .menu__panel { border-radius: 0; padding-top: calc(var(--nav-h) + var(--space-12)); }
+    .menu__links a { padding-block: var(--space-3); border-bottom-color: var(--border); font-size: clamp(2.25rem, 10vw, 3rem); }
+    .menu__links a:hover { transform: none; }
+  }
   .menu__links a[aria-current='page'] { color: var(--accent-text); }
   .menu__index { font-family: var(--font-num); font-size: 12px; letter-spacing: 0.04em; color: var(--text-muted); }
   .menu__lang { align-self: flex-start; margin-top: auto; }

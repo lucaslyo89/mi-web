@@ -5,5 +5,6 @@ Barra de navegación fija. Lleva el isotipo y el wordmark a la izquierda, y las 
 **Reglas**
 - El link activo lleva `aria-current="page"` y un subrayado `action`.
 - Como máximo 4 links más el CTA.
-- En mobile los links pasan a un menú hamburguesa con un botón que tenga `aria-expanded`.
+- En mobile la barra queda en lo mínimo: solo el isotipo a la izquierda (sin wordmark) y un botón redondo a la derecha, con `aria-expanded`. Es el único disparador del menú; abierto, se vuelve la X de cierre (sin la palabra "Cerrar") y su `aria-label` pasa a "Cerrar menú".
+- En el menú cada link ocupa la fila entera con el mismo alto (70px en mobile), así la zona de toque es pareja.
 - El wordmark se escribe con `font-display` a 24px y tracking 0.32em, porque no hay SVG del wordmark solo.

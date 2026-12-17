@@ -103,5 +103,8 @@
   "home.stat1": "years in the craft, since 2012",
   "home.stat2": "disciplines: UX/UI, game, motion and art direction",
   "about.photoAlt": "Lucas Benítez smiling with arms crossed on a light background",
-  "hero.photoAlt": "Portrait of Lucas looking at the camera, chin resting on his hands"
+  "hero.photoAlt": "Portrait of Lucas looking at the camera, chin resting on his hands",
+  "hero.skills": "UX/UI · Game design · Motion · Art direction",
+  "nav.closeMenu": "Close menu",
+  "hero.scene": "Scene"
 }

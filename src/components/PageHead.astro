@@ -1,0 +1,91 @@
+---
+/**
+ * Encabezado de página interna (Trabajos, Sobre mí, Contacto): título a la izquierda y el isotipo
+ * con textura animada a la derecha, recortado contra el borde. Cada página tiene su tema:
+ * - work: foil iridiscente y óleo, luz naranja, L abiertas en diagonal.
+ * - about: fluido naranja y azul, luz cálida, contorno menta.
+ * - contact: acrílico lavanda y óleo, luz verde, isotipo girado con las L flotando.
+ * Las texturas se alternan con un barrido diagonal (scripts/main.ts, initHeadArt).
+ */
+import BrandArt, { type Texture } from './BrandArt.astro';
+import SectionHeader from './SectionHeader.astro';
+
+interface Props {
+  theme: 'work' | 'about' | 'contact';
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  class?: string;
+}
+const { theme, eyebrow, title, lead, class: cls } = Astro.props;
+const textures: Record<Props['theme'], Texture[]> = {
+  work: ['foil', 'oleo'],
+  about: ['naranja', 'azul'],
+  contact: ['acrilico', 'oleo'],
+};
+---
+<section class:list={['page-head', 'head-art', `head-art--${theme}`, cls]} data-head-section>
+  <div class="head-art__bg" aria-hidden="true">
+    <span class="head-art__glow"></span>
+    <span class="head-art__bar head-art__bar--a"></span>
+    <span class="head-art__bar head-art__bar--b"></span>
+  </div>
+  <div class="head-art__frame" data-head-art>
+    <BrandArt class="head-art__ba" ghost={theme !== 'contact'} textures={textures[theme]} />
+  </div>
+  <div class="container head-art__text">
+    <SectionHeader as="h1" size="xl" eyebrow={eyebrow} title={title} lead={lead} />
+  </div>
+</section>
+
+<style>
+  .head-art {
+    position: relative; overflow: hidden; isolation: isolate;
+    min-height: clamp(520px, 72svh, 780px);
+    display: flex; align-items: center;
+    padding-top: var(--nav-h); padding-bottom: var(--space-16);
+  }
+  .head-art__text { position: relative; z-index: 1; }
+  /* Velo superior: el isotipo se funde antes de llegar a la nav, así los links se leen siempre */
+  .head-art::after {
+    content: ''; position: absolute; inset: 0 0 auto 0; height: calc(var(--nav-h) + var(--space-16)); pointer-events: none;
+    background: linear-gradient(180deg, var(--navy-950) 25%, rgba(0, 26, 51, 0));
+  }
+  .head-art__text :global(.sh__title) { max-width: 16ch; }
+  .head-art__text :global(.sh__lead) { max-width: 36rem; }
+  .head-art__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .head-art__glow { position: absolute; inset: 0; background: radial-gradient(50% 60% at 80% 50%, var(--head-glow), transparent 70%); }
+  .head-art__bar { position: absolute; top: -10%; bottom: -10%; border-radius: var(--radius-pill); transform: skewX(var(--angle-brand)); }
+  .head-art__bar--a { width: 6px; background: var(--head-bar-a); opacity: 0.85; }
+  .head-art__bar--b { width: 2px; background: var(--head-bar-b); opacity: 0.9; }
+
+  .head-art__frame { position: absolute; pointer-events: none; top: 50%; }
+  .head-art__frame :global(.head-art__ba) { width: 100%; filter: drop-shadow(0 30px 60px rgba(0, 10, 25, 0.45)); }
+
+  /* Trabajos: luz naranja, isotipo grande a la derecha */
+  .head-art--work { --head-glow: rgba(220, 82, 0, 0.22); --head-bar-a: var(--orange-300); --head-bar-b: var(--blue-600); }
+  .head-art--work .head-art__frame { width: min(50vw, 760px); right: -6vw; translate: 0 -44%; }
+  .head-art--work .head-art__bar--a { left: 52%; }
+  .head-art--work .head-art__bar--b { left: 54.5%; }
+  .head-art--work :global(.ba) { --ba-ghost: var(--blue-600); }
+
+  /* Sobre mí: fondo un tono más claro, luz cálida y contorno menta */
+  .head-art--about { background: linear-gradient(180deg, var(--navy-950), var(--navy-900)); --head-glow: rgba(244, 164, 79, 0.2); --head-bar-a: var(--mint-300); --head-bar-b: var(--orange-300); }
+  .head-art--about .head-art__frame { width: min(52vw, 780px); right: -10vw; translate: 0 -36%; }
+  .head-art--about .head-art__bar--a { left: 88%; }
+  .head-art--about .head-art__bar--b { left: 90.5%; }
+  .head-art--about :global(.ba) { --ba-ghost: var(--mint-300); }
+
+  /* Contacto: luz verde, isotipo más grande y girado; solo asoma una parte */
+  .head-art--contact { --head-glow: rgba(69, 187, 137, 0.2); --head-bar-a: var(--green-500); --head-bar-b: var(--orange-300); }
+  .head-art--contact .head-art__frame { width: min(64vw, 940px); right: -24vw; translate: 0 -38%; rotate: -8deg; }
+  .head-art--contact .head-art__bar--a { left: 60%; }
+  .head-art--contact .head-art__bar--b { left: 62.5%; }
+
+  @media (max-width: 900px) {
+    .head-art { min-height: 0; padding-top: calc(var(--nav-h) + var(--space-24)); }
+    .head-art .head-art__frame { width: 96vw; right: -44vw; opacity: 0.4; }
+    .head-art--contact .head-art__frame { width: 120vw; right: -66vw; }
+    .head-art__bar { display: none; }
+  }
+</style>

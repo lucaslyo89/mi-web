@@ -10,6 +10,48 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-17 — v9: hero sin foto con escenas de textura, encabezados animados y transición más dinámica
+
+**Hecho**
+- **Carga:** la animación ya no se corta.
+  - Las L se abren, hacen una pausa y vuelven sin el rebote elástico que se pisaba con la salida.
+  - La salida es en dos capas hacia arriba: primero el navy y después el acento azul.
+  - El hero arranca mientras las capas salen, sin hueco entre una cosa y la otra.
+- **Hero:**
+  - Sin la foto.
+  - Vuelve la línea "Product & Game Designer · Buenos Aires" y se suman las disciplinas (UX/UI · Game design · Motion · Dirección de arte).
+  - "Lucas Lyo" más chico (44–100px) y el bloque centrado en la pantalla.
+  - Cuatro escenas cada 6 s. En cada una el isotipo cambia de textura con un barrido diagonal capa por capa (azul, naranja, foil, acrílico), de pose (L juntas, abiertas, giradas o apiladas) y de color de luz de fondo.
+- **Mobile:** en la barra queda solo el isotipo a la izquierda y el botón redondo a la derecha; el eyebrow del hero muestra solo el rol.
+- **Menú:**
+  - Sin la palabra "Cerrar": la X del botón redondo es el único cierre y su `aria-label` cambia a "Cerrar menú".
+  - En mobile ese botón es el único disparador (se sacó el texto "Menú").
+  - Los links ocupan la fila entera con el mismo alto (70px), así la zona de toque es pareja.
+- **Transición entre páginas:**
+  - Más corta (1.3 s de salida).
+  - El nombre del destino entra letra por letra con un giro leve.
+  - La capa de acento toma el color de la página de destino.
+  - La página nueva sube 60px mientras las capas salen.
+- **Encabezados de Trabajos, Sobre mí y Contacto:** componente nuevo `PageHead`.
+  - El isotipo con textura animada, con su par de texturas alternando cada 7 s.
+  - Cada página con su luz y sus barras: Trabajos foil + óleo con luz naranja, Sobre mí naranja + azul con luz cálida y contorno menta, Contacto acrílico + óleo con luz verde.
+  - El título entra palabra por palabra y el eyebrow dibuja su línea.
+  - Un velo arriba hace que el isotipo nunca tape los links de la nav.
+- **Texturas nuevas** desde `materiales/3- Imagenes Lucas Lyo/Texturas/` (Unsplash), optimizadas a 1400px en `src/assets/textures/`: `fluido-naranja`, `foil-iridiscente`, `acrilico-lavanda` y `oleo-mar`.
+- **Design system:** README (logo, imagen y textura, motion, tamaño del nombre) y NavBar actualizados.
+
+**Decisiones**
+- La luz de la escena del acrílico es naranja y no violeta, porque el DS no admite gradientes violeta/azul.
+
+**Versión:** `v8-tres-capas` es la anterior. Esta queda sin etiquetar hasta el commit.
+
+**Pendiente**
+- Verificar la licencia de las texturas antes de publicar.
+- Imagen para compartir en redes.
+- Sincronizar el artifact del design system.
+
+---
+
 ## 2026-12-15 (noche, 8) — v8: logo de tres capas, hero en dos escenas y números en Michroma
 
 **Hecho**

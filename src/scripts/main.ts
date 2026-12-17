@@ -45,7 +45,8 @@ function initScroll() {
   onScroll();
 }
 
-/* ---------- Menú lateral ---------- */
+/* ---------- Menú lateral ----------
+   Un solo disparador: el botón redondo, que con el menú abierto se vuelve la X de cierre. */
 function initMenu() {
   const menu = document.getElementById('menu-panel');
   if (!menu) return;
@@ -59,7 +60,11 @@ function initMenu() {
   const setOpen = (next: boolean) => {
     open = next;
     root.classList.toggle('menu-open', next);
-    openers.forEach((b) => b.setAttribute('aria-expanded', String(next)));
+    openers.forEach((b) => {
+      b.setAttribute('aria-expanded', String(next));
+      const label = next ? b.dataset.labelClose : b.dataset.labelOpen;
+      if (label) b.setAttribute('aria-label', label);
+    });
     if (next) {
       menu.hidden = false;
       lenis?.stop();
@@ -69,10 +74,10 @@ function initMenu() {
         gsap.fromTo(panel, { xPercent: 100 }, { xPercent: 0, duration: 0.9, ease: EASE });
         gsap.fromTo(items, { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 1, ease: EASE_OUT, stagger: 0.05, delay: 0.35, clearProps: 'transform,opacity' });
       }
-      menu.querySelector<HTMLElement>('.menu__close')?.focus();
+      menu.querySelector<HTMLElement>('.menu__links a')?.focus({ preventScroll: true });
     } else {
       lenis?.start();
-      const done = () => { menu.hidden = true; lastOpener?.focus(); };
+      const done = () => { menu.hidden = true; lastOpener?.focus({ preventScroll: true }); };
       if (reduced) return done();
       gsap.killTweensOf([panel, backdrop, items]);
       gsap.to(backdrop, { opacity: 0, duration: 0.6, ease: 'power2.inOut' });
@@ -106,15 +111,19 @@ function initMagnetic() {
 }
 
 /* ---------- Pantalla de carga (primera visita) ----------
-   Las tres L se dibujan en contorno, se llena de abajo hacia arriba con un borde diagonal que sigue
-   el porcentaje y, al completarse, las L se abren en diagonal y vuelven a su lugar. Después la pantalla sale
-   hacia arriba con el borde inferior inclinado. */
+   1) Las tres L se dibujan en contorno. 2) Se llenan de abajo hacia arriba con un borde diagonal que
+   sigue el porcentaje. 3) Se abren en diagonal, hacen una pausa y vuelven a juntarse (sin rebote, para
+   que nada quede cortado). 4) El logo sube y se desvanece mientras salen dos capas hacia arriba, primero
+   el navy y después el acento. La página arranca mientras las capas salen, sin hueco entre una y otra. */
 function initLoader(): Promise<void> {
   const loader = document.querySelector<HTMLElement>('.loader');
   if (!loader || !root.classList.contains('has-loader')) return Promise.resolve();
   try { sessionStorage.setItem('lb-seen', '1'); } catch { /* sin storage */ }
   lenis?.stop();
   const inner = loader.querySelector<HTMLElement>('.loader__inner')!;
+  const logo = loader.querySelector<SVGElement>('.loader__logo')!;
+  const bg = loader.querySelector<HTMLElement>('.loader__bg')!;
+  const accent = loader.querySelector<HTMLElement>('.loader__accent')!;
   const outline = loader.querySelectorAll<SVGPathElement>('.loader__outline path');
   const poly = loader.querySelector<SVGPolygonElement>('[data-loader-poly]')!;
   const layers = loader.querySelectorAll<SVGPathElement>('.iso__l');
@@ -129,34 +138,41 @@ function initLoader(): Promise<void> {
     count.textContent = String(Math.round(state.p * 100));
   };
   draw();
-  gsap.set(loader, { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 115%)' });
+  const closed = 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 112%)';
+  const open = 'polygon(0% 0%, 100% 0%, 100% -12%, 0% 0%)';
+  gsap.set([bg, accent], { clipPath: closed });
 
   return new Promise((resolve) => {
     gsap.timeline({
       onComplete: () => {
         root.classList.remove('has-loader');
-        gsap.set(loader, { clearProps: 'clipPath' });
+        gsap.set([bg, accent, inner], { clearProps: 'all' });
         lenis?.start();
-        resolve();
       },
     })
       .from(meta, { opacity: 0, y: 12, duration: 0.8, ease: EASE_OUT })
-      .to(outline, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut', stagger: 0.15 }, 0)
-      .to(state, { p: 1, duration: 1.7, ease: 'power2.inOut', onUpdate: draw }, 0.35)
-      .to(outline, { opacity: 0, duration: 0.5, ease: 'power2.out' }, '-=0.3')
-      // La "L" chica toma impulso en diagonal y vuelve a su lugar.
-      .to(layers, { x: (i) => i * 14, y: (i) => -i * 14, duration: 0.35, ease: 'power2.out', stagger: 0.05 }, '<')
-      .to(layers, { x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, 0.45)', stagger: 0.05 })
-      .to(inner, { y: -30, opacity: 0, duration: 0.6, ease: 'power2.in' }, '-=0.35')
-      .to(loader, { clipPath: 'polygon(0% 0%, 100% 0%, 100% -15%, 0% 0%)', duration: 1.1, ease: EASE }, '<0.15');
+      .to(outline, { strokeDashoffset: 0, duration: 1, ease: 'power2.inOut', stagger: 0.12 }, 0)
+      .to(state, { p: 1, duration: 1.6, ease: 'power2.inOut', onUpdate: draw }, 0.3)
+      .to(outline, { opacity: 0, duration: 0.4, ease: 'power2.out' }, '-=0.25')
+      // Las L se abren en diagonal, de la grande a la chica, y vuelven juntas.
+      .to(layers, { x: (i) => i * 22, y: (i) => -i * 22, duration: 0.6, ease: 'power3.out', stagger: 0.06 }, '-=0.1')
+      .to(layers, { x: 0, y: 0, duration: 0.7, ease: 'power3.inOut', stagger: { each: 0.06, from: 'end' } }, '+=0.12')
+      .addLabel('exit', '-=0.05')
+      .to(meta, { opacity: 0, y: -10, duration: 0.4, ease: 'power2.in' }, 'exit')
+      .to(logo, { y: -36, scale: 0.94, opacity: 0, duration: 0.7, ease: 'power3.in' }, 'exit')
+      .to(bg, { clipPath: open, duration: 1, ease: EASE }, 'exit+=0.3')
+      .to(accent, { clipPath: open, duration: 1, ease: EASE }, 'exit+=0.42')
+      // La página empieza a entrar con las capas todavía saliendo.
+      .add(() => resolve(), 'exit+=0.55');
   });
 }
 
 /* ---------- Cortina entre páginas ----------
-   Salida: el menú (si está abierto) retira su contenido, la página se aleja apenas y entran
-   dos capas en diagonal suave (acento y navy). Con la pantalla tapada, el nombre del destino
-   sube desde una máscara y una línea fina crece debajo.
-   Llegada: el nombre se va, las capas salen escalonadas y la página nueva se asienta. */
+   Salida (~1.3 s): el menú, si está abierto, retira su contenido; la página sube y se apaga; entran
+   dos capas en diagonal (acento y navy) y, con la pantalla tapada, el nombre del destino aparece letra
+   por letra: cada una sube desde la máscara de su palabra con un giro leve.
+   Llegada: las letras siguen subiendo y se van, las capas salen escalonadas hacia el otro lado y la
+   página nueva entra desde abajo mientras todavía se mueven. */
 function initCurtain() {
   const curtain = document.querySelector<HTMLElement>('.curtain');
   if (!curtain) return;
@@ -167,23 +183,28 @@ function initCurtain() {
   const logoLayers = curtain.querySelectorAll<SVGPathElement>('.curtain__logo .iso__l');
   const page = () => document.querySelectorAll<HTMLElement>('#main, .footer, .nav');
   const arriving = root.classList.contains('is-arriving');
+  let split: SplitText | null = null;
+  const splitText = () => {
+    split?.revert();
+    split = SplitText.create(text, { type: 'words,chars', mask: 'words', charsClass: 'curtain__char' });
+    return split.chars;
+  };
   // x: 0 anula el translateX del CSS: el movimiento va solo por xPercent.
   gsap.set(panels, { x: 0, skewX: SKEW, xPercent: arriving ? 0 : -130 });
-  gsap.set(title, { opacity: 1 });
-  gsap.set(text, { yPercent: arriving ? 0 : 110 });
   gsap.set(line, { scaleX: arriving ? 1 : 0 });
   gsap.set(logoLayers, arriving ? { opacity: 1 } : { x: -120, y: 120, opacity: 0 });
 
   if (arriving) {
     const content = document.querySelectorAll<HTMLElement>('#main, .footer');
+    const chars = document.fonts.status === 'loaded' ? splitText() : [text];
     gsap.timeline({ onComplete: () => root.classList.remove('is-arriving') })
-      .to(text, { yPercent: -110, duration: 0.6, ease: 'power3.in', delay: 0.1 })
+      .to(chars, { yPercent: -120, rotate: -6, duration: 0.45, ease: 'power3.in', stagger: 0.018, delay: 0.05 })
       // Las L del isotipo salen en diagonal, de la chica a la grande.
-      .to([...logoLayers].reverse(), { x: 150, y: -150, opacity: 0, duration: 0.6, ease: 'power3.in', stagger: 0.06 }, '<')
-      .to(line, { scaleX: 0, transformOrigin: '100% 50%', duration: 0.6, ease: 'power3.in' }, '<')
+      .to([...logoLayers].reverse(), { x: 150, y: -150, opacity: 0, duration: 0.55, ease: 'power3.in', stagger: 0.05 }, '<')
+      .to(line, { scaleX: 0, transformOrigin: '100% 50%', duration: 0.5, ease: 'power3.in' }, '<')
       // El panel navy sale primero y deja ver por un instante la capa de acento.
-      .to([...panels].reverse(), { xPercent: 130, duration: 1.2, ease: EASE, stagger: 0.09 }, '-=0.15')
-      .fromTo(content, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.3, ease: EASE_OUT, clearProps: 'transform,opacity' }, '<0.45');
+      .to([...panels].reverse(), { xPercent: 130, duration: 1, ease: EASE, stagger: 0.08 }, '-=0.2')
+      .fromTo(content, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1.2, ease: EASE_OUT, clearProps: 'transform,opacity' }, '<0.3');
   }
 
   if (reduced) return;
@@ -200,25 +221,31 @@ function initCurtain() {
 
     e.preventDefault();
     leaving = true;
-    const name = (a.dataset.curtain ?? a.textContent ?? '').replace(/[→↗←]/g, '').replace(/^\s*\d{2}\s*/, '').trim();
+    const name = (a.dataset.curtain ?? a.textContent ?? '').replace(/[→↗←]/g, '').replace(/^\s*\d{2}\s*/, '').replace(/\s+/g, ' ').trim();
+    split?.revert(); split = null;
     text.textContent = name && name.length < 40 ? name : 'Lucaslyo';
+    const chars = splitText();
     const toHome = /\/(es|en)\/?$/.test(dest.pathname) || a.classList.contains('nav__brand');
     curtain.classList.toggle('curtain--home', toHome);
+    // La capa de acento toma el color de la página de destino.
+    const to = /\/(trabajos|work)\//.test(dest.pathname) ? 'work' : /\/(sobre-mi|about)\//.test(dest.pathname) ? 'about' : /\/(contacto|contact)\//.test(dest.pathname) ? 'contact' : 'home';
+    curtain.dataset.to = to;
     try { sessionStorage.setItem('lb-transition', '1'); } catch { /* sin storage */ }
     curtain.classList.add('is-active');
+    gsap.set(title, { opacity: 1 });
 
     const tl = gsap.timeline({ onComplete: () => { location.href = dest.href; } });
     // Si el menú está abierto, primero se retira su contenido para que nada se cruce con el título.
     const menuItems = root.classList.contains('menu-open')
-      ? document.querySelectorAll<HTMLElement>('.menu__label, .menu__links a, .menu__lang, .menu__close')
+      ? document.querySelectorAll<HTMLElement>('.menu__label, .menu__links a, .menu__lang')
       : null;
-    if (menuItems) tl.to(menuItems, { opacity: 0, x: -24, duration: 0.35, ease: 'power2.in', stagger: 0.03 });
-    tl.to(page(), { y: -30, opacity: 0.5, duration: 1, ease: EASE }, menuItems ? '-=0.1' : 0)
-      .fromTo(panels, { xPercent: -130 }, { xPercent: 0, duration: 1, ease: EASE, stagger: 0.09 }, '<')
-      // El título entra recién con la pantalla tapada.
-      .to(text, { yPercent: 0, duration: 0.7, ease: EASE_OUT }, '>-0.05')
-      .to(line, { scaleX: 1, transformOrigin: '0% 50%', duration: 0.7, ease: 'power3.inOut' }, '<0.1')
-      .to(logoLayers, { x: 0, y: 0, opacity: 1, duration: 0.8, ease: EASE_OUT, stagger: 0.08 }, '<-0.1');
+    if (menuItems) tl.to(menuItems, { opacity: 0, x: -24, duration: 0.3, ease: 'power2.in', stagger: 0.025 });
+    tl.to(page(), { y: -50, opacity: 0.4, duration: 0.85, ease: EASE }, menuItems ? '-=0.1' : 0)
+      .fromTo(panels, { xPercent: -130 }, { xPercent: 0, duration: 0.85, ease: EASE, stagger: 0.07 }, '<')
+      // El título entra recién con la pantalla casi tapada, letra por letra.
+      .fromTo(chars, { yPercent: 120, rotate: 8 }, { yPercent: 0, rotate: 0, duration: 0.6, ease: EASE_OUT, stagger: 0.022 }, '>-0.2')
+      .to(line, { scaleX: 1, transformOrigin: '0% 50%', duration: 0.6, ease: 'power3.inOut' }, '<0.05')
+      .to(logoLayers, { x: 0, y: 0, opacity: 1, duration: 0.7, ease: EASE_OUT, stagger: 0.07 }, '<-0.05');
   });
 
   // Volver con "atrás" (bfcache): la cortina no debe quedar tapando.
@@ -226,18 +253,48 @@ function initCurtain() {
     if (!e.persisted) return;
     leaving = false;
     curtain.classList.remove('is-active');
+    split?.revert(); split = null;
+    gsap.set(title, { opacity: 0 });
     gsap.set(panels, { xPercent: -130 });
-    gsap.set(text, { yPercent: 110 });
     gsap.set(line, { scaleX: 0 });
     gsap.set(logoLayers, { x: -120, y: 120, opacity: 0 });
     gsap.set(page(), { clearProps: 'transform,opacity' });
-    document.querySelectorAll<HTMLElement>('.menu__label, .menu__links a, .menu__lang, .menu__close').forEach((el) => gsap.set(el, { clearProps: 'transform,opacity' }));
+    document.querySelectorAll<HTMLElement>('.menu__label, .menu__links a, .menu__lang').forEach((el) => gsap.set(el, { clearProps: 'transform,opacity' }));
+  });
+}
+
+/* ---------- Cambio de textura del isotipo ----------
+   La textura nueva entra en cada L con un barrido diagonal, de la L grande a la chica. */
+function swapTexture(ba: Element, next: number, duration = 1.3) {
+  const layers = ba.querySelectorAll<HTMLElement>('.ba__l');
+  layers.forEach((layer, i) => {
+    const texs = layer.querySelectorAll<HTMLElement>('.ba__t');
+    const from = layer.querySelector<HTMLElement>('.ba__t.is-on');
+    const to = texs[next % texs.length];
+    if (!to || to === from) return;
+    const edge = { p: 0 };
+    const clip = () => {
+      const bottom = edge.p * 175 - 45;
+      to.style.clipPath = `polygon(-45% 0%, ${bottom + 35}% 0%, ${bottom}% 100%, -45% 100%)`;
+    };
+    to.classList.add('is-in');
+    clip();
+    gsap.fromTo(to, { scale: 1.12 }, { scale: 1, duration: duration + 0.4, ease: EASE_OUT, delay: i * 0.12 });
+    gsap.to(edge, {
+      p: 1, duration, ease: EASE, delay: i * 0.12, onUpdate: clip,
+      onComplete: () => {
+        from?.classList.remove('is-on');
+        to.classList.replace('is-in', 'is-on');
+        to.style.clipPath = '';
+      },
+    });
   });
 }
 
 /* ---------- Entrada del hero y sus escenas ----------
-   Escena 1: retrato delante del isotipo. Escena 2: el retrato baja y las tres L se separan.
-   Se alternan cada 7 s mientras el hero está a la vista. */
+   Cuatro escenas que se alternan cada 6 s mientras el hero está a la vista. En cada cambio el isotipo
+   toma otra textura (barrido diagonal capa por capa), otra pose y la luz de fondo cambia de color:
+   0) azul, L juntas · 1) naranja, L abiertas · 2) foil, girado y flotando · 3) acrílico, L apiladas. */
 function initHero(delay = 0) {
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   if (!hero) return;
@@ -245,53 +302,54 @@ function initHero(delay = 0) {
   const items = hero.querySelectorAll<HTMLElement>('[data-hero-in]');
   const bars = hero.querySelectorAll<HTMLElement>('.hero__bar');
   const lines = hero.querySelectorAll<HTMLElement>('.hero__line');
-  const photo = hero.querySelector<HTMLElement>('.hero__photo');
+  const glow = hero.querySelector<HTMLElement>('.hero__glow')!;
   const mark = hero.querySelector<HTMLElement>('.hero__mark');
-  const art = hero.querySelector<HTMLElement>('.hero__ba');
+  const art = hero.querySelector<HTMLElement>('.hero__ba')!;
   const ghost = hero.querySelector<SVGElement>('.ba__ghost');
-  const [l1, l2, l3] = [...hero.querySelectorAll<HTMLElement>('.ba__l')];
+  const ls = [...hero.querySelectorAll<HTMLElement>('.ba__l')];
   const dots = hero.querySelectorAll<HTMLElement>('.hero__dots li');
-  gsap.set([photo, mark, words, items, hero.querySelector('.hero__dots')], { visibility: 'visible' });
+  gsap.set([mark, words, items, hero.querySelector('.hero__dots')], { visibility: 'visible' });
   dots[0]?.classList.add('is-on');
 
   gsap.timeline({ delay })
     // Las tres L entran escalonadas en diagonal, de la grande a la chica.
-    .from([l1, l2, l3], { xPercent: -6, yPercent: 8, opacity: 0, duration: 1.6, ease: EASE_OUT, stagger: 0.14 })
+    .from(ls, { xPercent: -6, yPercent: 8, opacity: 0, duration: 1.6, ease: EASE_OUT, stagger: 0.14 })
     .from(ghost, { xPercent: -3, yPercent: 4, opacity: 0, duration: 1.4, ease: EASE_OUT }, 0.6)
-    .from(photo, { y: 80, opacity: 0, duration: 1.6, ease: EASE_OUT }, 0.45)
+    .from(glow, { opacity: 0, duration: 1.6, ease: 'power2.out' }, 0.2)
     .from(bars, { xPercent: 120, opacity: 0, duration: 1.6, ease: EASE_OUT, stagger: 0.12 }, 0.6)
     .from(lines, { opacity: 0, duration: 1.2, ease: 'power2.out', stagger: 0.1 }, 0.4)
-    .from(words, { yPercent: 110, duration: 1.3, ease: EASE_OUT, stagger: 0.12 }, 0.5)
-    .from(items, { y: 30, opacity: 0, duration: 1.1, ease: EASE_OUT, stagger: 0.1 }, 0.9)
-    .add(() => startScenes(), '+=1');
+    .from(words, { yPercent: 110, duration: 1.3, ease: EASE_OUT, stagger: 0.12 }, 0.35)
+    .from(items, { y: 30, opacity: 0, duration: 1.1, ease: EASE_OUT, stagger: 0.08 }, 0.2)
+    .add(() => startScenes(), '+=0.6');
 
-  // Cambio de escena: una sola línea de tiempo que se reproduce hacia adelante o hacia atrás.
-  const scene = gsap.timeline({ paused: true, defaults: { duration: 1.6, ease: EASE } })
-    .to(photo, { y: 60, opacity: 0, duration: 1.1, ease: 'power3.in' }, 0)
-    .to(art, { scale: 1.14, xPercent: -10, yPercent: 2 }, 0.3)
-    .to(l1, { xPercent: -4, yPercent: 4 }, 0.3)
-    .to(l3, { xPercent: 6, yPercent: -7 }, 0.3)
-    .to(ghost, { opacity: 0, duration: 0.8 }, 0.3);
+  type Pose = { art: gsap.TweenVars; l: gsap.TweenVars[]; ghost: number; glow: string };
+  const poses: Pose[] = [
+    { art: { scale: 1, xPercent: 0, yPercent: 0, rotate: 0 }, l: [{ xPercent: 0, yPercent: 0 }, { xPercent: 0, yPercent: 0 }, { xPercent: 0, yPercent: 0 }], ghost: 1, glow: 'rgba(1, 117, 164, 0.3)' },
+    { art: { scale: 1.05, xPercent: -3, yPercent: 2, rotate: 0 }, l: [{ xPercent: -4, yPercent: 4 }, { xPercent: 0, yPercent: 0 }, { xPercent: 6, yPercent: -7 }], ghost: 0, glow: 'rgba(220, 82, 0, 0.26)' },
+    { art: { scale: 0.94, xPercent: 2, yPercent: -1, rotate: -9 }, l: [{ xPercent: 0, yPercent: 0 }, { xPercent: 3, yPercent: -3 }, { xPercent: 8, yPercent: -5 }], ghost: 0.7, glow: 'rgba(69, 187, 137, 0.2)' },
+    { art: { scale: 1.02, xPercent: -2, yPercent: 0, rotate: 5 }, l: [{ xPercent: 0, yPercent: 3 }, { xPercent: -2, yPercent: -2 }, { xPercent: 2, yPercent: -9 }], ghost: 0, glow: 'rgba(244, 164, 79, 0.18)' },
+  ];
   let current = 0;
   let timer = 0;
   let visible = true;
   const show = (i: number) => {
     current = i;
+    const p = poses[i];
     dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
-    if (i === 1) scene.timeScale(1).play();
-    else {
-      // De vuelta: las L se juntan y el retrato sube con su curva de entrada.
-      scene.timeScale(1.15).reverse();
-    }
+    swapTexture(art, i);
+    gsap.to(art, { ...p.art, duration: 1.8, ease: EASE, overwrite: 'auto' });
+    ls.forEach((l, k) => gsap.to(l, { ...p.l[k], duration: 1.6, ease: EASE, delay: 0.1 + k * 0.08, overwrite: 'auto' }));
+    if (ghost) gsap.to(ghost, { opacity: p.ghost, duration: 1, ease: 'power2.inOut', overwrite: 'auto' });
+    gsap.to(glow, { '--glow': p.glow, duration: 1.8, ease: 'power2.inOut', overwrite: 'auto' });
   };
   function startScenes() {
     clearInterval(timer);
-    timer = window.setInterval(() => { if (visible && !document.hidden) show(current ? 0 : 1); }, 6000);
+    timer = window.setInterval(() => { if (visible && !document.hidden) show((current + 1) % poses.length); }, 6000);
   }
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(hero);
 
   // Profundidad: con el mouse las capas se desplazan según data-depth; con el scroll el isotipo sube
-  // más lento que el texto. El retrato no se mueve con el scroll para que nunca se vea su corte.
+  // más lento que el texto.
   const layers = [...hero.querySelectorAll<HTMLElement>('[data-depth]')];
   if (canHover) {
     const movers = layers.map((el) => {
@@ -304,7 +362,7 @@ function initHero(delay = 0) {
       movers.forEach((m) => { m.x(nx * 18 * m.d); m.y(ny * 12 * m.d); });
     });
   }
-  layers.filter((el) => el !== photo).forEach((el) => {
+  layers.forEach((el) => {
     gsap.to(el, {
       yPercent: 8 * Number(el.dataset.depth), ease: 'none',
       scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
@@ -312,10 +370,57 @@ function initHero(delay = 0) {
   });
 }
 
+/* ---------- Encabezados de páginas internas ----------
+   El título entra palabra por palabra (cada una sube desde su línea con un giro leve), el eyebrow
+   dibuja su línea y el isotipo entra con sus L escalonadas. Después alterna sus dos texturas. */
+function initPageHead(delay = 0) {
+  const head = document.querySelector<HTMLElement>('[data-head-section]');
+  if (!head) return;
+  const frame = head.querySelector<HTMLElement>('[data-head-art]');
+  const ba = head.querySelector<HTMLElement>('.ba');
+  const ls = head.querySelectorAll<HTMLElement>('.ba__l');
+  const ghost = head.querySelector<SVGElement>('.ba__ghost');
+  const bars = head.querySelectorAll<HTMLElement>('.head-art__bar');
+  const rule = head.querySelector<HTMLElement>('.sh__eyebrow .rule');
+  const eyebrowText = head.querySelectorAll<HTMLElement>('.sh__eyebrow > span:not(.rule)');
+  const lead = head.querySelector<HTMLElement>('.sh__lead');
+  const title = head.querySelector<HTMLElement>('.sh__title');
+  gsap.set([frame, title], { visibility: 'visible' });
+
+  const tl = gsap.timeline({ delay });
+  if (title) {
+    const split = SplitText.create(title, { type: 'lines,words', mask: 'lines', linesClass: 'rl' });
+    tl.from(split.words, { yPercent: 120, rotate: 5, duration: 1.2, ease: EASE_OUT, stagger: 0.045, transformOrigin: '0% 100%' }, 0.1);
+  }
+  if (rule) tl.from(rule, { scaleX: 0, transformOrigin: '0% 50%', duration: 0.9, ease: EASE }, 0);
+  tl.from(eyebrowText, { opacity: 0, x: -12, duration: 0.8, ease: EASE_OUT }, 0.2);
+  if (lead) tl.from(lead, { opacity: 0, y: 24, duration: 1, ease: EASE_OUT }, 0.55);
+  tl.from(ls, { xPercent: -7, yPercent: 9, opacity: 0, duration: 1.5, ease: EASE_OUT, stagger: 0.12 }, 0.05)
+    .from(ghost, { opacity: 0, xPercent: -3, yPercent: 4, duration: 1.3, ease: EASE_OUT }, 0.5)
+    .from(bars, { xPercent: 140, opacity: 0, duration: 1.4, ease: EASE_OUT, stagger: 0.1 }, 0.3);
+
+  if (ba && ba.querySelectorAll('.ba__l1 .ba__t').length > 1) {
+    let i = 0;
+    let visible = true;
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(head);
+    window.setInterval(() => { if (visible && !document.hidden) swapTexture(ba, ++i); }, 7000);
+  }
+  // Parallax: el isotipo sigue apenas al mouse y sube más lento con el scroll.
+  if (frame) {
+    if (canHover) {
+      const x = gsap.quickTo(frame, 'x', { duration: 1.4, ease: 'power3.out' });
+      const y = gsap.quickTo(frame, 'y', { duration: 1.4, ease: 'power3.out' });
+      head.addEventListener('pointermove', (e) => { x((e.clientX / innerWidth - 0.5) * 24); y((e.clientY / innerHeight - 0.5) * 16); });
+    }
+    gsap.to(frame, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: head, start: 'top top', end: 'bottom top', scrub: true } });
+  }
+}
+
 /* ---------- Textos por línea, barridos, bandas y stats ---------- */
 function initReveal() {
   // Cada línea sube dentro de su máscara.
   document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+    if (el.closest('[data-head-section]')) return;
     SplitText.create(el, {
       type: 'lines', mask: 'lines', linesClass: 'rl', autoSplit: true,
       onSplit: (self) => {
@@ -398,10 +503,12 @@ if (reduced) {
 } else {
   initMagnetic();
   initHoverList();
-  // Si llega desde otra página, el hero espera a que la cortina empiece a salir.
-  const heroDelay = root.classList.contains('is-arriving') ? 0.8 : 0;
-  initLoader().then(() => {
-    initHero(heroDelay);
+  // Si llega desde otra página, los encabezados entran cuando la cortina empieza a salir.
+  const arriving = root.classList.contains('is-arriving');
+  const enterDelay = arriving ? 0.75 : 0.1;
+  Promise.all([initLoader(), document.fonts.ready]).then(() => {
+    initHero(arriving ? 0.6 : 0);
+    initPageHead(enterDelay);
   });
   document.fonts.ready.then(() => {
     initReveal();

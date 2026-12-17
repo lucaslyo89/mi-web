@@ -1,8 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
-import BrandArt from '../components/BrandArt.astro';
-import SectionHeader from '../components/SectionHeader.astro';
+import PageHead from '../components/PageHead.astro';
 import { t, type Lang } from '../i18n/utils';
 import { site } from '../data/site';
 
@@ -17,12 +16,7 @@ const fields = [
 ] as const;
 ---
 <Base lang={lang} page="contact" title={t(lang, 'nav.contact')} description={t(lang, 'contact.metaDescription')} footer="bar">
-  <section class="page-head head-art contact-head">
-    <BrandArt class="head-art__ba head-art__ba--contact" />
-    <div class="container head-art__text">
-      <SectionHeader as="h1" size="xl" eyebrow={t(lang, 'nav.contact')} title={t(lang, 'contact.title')} lead={t(lang, 'contact.lead')} />
-    </div>
-  </section>
+  <PageHead theme="contact" eyebrow={t(lang, 'nav.contact')} title={t(lang, 'contact.title')} lead={t(lang, 'contact.lead')} />
 
   <div class="theme-light">
   <section class="container contact">
@@ -96,7 +90,6 @@ const fields = [
 </script>
 
 <style>
-  .contact-head { padding-bottom: var(--space-16); }
   .contact { display: grid; grid-template-columns: 8fr 4fr; gap: var(--space-16); padding-block: var(--space-16) var(--section-pad); }
   .form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8) var(--space-6); }
   .field { display: grid; gap: var(--space-2); }

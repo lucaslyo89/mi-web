@@ -28,8 +28,8 @@ Sistema visual de **Lucaslyo**, la marca personal de Lucas Gastón Benítez. Aba
   - Negro (`black`) a una tinta.
 - **Vector:** `assets/logos/isotipo.svg` (de "Logo Animacion.svg"). Son tres "L" escalonadas, cada una en su propio path: grande (`#00204b`), media (`#00305b`) y chica (`#004583`). Así se pueden animar por separado.
 - **Sobre fondo oscuro:** las tres capas van de blanco a celeste (`#ffffff`, `#a8c3e0`, `#4f9ee3`).
-- **En la web:** en la UI (menú, favicon, cortina hacia la home) va el isotipo plano. El isotipo con textura de fluido animada es una pieza de arte: se usa en el hero, en los encabezados de Sobre mí y Contacto, en el 404 y en redes, nunca como ícono de interfaz.
-- **Animación:** en la carga se dibujan los contornos y las tres L se llenan de abajo hacia arriba con un borde diagonal que sigue el porcentaje; al final se abren en diagonal y vuelven. En la cortina hacia la home las L entran escalonadas. En el hero aparecen de la grande a la chica, y en la segunda escena se separan. En hover del menú se abren apenas en diagonal.
+- **En la web:** en la UI (menú, favicon, cortina hacia la home) va el isotipo plano. El isotipo con textura de fluido animada es una pieza de arte: se usa en el hero, en los encabezados de Trabajos, Sobre mí y Contacto, en el 404 y en redes, nunca como ícono de interfaz.
+- **Animación:** en la carga se dibujan los contornos y las tres L se llenan de abajo hacia arriba con un borde diagonal que sigue el porcentaje; al final se abren en diagonal, hacen una pausa y vuelven sin rebote. En la cortina hacia la home las L entran escalonadas. En el hero aparecen de la grande a la chica y en cada escena cambian de pose (juntas, abiertas, giradas, apiladas). En hover del menú se abren apenas en diagonal.
 - **No hagas:** rotar, deformar, cambiar el tracking del wordmark, aplicar sombras ni biseles (la versión 3D `logo_V1` es histórica, no se usa), ni poner el logo sobre fotos sin un velo `bg`.
 - **Área de resguardo:** como mínimo el alto del trazo corto de la "L" chica, alrededor de todo el logo.
 
@@ -78,7 +78,7 @@ Pedí siempre los colores por **rol**, no por valor crudo.
 | ~~Big Shoulders Display~~ (`font-display`) | Ya no se usa: era demasiado condensada para los números. |
 
 **Escala**
-- **Display (fluido con `clamp`):** `display-hero` 48–140, `display-xl` 48–104, `display-l` 40–72, `display-m` 34–52, `display-s` 28–36. Todos en peso 400.
+- **Display (fluido con `clamp`):** `display-hero` 48–140 (en el hero de la web, 44–100 para darle aire al isotipo), `display-xl` 48–104, `display-l` 40–72, `display-m` 34–52, `display-s` 28–36. Todos en peso 400.
 - **Texto:**
   - `h3` 28/500
   - `h4` 22/500
@@ -126,9 +126,12 @@ Pedí siempre los colores por **rol**, no por valor crudo.
   - Mockups limpios sobre `surface` o capturas reales en 16:10.
   - Nada de stock genérico de "gente en la oficina".
 - **Foto de perfil:**
-  - Hero: retrato recortado, a color y apenas desaturado, delante del isotipo con textura y apoyado en el borde inferior con un velo `bg`.
+  - El hero no lleva foto: el protagonista es el isotipo con textura.
   - Sobre mí: el retrato de estudio completo, con esquinas `radius-lg`.
-- **Texturas:** las de `materiales/` son de Unsplash o Envato. Usalas como overlay a menos del 15% de opacidad sobre `bg` y verificá su licencia antes de publicar.
+- **Texturas:** las de `materiales/` son de Unsplash o Envato; verificá su licencia antes de publicar.
+  - Como fondo: overlay a menos del 15% de opacidad sobre `bg`.
+  - Dentro del isotipo (`BrandArt`), a opacidad plena: `azul` (fluido), `naranja` (fluido), `foil` (iridiscente), `acrilico` (lavanda) y `oleo` (mar).
+  - Cada página tiene su par de texturas y su color de luz: Trabajos foil + óleo con luz naranja, Sobre mí naranja + azul con luz cálida y contorno menta, Contacto acrílico + óleo con luz verde. El hero recorre las cuatro primeras.
 
 ## Motion
 
@@ -140,15 +143,16 @@ Suave y sin apuro: los movimientos se desaceleran largo (expo out) y nada rebota
   - `duration-fast` (300ms) para color en hover.
   - `duration-base` (500ms) para hovers con movimiento: texto que rueda o barrido del botón.
   - `duration-slow` (800ms) para imágenes en hover.
-  - Las entradas por scroll van de 1.1 a 1.4s y las de página, de 1 a 1.3s.
+  - Las entradas por scroll van de 1.1 a 1.4s y las de página, de 1 a 1.3s. La cortina completa dura unos 1.3s de salida.
 - **Curvas:** `ease-out` (expo out) para entradas; `ease-in-out` (power4) para cortinas y barridos.
 - **Patrones:**
-  - **Carga:** solo en la primera visita, con el isotipo que se dibuja y se llena.
-  - **Entre páginas:** dos capas en `angle-soft` (azul y navy), el nombre del destino sube desde una máscara y crece una línea naranja. La página nueva se asienta 40px.
-  - **Textos:** suben línea por línea dentro de una máscara.
+  - **Carga:** solo en la primera visita, con el isotipo que se dibuja y se llena. Sale en dos capas hacia arriba (navy y acento) y la página entra mientras salen.
+  - **Entre páginas:** dos capas en `angle-soft`; la de acento toma el color del destino (naranja Trabajos, naranja claro Sobre mí, verde Contacto, azul Inicio). El nombre del destino entra letra por letra con un giro leve y crece una línea naranja. La página nueva sube 60px mientras las capas salen.
+  - **Textos:** suben línea por línea dentro de una máscara. Los títulos de los encabezados entran palabra por palabra.
+  - **Isotipo con textura:** cambia de textura con un barrido diagonal capa por capa (de la L grande a la chica). Hero: cada 6s, con pose y luz nuevas. Encabezados: cada 7s.
   - **Imágenes:** barrido diagonal con borde difuminado.
   - **Stats:** cuentan hacia arriba una sola vez.
-  - **Hero:** el isotipo aparece con un barrido y las capas tienen profundidad (parallax leve con el mouse y el scroll).
+  - **Hero:** el isotipo aparece con un barrido y las capas tienen profundidad (parallax leve con el mouse y el scroll). Indicador de escena con guiones finos.
   - **Hover:** los links del menú ruedan, los secundarios se llenan en diagonal, las tarjetas suben 4px y su imagen se acerca un 4%.
 - **Accesibilidad:** con `prefers-reduced-motion` no hay carga, cortina ni parallax, y todo pasa a cambio de estado sin animación. Nunca hay autoplay con sonido.
 

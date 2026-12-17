@@ -5,8 +5,6 @@ import Button from '../components/Button.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import DiagonalBand from '../components/DiagonalBand.astro';
 import BrandArt from '../components/BrandArt.astro';
-import { Image } from 'astro:assets';
-import heroPhoto from '../assets/photos/hero-lucas-recorte.png';
 import { t, url, type Lang } from '../i18n/utils';
 import { getProjects } from '../data/projects';
 
@@ -17,36 +15,39 @@ const featured = projects.filter((p) => p.data.featured);
 ---
 <Base lang={lang} page="home" curtainTitle="Lucaslyo">
   <section class="hero" data-hero>
-    <!-- Composición de marca en dos escenas que se alternan:
-         1) retrato delante del isotipo con textura; 2) el isotipo solo, con las tres L separadas.
+    <!-- Composición de marca en escenas que se alternan: en cada una el isotipo cambia de textura
+         (barrido diagonal capa por capa) y de pose (L juntas, separadas, giradas, apiladas).
          Cada capa tiene su profundidad (data-depth) para el parallax del mouse. -->
     <div class="hero__art" aria-hidden="true">
       <span class="hero__line" style="left:46%"></span>
       <span class="hero__line" style="left:52%"></span>
+      <span class="hero__glow"></span>
       <div class="hero__mark" data-depth="0.6">
-        <BrandArt class="hero__ba" ghost size={1200} />
-      </div>
-      <div class="hero__photo" data-depth="1">
-        <Image src={heroPhoto} alt="" widths={[600, 900, 1400]} sizes="(max-width: 900px) 80vw, 36vw" format="webp" quality={82} loading="eager" fetchpriority="high" />
+        <BrandArt class="hero__ba" ghost size={1200} textures={['azul', 'naranja', 'foil', 'acrilico']} />
       </div>
       <span class="hero__bar hero__bar--2" data-depth="1.4"></span>
-      <ol class="hero__dots"><li></li><li></li></ol>
+      <span class="hero__bar hero__bar--3" data-depth="1.1"></span>
     </div>
 
     <div class="container hero__content">
+      <p class="label label--accent hero__eyebrow" data-hero-in>
+        <span class="rule" aria-hidden="true"></span>{t(lang, 'hero.role')}<span class="hero__loc"> · {t(lang, 'hero.location')}</span>
+      </p>
       <h1 class="display-hero hero__name">
         <span class="hero__line-mask"><span class="hero__word" data-hero-word>Lucas</span></span>
         <span class="hero__line-mask"><span class="hero__word hero__word--outline" data-hero-word>Lyo</span></span>
       </h1>
-      <div class="hero__bottom">
-        <p class="body-l hero__lead" data-hero-in>{t(lang, 'hero.lead')}</p>
-        <div class="hero__actions" data-hero-in>
-          <Button href={url(lang, 'work')} arrow>{t(lang, 'hero.ctaWork')}</Button>
-          <Button href={url(lang, 'about')} variant="secondary">{t(lang, 'hero.ctaAbout')}</Button>
-        </div>
+      <ul class="hero__skills" data-hero-in>
+        {t(lang, 'hero.skills').split(' · ').map((s) => <li>{s}</li>)}
+      </ul>
+      <p class="body-l hero__lead" data-hero-in>{t(lang, 'hero.lead')}</p>
+      <div class="hero__actions" data-hero-in>
+        <Button href={url(lang, 'work')} arrow>{t(lang, 'hero.ctaWork')}</Button>
+        <Button href={url(lang, 'about')} variant="secondary">{t(lang, 'hero.ctaAbout')}</Button>
       </div>
     </div>
 
+    <ol class="hero__dots" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
     <p class="label hero__start" aria-hidden="true"><span class="hero__scroll"></span>{t(lang, 'hero.start')}</p>
   </section>
 
@@ -80,40 +81,44 @@ const featured = projects.filter((p) => p.data.featured);
 </Base>
 
 <style>
+  /* Hero centrado en la pantalla: texto a la izquierda, isotipo a la derecha */
   .hero {
     position: relative; min-height: 100svh; overflow: hidden;
-    display: flex; flex-direction: column; justify-content: flex-end;
-    padding-top: var(--nav-h); padding-bottom: var(--space-24);
-    background:
-      radial-gradient(60% 50% at 85% 30%, rgba(1, 117, 164, 0.25), transparent 70%),
-      var(--bg);
+    display: flex; flex-direction: column; justify-content: center;
+    padding-top: var(--nav-h); padding-bottom: var(--space-16);
+    background: var(--bg);
   }
   .hero__art { position: absolute; inset: 0; pointer-events: none; }
-  /* Isotipo grande, apoyado a la derecha y un poco por debajo del centro */
-  .hero__mark { position: absolute; right: 2%; top: 50%; width: min(47vw, 780px); translate: 0 -44%; }
+  /* Luz de fondo: cambia de color con la escena (--glow la pone el script) */
+  .hero__glow {
+    position: absolute; inset: 0; --glow: rgba(1, 117, 164, 0.28);
+    background: radial-gradient(55% 55% at 74% 48%, var(--glow), transparent 70%);
+  }
+  .hero__mark { position: absolute; right: 4%; top: 50%; width: min(46vw, 760px); translate: 0 -46%; }
   .hero__mark :global(.hero__ba) { width: 100%; filter: drop-shadow(0 40px 80px rgba(0, 10, 25, 0.5)); }
-  /* Retrato recortado delante del isotipo. Arranca por debajo del borde: al hacer scroll nunca se ve el corte */
-  .hero__photo { position: absolute; right: 12%; bottom: -8%; height: 100%; aspect-ratio: 2 / 3; }
-  .hero__photo :global(img) { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: saturate(0.9) contrast(1.03); }
-  /* Velo inferior: el retrato se funde con el navy antes del borde */
-  .hero__photo::after { content: ''; position: absolute; inset: auto 0 0 0; height: 34%; background: linear-gradient(0deg, var(--bg) 22%, rgba(0, 26, 51, 0)); }
-  /* Indicador de escena: dos guiones finos, el activo crece */
+  /* Indicador de escena: guiones finos, el activo crece */
   .hero__dots { position: absolute; right: var(--container-pad); bottom: var(--space-8); display: flex; gap: var(--space-2); margin: 0; padding: 0; list-style: none; z-index: 2; }
   .hero__dots li { width: 14px; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, 0.3); transition: width var(--duration-slow) var(--ease-out), background-color var(--duration-slow); }
   .hero__dots li.is-on { width: 36px; background: var(--accent-text); }
   .hero__bar { position: absolute; top: -10%; bottom: -10%; border-radius: var(--radius-pill); transform: skewX(var(--angle-brand)); }
   .hero__bar--2 { left: 95%; width: 6px; background: var(--orange-300); opacity: 0.85; }
-  .hero__line { position: absolute; top: 0; bottom: 0; width: var(--hairline); background: var(--gray-400); opacity: 0.25; transform: skewX(var(--angle-brand)); }
+  .hero__bar--3 { left: 97.5%; width: 2px; background: var(--blue-600); opacity: 0.9; }
+  .hero__line { position: absolute; top: 0; bottom: 0; width: var(--hairline); background: var(--gray-400); opacity: 0.2; transform: skewX(var(--angle-brand)); }
 
-  .hero__content { position: relative; z-index: 1; display: grid; gap: var(--space-8); }
-  .hero__name { display: grid; gap: 0.02em; }
+  .hero__content { position: relative; z-index: 1; display: grid; justify-items: start; gap: var(--space-6); }
+  .hero__eyebrow { display: flex; align-items: center; gap: var(--space-3); }
+  /* Nombre más chico que antes: protagonista, pero sin tapar el isotipo */
+  .hero__name { display: grid; gap: 0.02em; font-size: clamp(2.75rem, 6.2vw, 6.25rem); }
   /* Cada línea del nombre entra desde abajo, recortada por su máscara */
   .hero__line-mask { display: block; overflow: hidden; padding-block: 0.08em; margin-block: -0.08em; }
   .hero__word { display: block; width: fit-content; }
   .hero__word--outline { color: transparent; -webkit-text-stroke: 1.2px var(--text); }
-  .hero__bottom { display: grid; justify-items: start; gap: var(--space-8); }
-  .hero__lead { max-width: 34rem; color: var(--text-muted); }
-  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  /* Disciplinas: separadas por un punto naranja */
+  .hero__skills { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+  .hero__skills li { display: inline-flex; align-items: center; gap: var(--space-4); }
+  .hero__skills li + li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--action); }
+  .hero__lead { max-width: 30rem; color: var(--text-muted); margin-top: var(--space-2); }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-2); }
 
   .hero__start {
     position: absolute; left: 50%; bottom: var(--space-8); transform: translateX(-50%); z-index: 1;
@@ -141,17 +146,20 @@ const featured = projects.filter((p) => p.data.featured);
 
   @media (max-width: 900px) {
     .intro__grid { grid-template-columns: 1fr; gap: var(--space-8); }
-    /* En mobile la imagen ocupa la parte de arriba y el texto queda abajo, corto */
-    .hero__mark { width: 118vw; right: -30vw; top: 30%; }
-    .hero__photo { right: -2vw; height: 66%; bottom: 30%; }
-    .hero__photo::after { height: 40%; }
-    .hero__line { display: none; }
-    .hero__bar--2 { display: none; }
+    /* En mobile el isotipo ocupa la parte de arriba y el texto queda abajo */
+    .hero { justify-content: flex-end; padding-bottom: var(--space-16); }
+    .hero__mark { width: 100vw; right: -14vw; top: 30%; }
+    .hero__glow { background: radial-gradient(70% 45% at 60% 30%, var(--glow), transparent 70%); }
+    .hero__line, .hero__bar--2, .hero__bar--3 { display: none; }
   }
   @media (max-width: 720px) {
-    .hero { padding-bottom: var(--space-24); }
     .hero__word--outline { -webkit-text-stroke-width: 1px; }
-    .hero__name { font-size: 15vw; }
+    .hero__name { font-size: 14vw; }
+    .hero__eyebrow { font-size: 12px; letter-spacing: 0.12em; }
+    .hero__eyebrow .rule { width: 24px; }
+    .hero__loc { display: none; }
+    .hero__skills { font-size: 13px; gap: var(--space-1) var(--space-3); }
+    .hero__skills li { gap: var(--space-3); }
     .hero__actions { width: 100%; }
     .hero__actions :global(.btn) { flex: 1 1 auto; }
     .hero__lead { display: none; }

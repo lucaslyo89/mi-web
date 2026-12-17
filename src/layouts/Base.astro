@@ -77,7 +77,7 @@ const touchIcon = await getImage({ src: isotipo, width: 180, height: 180, format
   <body>
     <a class="skip-link" href="#main">{t(lang, 'nav.skip')}</a>
     <Loader lang={lang} />
-    <div class:list={['curtain', page === 'home' && 'curtain--home']} aria-hidden="true">
+    <div class:list={['curtain', page === 'home' && 'curtain--home']} data-to={page ?? 'work'} aria-hidden="true">
       <div class="curtain__panel curtain__panel--accent"></div>
       <div class="curtain__panel"></div>
       <!-- Hacia la home la cortina muestra el isotipo en vez del nombre de la página -->

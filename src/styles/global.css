@@ -31,21 +31,11 @@ button { font: inherit; color: inherit; }
 .container { width: 100%; max-width: calc(var(--container-max) + 2 * var(--container-pad)); margin-inline: auto; padding-inline: var(--container-pad); }
 .section { padding-block: var(--section-pad); }
 .page-head { padding-top: calc(var(--nav-h) + var(--space-24)); }
-/* Encabezado con el isotipo de textura animada, recortado contra el borde derecho */
-.head-art { position: relative; overflow: hidden; }
-.head-art__text { position: relative; z-index: 1; }
-.head-art .head-art__ba { position: absolute; pointer-events: none; }
-.head-art .head-art__ba--about { width: min(52vw, 760px); right: -8vw; top: 50%; translate: 0 -38%; opacity: 0.9; }
-/* Contacto: más grande y girado, solo asoma una parte; las L flotan separadas */
-.head-art .head-art__ba--contact { width: min(70vw, 1000px); right: -26vw; top: 60%; translate: 0 -50%; rotate: -8deg; opacity: 0.75; }
-.head-art .head-art__ba .ba__l2 { animation-name: ba-drift, ba-float; animation-duration: 20s, 9s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
-.head-art .head-art__ba .ba__l3 { animation-name: ba-drift, ba-float; animation-duration: 15s, 7s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
+/* Las L de los encabezados flotan apenas, cada una a su ritmo (PageHead) */
+.head-art .ba__l2 { animation: ba-float 9s ease-in-out infinite alternate; }
+.head-art .ba__l3 { animation: ba-float 7s ease-in-out -2s infinite alternate; }
 @keyframes ba-float { from { translate: 0 0; } to { translate: 1.5% -2%; } }
-@media (max-width: 900px) {
-  .head-art .head-art__ba--about { width: 90vw; right: -40vw; opacity: 0.45; }
-  .head-art .head-art__ba--contact { width: 120vw; right: -70vw; opacity: 0.4; }
-}
-@media (prefers-reduced-motion: reduce) { .head-art__ba .ba__l { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .head-art .ba__l { animation: none; } }
 
 /* ---------- Tipografía ---------- */
 /* Nombre del hero: Big Shoulders. Títulos: Rajdhani 600 en tipo oración, más livianos. */
@@ -105,7 +95,7 @@ button { font: inherit; color: inherit; }
    Hasta que el script los anima, los textos que entran quedan ocultos: así no se ven un instante
    y saltan. La máscara de cada línea deja aire abajo para no cortar las colas (g, p, y). */
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal], .js [data-hero-word], .js [data-hero-in], .js .hero__photo, .js .hero__mark, .js .hero__dots { visibility: hidden; }
+  .js [data-reveal], .js [data-hero-word], .js [data-hero-in], .js .hero__mark, .js .hero__dots, .js [data-head-art] { visibility: hidden; }
 }
 .rl-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
 
@@ -157,13 +147,20 @@ button.tag:hover { color: var(--text); border-color: var(--text-muted); }
 }
 /* Capa de acento que se adelanta al panel navy: da profundidad al barrido */
 .curtain__panel--accent { background: var(--brand); }
+/* Cada destino tiene su color de acento, el mismo de la luz de su encabezado */
+.curtain[data-to='work'] .curtain__panel--accent { background: var(--orange-600); }
+.curtain[data-to='about'] .curtain__panel--accent { background: var(--orange-300); }
+.curtain[data-to='contact'] .curtain__panel--accent { background: var(--green-500); }
 .curtain__title {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4); padding: var(--space-8); margin: 0;
-  font-family: var(--font-heading); font-weight: 600; text-align: center;
-  font-size: var(--fs-display-l); line-height: 1.05; color: var(--text);
+  font-family: var(--font-heading); font-weight: 400; letter-spacing: -0.01em; text-align: center;
+  font-size: var(--fs-display-xl); line-height: 1.05; color: var(--text);
   opacity: 0;
 }
 .curtain__mask { display: block; overflow: hidden; padding-block: 0.1em; }
+/* Máscara de cada palabra: aire abajo para no cortar las colas */
+.curtain__text > div { padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.curtain__char { will-change: transform; }
 .curtain__text { display: block; }
 .curtain__line { display: block; width: min(240px, 40vw); height: 1px; background: var(--accent-text); transform-origin: 0 50%; }
 .curtain.is-active { pointer-events: auto; }

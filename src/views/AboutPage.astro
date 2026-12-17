@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
-import BrandArt from '../components/BrandArt.astro';
+import PageHead from '../components/PageHead.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import { t, type Lang } from '../i18n/utils';
 import { site } from '../data/site';
@@ -14,12 +14,7 @@ const services = [1, 2, 3] as const;
 const serviceTag = { 1: 'tag--ux', 2: 'tag--game', 3: 'tag--motion' } as const;
 ---
 <Base lang={lang} page="about" title={t(lang, 'nav.about')} description={t(lang, 'about.metaDescription')}>
-  <section class="page-head head-art about__head">
-    <BrandArt class="head-art__ba head-art__ba--about" ghost />
-    <div class="container head-art__text">
-      <SectionHeader as="h1" size="xl" eyebrow={t(lang, 'nav.about')} title={t(lang, 'about.title')} />
-    </div>
-  </section>
+  <PageHead theme="about" eyebrow={t(lang, 'nav.about')} title={t(lang, 'about.title')} />
 
   <div class="theme-light">
   <section class="container section about__bio">
@@ -67,7 +62,6 @@ const serviceTag = { 1: 'tag--ux', 2: 'tag--game', 3: 'tag--motion' } as const;
 </Base>
 
 <style>
-  .about__head { padding-bottom: var(--space-16); }
   .about__bio { display: grid; grid-template-columns: 7fr 5fr; gap: var(--space-16); align-items: start; }
   .about__text { display: grid; gap: var(--space-6); max-width: var(--measure); }
   .about__lead { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.3; font-weight: 500; }
