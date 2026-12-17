@@ -4,7 +4,7 @@
  * con textura animada a la derecha, recortado contra el borde. Cada página tiene su tema:
  * - work: foil iridiscente y óleo, luz naranja, L abiertas en diagonal.
  * - about: fluido naranja y azul, luz cálida, contorno menta.
- * - contact: acrílico lavanda y óleo, luz verde, isotipo girado con las L flotando.
+ * - contact: acrílico lavanda y óleo, luz verde y contorno verde; mismo lugar que en Trabajos.
  * Las texturas se alternan con un barrido diagonal (scripts/main.ts, initHeadArt).
  */
 import BrandArt, { type Texture } from './BrandArt.astro';
@@ -31,7 +31,7 @@ const textures: Record<Props['theme'], Texture[]> = {
     <span class="head-art__bar head-art__bar--b"></span>
   </div>
   <div class="head-art__frame" data-head-art>
-    <BrandArt class="head-art__ba" ghost={theme !== 'contact'} textures={textures[theme]} />
+    <BrandArt class="head-art__ba" ghost textures={textures[theme]} />
   </div>
   <div class="container head-art__text">
     <SectionHeader as="h1" size="xl" eyebrow={eyebrow} title={title} lead={lead} />
@@ -76,16 +76,16 @@ const textures: Record<Props['theme'], Texture[]> = {
   .head-art--about .head-art__bar--b { left: 90.5%; }
   .head-art--about :global(.ba) { --ba-ghost: var(--mint-300); }
 
-  /* Contacto: luz verde, isotipo más grande y girado; solo asoma una parte */
+  /* Contacto: luz verde y contorno verde; el isotipo en el mismo lugar que en Trabajos */
   .head-art--contact { --head-glow: rgba(69, 187, 137, 0.2); --head-bar-a: var(--green-500); --head-bar-b: var(--orange-300); }
-  .head-art--contact .head-art__frame { width: min(64vw, 940px); right: -24vw; translate: 0 -38%; rotate: -8deg; }
-  .head-art--contact .head-art__bar--a { left: 60%; }
-  .head-art--contact .head-art__bar--b { left: 62.5%; }
+  .head-art--contact .head-art__frame { width: min(50vw, 760px); right: -6vw; translate: 0 -44%; }
+  .head-art--contact .head-art__bar--a { left: 52%; }
+  .head-art--contact .head-art__bar--b { left: 54.5%; }
+  .head-art--contact :global(.ba) { --ba-ghost: var(--green-500); }
 
   @media (max-width: 900px) {
     .head-art { min-height: 0; padding-top: calc(var(--nav-h) + var(--space-24)); }
     .head-art .head-art__frame { width: 96vw; right: -44vw; opacity: 0.4; }
-    .head-art--contact .head-art__frame { width: 120vw; right: -66vw; }
     .head-art__bar { display: none; }
   }
 </style>

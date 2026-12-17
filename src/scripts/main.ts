@@ -169,10 +169,10 @@ function initLoader(): Promise<void> {
 
 /* ---------- Cortina entre páginas ----------
    Salida (~1.3 s): el menú, si está abierto, retira su contenido; la página sube y se apaga; entran
-   dos capas en diagonal (acento y navy) y, con la pantalla tapada, el nombre del destino aparece letra
-   por letra: cada una sube desde la máscara de su palabra con un giro leve.
-   Llegada: las letras siguen subiendo y se van, las capas salen escalonadas hacia el otro lado y la
-   página nueva entra desde abajo mientras todavía se mueven. */
+   dos capas en diagonal (acento y navy) y, con la pantalla tapada, el nombre del destino aparece
+   entero con un fundido corto y una subida mínima.
+   Llegada: el nombre se apaga, las capas salen escalonadas hacia el otro lado y la página nueva queda
+   destapada mientras todavía se mueven. */
 function initCurtain() {
   const curtain = document.querySelector<HTMLElement>('.curtain');
   if (!curtain) return;
@@ -183,12 +183,6 @@ function initCurtain() {
   const logoLayers = curtain.querySelectorAll<SVGPathElement>('.curtain__logo .iso__l');
   const page = () => document.querySelectorAll<HTMLElement>('#main, .footer, .nav');
   const arriving = root.classList.contains('is-arriving');
-  let split: SplitText | null = null;
-  const splitText = () => {
-    split?.revert();
-    split = SplitText.create(text, { type: 'words,chars', mask: 'words', charsClass: 'curtain__char' });
-    return split.chars;
-  };
   // x: 0 anula el translateX del CSS: el movimiento va solo por xPercent.
   gsap.set(panels, { x: 0, skewX: SKEW, xPercent: arriving ? 0 : -130 });
   gsap.set(line, { scaleX: arriving ? 1 : 0 });
@@ -196,11 +190,10 @@ function initCurtain() {
 
   if (arriving) {
     const content = document.querySelectorAll<HTMLElement>('#main, .footer');
-    const chars = document.fonts.status === 'loaded' ? splitText() : [text];
     // El título y las capas salen a la vez (sin pantalla vacía). La página ya está debajo, quieta:
     // sus textos se animan recién cuando las capas la destapan (initHero / initPageHead).
     gsap.timeline({ onComplete: () => { root.classList.remove('is-arriving'); gsap.set(content, { clearProps: 'opacity' }); } })
-      .to(chars, { yPercent: -120, rotate: -6, duration: 0.4, ease: 'power3.in', stagger: 0.015 })
+      .to(text, { opacity: 0, y: -10, duration: 0.35, ease: 'power2.in' })
       // Las L del isotipo salen en diagonal, de la chica a la grande.
       .to([...logoLayers].reverse(), { x: 150, y: -150, opacity: 0, duration: 0.5, ease: 'power3.in', stagger: 0.04 }, 0)
       .to(line, { scaleX: 0, transformOrigin: '100% 50%', duration: 0.4, ease: 'power3.in' }, 0)
@@ -224,9 +217,7 @@ function initCurtain() {
     e.preventDefault();
     leaving = true;
     const name = (a.dataset.curtain ?? a.textContent ?? '').replace(/[→↗←]/g, '').replace(/^\s*\d{2}\s*/, '').replace(/\s+/g, ' ').trim();
-    split?.revert(); split = null;
     text.textContent = name && name.length < 40 ? name : 'Lucaslyo';
-    const chars = splitText();
     const toHome = /\/(es|en)\/?$/.test(dest.pathname) || a.classList.contains('nav__brand');
     curtain.classList.toggle('curtain--home', toHome);
     // La capa de acento toma el color de la página de destino.
@@ -244,8 +235,8 @@ function initCurtain() {
     if (menuItems) tl.to(menuItems, { opacity: 0, x: -24, duration: 0.3, ease: 'power2.in', stagger: 0.025 });
     tl.to(page(), { y: -50, opacity: 0.4, duration: 0.85, ease: EASE }, menuItems ? '-=0.1' : 0)
       .fromTo(panels, { xPercent: -130 }, { xPercent: 0, duration: 0.85, ease: EASE, stagger: 0.05 }, '<')
-      // El título entra recién con la pantalla casi tapada, letra por letra.
-      .fromTo(chars, { yPercent: 120, rotate: 8 }, { yPercent: 0, rotate: 0, duration: 0.6, ease: EASE_OUT, stagger: 0.022 }, '>-0.2')
+      // El título entra recién con la pantalla casi tapada: entero, con un fundido corto.
+      .fromTo(text, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: EASE_OUT }, '>-0.2')
       .to(line, { scaleX: 1, transformOrigin: '0% 50%', duration: 0.6, ease: 'power3.inOut' }, '<0.05')
       .to(logoLayers, { x: 0, y: 0, opacity: 1, duration: 0.7, ease: EASE_OUT, stagger: 0.07 }, '<-0.05');
   });
@@ -255,8 +246,8 @@ function initCurtain() {
     if (!e.persisted) return;
     leaving = false;
     curtain.classList.remove('is-active');
-    split?.revert(); split = null;
     gsap.set(title, { opacity: 0 });
+    gsap.set(text, { clearProps: 'opacity,transform' });
     gsap.set(panels, { xPercent: -130 });
     gsap.set(line, { scaleX: 0 });
     gsap.set(logoLayers, { x: -120, y: 120, opacity: 0 });

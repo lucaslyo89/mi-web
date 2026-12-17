@@ -131,7 +131,7 @@ Pedí siempre los colores por **rol**, no por valor crudo.
 - **Texturas:** las de `materiales/` son de Unsplash o Envato; verificá su licencia antes de publicar.
   - Como fondo: overlay a menos del 15% de opacidad sobre `bg`.
   - Dentro del isotipo (`BrandArt`), a opacidad plena: `azul` (fluido), `naranja` (fluido), `foil` (iridiscente), `acrilico` (lavanda) y `oleo` (mar).
-  - Cada página tiene su par de texturas y su color de luz: Trabajos foil + óleo con luz naranja, Sobre mí naranja + azul con luz cálida y contorno menta, Contacto acrílico + óleo con luz verde. El hero recorre las cuatro primeras.
+  - Cada página tiene su par de texturas y su color de luz: Trabajos foil + óleo con luz naranja, Sobre mí naranja + azul con luz cálida y contorno menta, Contacto acrílico + óleo con luz verde y contorno verde. En los tres encabezados el isotipo va derecho, sin girar; Trabajos y Contacto lo ubican en el mismo lugar. El hero recorre las cuatro primeras.
 
 ## Motion
 
@@ -147,7 +147,7 @@ Suave y sin apuro: los movimientos se desaceleran largo (expo out) y nada rebota
 - **Curvas:** `ease-out` (expo out) para entradas; `ease-in-out` (power4) para cortinas y barridos.
 - **Patrones:**
   - **Carga:** solo en la primera visita, con el isotipo que se dibuja y se llena. Sale en dos capas hacia arriba (navy y acento) y la página entra mientras salen.
-  - **Entre páginas:** dos capas en `angle-soft`; la de acento toma el color del destino (naranja Trabajos, naranja claro Sobre mí, verde Contacto, azul Inicio). El nombre del destino entra letra por letra con un giro leve y crece una línea naranja. Al llegar, el título y las capas salen a la vez (sin pantalla vacía), el acento sigue al navy pegado como un filo de color y los textos del encabezado se animan recién cuando quedan a la vista.
+  - **Entre páginas:** dos capas en `angle-soft`; la de acento toma el color del destino (naranja Trabajos, naranja claro Sobre mí, verde Contacto, azul Inicio). El nombre del destino entra entero con un fundido corto y una subida mínima (sin letras sueltas ni giros), y crece una línea naranja. Al llegar, el título y las capas salen a la vez (sin pantalla vacía), el acento sigue al navy pegado como un filo de color y los textos del encabezado se animan recién cuando quedan a la vista.
   - **Textos:** suben línea por línea dentro de una máscara. Los títulos de los encabezados entran palabra por palabra.
   - **Isotipo con textura:** cambia de textura con un barrido diagonal capa por capa (de la L grande a la chica). Hero: cada 6s, con pose y luz nuevas. Encabezados: cada 7s.
   - **Imágenes:** barrido diagonal con borde difuminado.

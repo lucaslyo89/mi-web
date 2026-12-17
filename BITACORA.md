@@ -10,6 +10,15 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-17 (3) — Cortina con título sutil y Contacto alineado
+
+- **Hecho:** el nombre del destino en la cortina ya no entra ni sale letra por letra con giro: aparece entero con un fundido corto y se apaga al llegar. El isotipo del encabezado de Contacto deja de estar girado y agrandado: va en el mismo lugar y tamaño que en Trabajos, con contorno verde.
+- **Decisiones:** Lucas pidió que el texto del barrido sea sutil y que Contacto no se vea distinto a las otras páginas.
+- **Pendiente:** confirmar en la vista previa.
+- **Archivos:** `src/scripts/main.ts`, `src/components/PageHead.astro`, `design-system/README.md`.
+
+---
+
 ## 2026-12-17 (2) — Isotipos fijos y llegada de la transición más limpia
 
 **Hecho**
