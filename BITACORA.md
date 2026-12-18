@@ -10,6 +10,21 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-17 (7) — Optimización y compatibilidad entre navegadores y dispositivos
+
+- **Hecho:**
+  - Fuentes: las cinco Rajdhani pasan de TTF (~355 KB c/u, con devanagari) a WOFF2 con solo caracteres latinos (~15 KB c/u): de ~1,8 MB a 75 KB. Se quitó Big Shoulders Display, que ya no se usaba.
+  - Texturas del isotipo: al entrar solo baja la visible; las demás, después de `load` y con el navegador libre (`.ba.is-warm`). El desplazamiento de la textura pasó de `background-position` (repinta cada frame) a `translate` en una capa interna (lo hace la GPU): mismo recorrido, mucho más liviano en celulares.
+  - Safari viejo: respaldo `vh` antes de cada `svh` y `overflow-x: hidden` antes de `clip`.
+  - Táctil: los hover que mueven cosas (tarjetas, filas, botones, links del menú) solo aplican con mouse (`@media (hover: hover)`); en iOS quedaban "pegados" después del toque. Sin resaltado gris al tocar.
+  - Red de seguridad: si el script principal no arranca (navegador viejo, error, bloqueador), a `DOMContentLoaded` se muestra todo sin animar, se quita el loader y la cortina, y en mobile aparecen los links en la barra (sin JS el menú no abre).
+  - 404: se quitó una animación vieja que quedaba aplicada a la L.
+- **Verificado:** build sin errores; todas las páginas ES/EN, casos y 404 en 390, 820, 1440 y 1920 px de ancho sin scroll horizontal ni errores de consola; imágenes con `alt` y tamaño; modo "reducir movimiento" y script bloqueado.
+- **Pendiente:** probar en Safari/iPhone y Firefox reales (acá solo hay Chrome); imagen para compartir en redes (og:image).
+- **Archivos:** `src/assets/fonts/`, `src/styles/tokens.css`, `src/styles/global.css`, `src/layouts/Base.astro`, `src/components/BrandArt.astro`, `src/components/Nav.astro`, `src/components/ProjectCard.astro`, `src/components/WorkRows.astro`, `src/components/PageHead.astro`, `src/views/HomePage.astro`, `src/pages/404.astro`, `src/scripts/main.ts`.
+
+---
+
 ## 2026-12-17 (6) — Foto en "01 Quién soy" de la home
 
 - **Hecho:** la sección 01 de la home suma una foto de estudio de Lucas (`121A7144.JPG`, recortada a 4:5, 1600×2000, `src/assets/photos/lucas-estudio.jpg`). Va a la izquierda (máx. 420 px), con el texto y los números a la derecha; en mobile queda arriba del texto. Animación sutil: entra con el barrido diagonal suave, un contorno naranja claro sale de detrás y se corre 18 px, y con el scroll la imagen se desplaza apenas dentro del marco (±4%).

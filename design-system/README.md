@@ -153,7 +153,8 @@ Suave y sin apuro: los movimientos se desaceleran largo (expo out) y nada rebota
   - **Imágenes:** barrido diagonal con borde difuminado. Retratos (home, 01 Quién soy): además, un contorno `orange-300` desplazado 18 px que sale de detrás de la foto, y la imagen que se desplaza ±4% dentro de su marco con el scroll. Nada sigue al mouse.
   - **Stats:** cuentan hacia arriba una sola vez.
   - **Hero y encabezados:** el isotipo aparece con un barrido y después queda fijo: no sigue al mouse ni se desplaza con el scroll. Lo único que se mueve es su textura y el cambio de escena. Indicador de escena con guiones finos.
-  - **Hover:** los links del menú ruedan, los secundarios se llenan en diagonal, las tarjetas suben 4px y su imagen se acerca un 4%.
+  - **Hover:** los links del menú ruedan, los secundarios se llenan en diagonal, las tarjetas suben 4px y su imagen se acerca un 4%. Todo hover que mueve algo va dentro de `@media (hover: hover)`: en pantallas táctiles queda "pegado" después del toque.
+  - **Rendimiento:** animá `transform`/`translate`/`opacity`, nunca `background-position` en bucle. Las fuentes van en WOFF2 con subset latino. Las texturas que no se ven al entrar se descargan después de `load`.
 - **Accesibilidad:** con `prefers-reduced-motion` no hay carga, cortina ni parallax, y todo pasa a cambio de estado sin animación. Nunca hay autoplay con sonido.
 
 ## Iconografía

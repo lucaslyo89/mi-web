@@ -1,9 +1,11 @@
 ---
 /**
  * Isotipo con textura animada: cada "L" es una capa recortada por su forma (mask) y adentro lleva una
- * o varias texturas apiladas (.ba__t). La textura se desplaza lento y a distinta velocidad por capa.
- * - textures: claves de la lista de abajo. La primera es la visible; el script cambia de una a otra
- *   con un barrido diagonal (hero). Con una sola textura queda fija.
+ * o varias texturas apiladas (.ba__t). La textura (.ba__img) se desplaza lento con translate y a
+ * distinta velocidad por capa.
+ * - textures: claves de la lista de abajo. La primera es la visible y es la única que se descarga al
+ *   entrar; las demás bajan cuando la página terminó de cargar (.is-warm, scripts/main.ts). El script
+ *   cambia de una a otra (fundido en el hero, barrido diagonal en los encabezados).
  * - ghost: contorno desplazado detrás de las capas; su color sale de --ba-ghost.
  * - Las capas llevan .ba__l1/2/3 para animarlas desde el script.
  * Con prefers-reduced-motion la textura queda quieta.
@@ -33,7 +35,7 @@ const mask = (d: string) =>
   )}
   {iso.layers.map((d, i) => (
     <span class={`ba__l ba__l${i + 1}`} style={`-webkit-mask-image:${mask(d)};mask-image:${mask(d)}`}>
-      {srcs.map((src, k) => <i class:list={['ba__t', k === 0 && 'is-on']} style={`--tex:url(${src})`}></i>)}
+      {srcs.map((src, k) => <i class:list={['ba__t', k === 0 && 'is-on']} style={`--tex:url(${src})`}><b class="ba__img"></b></i>)}
     </span>
   ))}
 </div>
@@ -45,28 +47,35 @@ const mask = (d: string) =>
     position: absolute; inset: 0; display: block;
     -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
   }
-  .ba__t {
-    position: absolute; inset: 0; display: block; visibility: hidden;
-    background-image: var(--shade), var(--tex);
-    background-size: 100% 100%, 170% auto;
+  .ba__t { position: absolute; inset: 0; display: block; visibility: hidden; overflow: hidden; }
+  /* Luz de la capa, fija encima de la textura que se mueve */
+  .ba__t::after { content: ''; position: absolute; inset: 0; background: var(--shade); }
+  /* La textura es más grande que la capa y se desplaza con translate (lo mueve la GPU, sin repintar) */
+  .ba__img {
+    position: absolute; top: 0; left: 0; display: block; width: 170%; aspect-ratio: 1400 / 1140;
+    background: center / cover no-repeat;
     animation: ba-drift var(--speed) ease-in-out infinite alternate;
     animation-play-state: paused;
   }
+  /* Solo se descarga la textura visible; las demás, cuando la página terminó de cargar (.is-warm) */
+  .ba__t.is-on .ba__img, .ba__t.is-in .ba__img, :global(.ba.is-warm) .ba__img { background-image: var(--tex); }
   /* Solo la textura visible (y la que entra) se mueve */
-  .ba__t.is-on, .ba__t.is-in { visibility: visible; animation-play-state: running; }
+  .ba__t.is-on, .ba__t.is-in { visibility: visible; }
+  .ba__t.is-on .ba__img, .ba__t.is-in .ba__img { animation-play-state: running; will-change: translate; }
   .ba__t.is-in { z-index: 1; }
   /* Cada capa con su luz y su velocidad: la de afuera más oscura, la chica más luminosa */
   .ba__l1 { --shade: linear-gradient(200deg, rgba(0, 20, 45, 0.1), rgba(0, 20, 45, 0.55)); --speed: 26s; }
   .ba__l2 { --shade: linear-gradient(200deg, rgba(0, 20, 45, 0), rgba(0, 20, 45, 0.3)); --speed: 20s; }
   .ba__l3 { --shade: linear-gradient(200deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0)); --speed: 15s; }
-  .ba__l2 .ba__t { animation-delay: -6s; }
-  .ba__l3 .ba__t { animation-delay: -3s; }
+  .ba__l2 .ba__img { animation-delay: -6s; }
+  .ba__l3 .ba__img { animation-delay: -3s; }
+  /* Mismo recorrido que antes con background-position (0→60→100% en x, 20→70→35% en y) */
   @keyframes ba-drift {
-    0% { background-position: 0 0, 0% 20%; }
-    50% { background-position: 0 0, 60% 70%; }
-    100% { background-position: 0 0, 100% 35%; }
+    0% { translate: 0% -8%; }
+    50% { translate: -24.7% -29%; }
+    100% { translate: -41.2% -14.5%; }
   }
   .ba__ghost { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; translate: 3% -4%; }
   .ba__ghost path { fill: none; stroke: var(--ba-ghost); stroke-width: 1.4; opacity: 0.55; vector-effect: non-scaling-stroke; }
-  @media (prefers-reduced-motion: reduce) { .ba__t { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .ba__img { animation: none; } }
 </style>

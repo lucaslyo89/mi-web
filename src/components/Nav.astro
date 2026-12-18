@@ -94,7 +94,11 @@ const links: Page[] = ['work', 'about', 'contact'];
     .nav__links { display: none; }
     .nav__wordmark { display: none; }
     .nav__brand :global(.nav__logo) { width: 40px; }
+    /* Sin JS el menú no abre: en ese caso quedan los links en la barra, más compactos */
+    :global(.no-js) .nav__links { display: flex; gap: var(--space-4); font-size: 15px; }
   }
+  /* Sin JS el botón circular no tiene función */
+  :global(.no-js) .menu-fab { display: none; }
 
   /* Botón circular fijo */
   .menu-fab {
@@ -143,7 +147,7 @@ const links: Page[] = ['work', 'about', 'contact'];
     font-family: var(--font-heading); font-weight: 400; font-size: clamp(2.5rem, 7vw, 3.5rem); line-height: 1.15;
     transition: transform var(--duration-base) var(--ease-out), color var(--duration-fast) var(--ease-out);
   }
-  .menu__links a:hover { transform: translateX(0.3em); }
+  @media (hover: hover) { .menu__links a:hover { transform: translateX(0.3em); } }
   .menu__links a:focus-visible { outline-offset: -2px; }
   @media (max-width: 800px) {
     .menu__panel { border-radius: 0; padding-top: calc(var(--nav-h) + var(--space-12)); }

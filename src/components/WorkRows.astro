@@ -71,17 +71,19 @@ const { lang, projects, detailed = false } = Astro.props;
     background: var(--action); transform: scaleY(0); transform-origin: 50% 50%;
     transition: transform var(--duration-base) var(--ease-out);
   }
-  .row__link:hover::before, .row__link:focus-visible::before { transform: scaleY(1); }
+  .row__link:focus-visible::before { transform: scaleY(1); }
+  /* Hover solo con mouse: en táctil quedaría marcado después del toque */
+  @media (hover: hover) { .row__link:hover::before { transform: scaleY(1); } }
   .row__index { font-family: var(--font-num); font-weight: 400; font-size: 15px; color: var(--accent-text); letter-spacing: 0.04em; }
   .row__name {
     font-family: var(--font-heading); font-weight: 400;
     font-size: var(--fs-display-m); line-height: 1.05; letter-spacing: -0.01em;
     transition: transform var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out);
   }
-  .row__link:hover .row__name { transform: translateX(var(--space-4)); opacity: 0.75; }
+  @media (hover: hover) { .row__link:hover .row__name { transform: translateX(var(--space-4)); opacity: 0.75; } }
   .row__services { color: var(--text-muted); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
   .row__arrow { font-size: 28px; color: var(--text-muted); transition: transform var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out); }
-  .row__link:hover .row__arrow { transform: translateX(4px); color: var(--text); }
+  @media (hover: hover) { .row__link:hover .row__arrow { transform: translateX(4px); color: var(--text); } }
   .row__thumb { display: none; }
 
   /* Vista lista con columnas */

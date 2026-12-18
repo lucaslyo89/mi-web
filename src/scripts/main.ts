@@ -12,6 +12,8 @@ import Lenis from 'lenis';
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const root = document.documentElement;
+// Avisa a la red de seguridad de Base.astro que el script arrancó (si no, muestra todo sin animar).
+root.classList.add('js-ready');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const EASE = 'power4.inOut';   // ≈ cubic-bezier(.7, 0, .3, 1)
@@ -487,6 +489,16 @@ initClock();
 initScroll();
 initMenu();
 initCurtain();
+
+// Texturas del isotipo: al principio solo baja la visible; las demás, cuando la página terminó de cargar
+// y el navegador está libre (así no compiten con lo que se ve primero, clave en conexiones móviles).
+const warmTextures = () => {
+  const run = () => document.querySelectorAll('.ba').forEach((ba) => ba.classList.add('is-warm'));
+  if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 3000 });
+  else setTimeout(run, 1200);
+};
+if (document.readyState === 'complete') warmTextures();
+else window.addEventListener('load', warmTextures, { once: true });
 
 if (reduced) {
   root.classList.remove('has-loader');
