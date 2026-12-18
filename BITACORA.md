@@ -10,6 +10,30 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-17 (6) — Foto en "01 Quién soy" de la home
+
+- **Hecho:** la sección 01 de la home suma una foto de estudio de Lucas (`121A7144.JPG`, recortada a 4:5, 1600×2000, `src/assets/photos/lucas-estudio.jpg`). Va a la izquierda (máx. 420 px), con el texto y los números a la derecha; en mobile queda arriba del texto. Animación sutil: entra con el barrido diagonal suave, un contorno naranja claro sale de detrás y se corre 18 px, y con el scroll la imagen se desplaza apenas dentro del marco (±4%).
+- **Decisiones:** contorno desplazado en vez de barra diagonal (la barra invadía el texto); repite el recurso del contorno del isotipo.
+- **Pendiente:** la foto de Sobre mí es de la misma sesión y pose parecida; evaluar usar otra toma ahí.
+- **Archivos:** `src/views/HomePage.astro`, `src/scripts/main.ts`, `src/assets/photos/lucas-estudio.jpg`, `design-system/README.md`.
+
+---
+
+## 2026-12-17 (5) — Logo de carga sin corte y hero más calmo
+
+- **Hecho:** en la carga, la L chica se cortaba arriba al abrirse (se veía sobre todo en mobile): se quita el recorte del llenado apenas termina y el SVG deja ver lo que sale de su caja. En el hero, el isotipo ya no cambia de pose (las L no se separan, no gira, el contorno no aparece y desaparece): queda entero y quieto, y cada 6s cambia la textura con un fundido suave y la luz de fondo.
+- **Decisiones:** a Lucas no le gustaba cómo se veía la animación de texturas del hero; se prioriza un logo sólido y un cambio sutil.
+- **Archivos:** `src/scripts/main.ts`, `src/components/Loader.astro`, `design-system/README.md`.
+
+---
+
+## 2026-12-17 (4) — La cortina siempre nombra la página de destino
+
+- **Hecho:** hacia Trabajos, Sobre mí y Contacto, la cortina muestra siempre el nombre de la página, el mismo del menú, y no el texto del botón. En inglés, "Get in touch" mostraba ese texto y al llegar cambiaba a "Contact".
+- **Archivos:** `src/scripts/main.ts`.
+
+---
+
 ## 2026-12-17 (3) — Cortina con título sutil y Contacto alineado
 
 - **Hecho:** el nombre del destino en la cortina ya no entra ni sale letra por letra con giro: aparece entero con un fundido corto y se apaga al llegar. El isotipo del encabezado de Contacto deja de estar girado y agrandado: va en el mismo lugar y tamaño que en Trabajos, con contorno verde.

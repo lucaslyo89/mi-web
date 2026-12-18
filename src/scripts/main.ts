@@ -154,6 +154,8 @@ function initLoader(): Promise<void> {
       .to(outline, { strokeDashoffset: 0, duration: 1, ease: 'power2.inOut', stagger: 0.12 }, 0)
       .to(state, { p: 1, duration: 1.6, ease: 'power2.inOut', onUpdate: draw }, 0.3)
       .to(outline, { opacity: 0, duration: 0.4, ease: 'power2.out' }, '-=0.25')
+      // Lleno el logo, se quita el recorte: si no, la L chica se corta al abrirse hacia arriba.
+      .set(logo.querySelector('.iso__shapes'), { clipPath: 'none' }, '<')
       // Las L se abren en diagonal, de la grande a la chica, y vuelven juntas.
       .to(layers, { x: (i) => i * 22, y: (i) => -i * 22, duration: 0.6, ease: 'power3.out', stagger: 0.06 }, '-=0.1')
       .to(layers, { x: 0, y: 0, duration: 0.7, ease: 'power3.inOut', stagger: { each: 0.06, from: 'end' } }, '+=0.12')
@@ -216,7 +218,10 @@ function initCurtain() {
 
     e.preventDefault();
     leaving = true;
-    const name = (a.dataset.curtain ?? a.textContent ?? '').replace(/[→↗←]/g, '').replace(/^\s*\d{2}\s*/, '').replace(/\s+/g, ' ').trim();
+    // Hacia una página del menú, la cortina muestra siempre su nombre (no el texto del botón: "Escribime" → "Contacto").
+    const navName = [...document.querySelectorAll<HTMLAnchorElement>('.nav__links a[href], .menu__links a[href]')]
+      .find((l) => new URL(l.href, location.href).pathname === dest.pathname)?.textContent;
+    const name = (a.dataset.curtain ?? navName ?? a.textContent ?? '').replace(/[→↗←]/g, '').replace(/^\s*\d{2}\s*/, '').replace(/\s+/g, ' ').trim();
     text.textContent = name && name.length < 40 ? name : 'Lucaslyo';
     const toHome = /\/(es|en)\/?$/.test(dest.pathname) || a.classList.contains('nav__brand');
     curtain.classList.toggle('curtain--home', toHome);
@@ -265,6 +270,19 @@ function swapTexture(ba: Element, next: number, duration = 1.3) {
     const from = layer.querySelector<HTMLElement>('.ba__t.is-on');
     const to = texs[next % texs.length];
     if (!to || to === from) return;
+    if (ba.hasAttribute('data-swap-fade')) {
+      // Fundido: las tres L cambian juntas, la textura nueva aparece encima con un zoom muy leve.
+      to.classList.add('is-in');
+      gsap.fromTo(to, { opacity: 0, scale: 1.04 }, {
+        opacity: 1, scale: 1, duration: 1.8, ease: 'power2.inOut',
+        onComplete: () => {
+          from?.classList.remove('is-on');
+          to.classList.replace('is-in', 'is-on');
+          gsap.set(to, { clearProps: 'opacity,scale,transform' });
+        },
+      });
+      return;
+    }
     const edge = { p: 0 };
     const clip = () => {
       const bottom = edge.p * 175 - 45;
@@ -285,9 +303,9 @@ function swapTexture(ba: Element, next: number, duration = 1.3) {
 }
 
 /* ---------- Entrada del hero y sus escenas ----------
-   Cuatro escenas que se alternan cada 6 s mientras el hero está a la vista. En cada cambio el isotipo
-   toma otra textura (barrido diagonal capa por capa), otra pose y la luz de fondo cambia de color:
-   0) azul, L juntas · 1) naranja, L abiertas · 2) foil, girado y flotando · 3) acrílico, L apiladas. */
+   Cuatro escenas que se alternan cada 6 s mientras el hero está a la vista. El isotipo queda entero y
+   quieto: solo cambia su textura (fundido suave, las tres L juntas) y la luz de fondo toma el color de
+   la escena: 0) azul · 1) naranja · 2) foil, luz verde · 3) acrílico, luz cálida. */
 function initHero(delay = 0) {
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   if (!hero) return;
@@ -315,29 +333,21 @@ function initHero(delay = 0) {
     .from(items, { y: 30, opacity: 0, duration: 1.1, ease: EASE_OUT, stagger: 0.08 }, 0.2)
     .add(() => startScenes(), '+=0.6');
 
-  type Pose = { art: gsap.TweenVars; l: gsap.TweenVars[]; ghost: number; glow: string };
-  const poses: Pose[] = [
-    { art: { scale: 1, xPercent: 0, yPercent: 0, rotate: 0 }, l: [{ xPercent: 0, yPercent: 0 }, { xPercent: 0, yPercent: 0 }, { xPercent: 0, yPercent: 0 }], ghost: 1, glow: 'rgba(1, 117, 164, 0.3)' },
-    { art: { scale: 1.05, xPercent: -3, yPercent: 2, rotate: 0 }, l: [{ xPercent: -4, yPercent: 4 }, { xPercent: 0, yPercent: 0 }, { xPercent: 6, yPercent: -7 }], ghost: 0, glow: 'rgba(220, 82, 0, 0.26)' },
-    { art: { scale: 0.94, xPercent: 2, yPercent: -1, rotate: -9 }, l: [{ xPercent: 0, yPercent: 0 }, { xPercent: 3, yPercent: -3 }, { xPercent: 8, yPercent: -5 }], ghost: 0.7, glow: 'rgba(69, 187, 137, 0.2)' },
-    { art: { scale: 1.02, xPercent: -2, yPercent: 0, rotate: 5 }, l: [{ xPercent: 0, yPercent: 3 }, { xPercent: -2, yPercent: -2 }, { xPercent: 2, yPercent: -9 }], ghost: 0, glow: 'rgba(244, 164, 79, 0.18)' },
-  ];
+  // Luz de fondo de cada escena (sin violeta, regla del DS).
+  const glows = ['rgba(1, 117, 164, 0.3)', 'rgba(220, 82, 0, 0.26)', 'rgba(69, 187, 137, 0.2)', 'rgba(244, 164, 79, 0.18)'];
+  art.setAttribute('data-swap-fade', '');
   let current = 0;
   let timer = 0;
   let visible = true;
   const show = (i: number) => {
     current = i;
-    const p = poses[i];
     dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
     swapTexture(art, i);
-    gsap.to(art, { ...p.art, duration: 1.8, ease: EASE, overwrite: 'auto' });
-    ls.forEach((l, k) => gsap.to(l, { ...p.l[k], duration: 1.6, ease: EASE, delay: 0.1 + k * 0.08, overwrite: 'auto' }));
-    if (ghost) gsap.to(ghost, { opacity: p.ghost, duration: 1, ease: 'power2.inOut', overwrite: 'auto' });
-    gsap.to(glow, { '--glow': p.glow, duration: 1.8, ease: 'power2.inOut', overwrite: 'auto' });
+    gsap.to(glow, { '--glow': glows[i], duration: 1.8, ease: 'power2.inOut', overwrite: 'auto' });
   };
   function startScenes() {
     clearInterval(timer);
-    timer = window.setInterval(() => { if (visible && !document.hidden) show((current + 1) % poses.length); }, 6000);
+    timer = window.setInterval(() => { if (visible && !document.hidden) show((current + 1) % glows.length); }, 6000);
   }
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(hero);
 
@@ -407,6 +417,22 @@ function initReveal() {
         scrollTrigger: { trigger: el, start: 'top 90%', once: true },
         onComplete: () => { el.classList.remove('is-wiping'); gsap.set(el, { clearProps: 'transform' }); },
       });
+  });
+
+  // Fotos con [data-drift]: la imagen se desplaza apenas dentro de su marco mientras se hace scroll.
+  document.querySelectorAll<HTMLElement>('[data-drift]').forEach((img) => {
+    gsap.fromTo(img, { yPercent: -4 }, {
+      yPercent: 4, ease: 'none',
+      scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.8 },
+    });
+  });
+
+  // Contornos [data-offset]: salen de detrás de la foto y se corren hasta su lugar.
+  document.querySelectorAll<HTMLElement>('[data-offset]').forEach((el) => {
+    gsap.from(el, {
+      x: -18, y: -18, opacity: 0, duration: 1.4, ease: EASE_OUT, delay: 0.6,
+      scrollTrigger: { trigger: el.parentElement, start: 'top 85%', once: true },
+    });
   });
 
   // Bandas: las barras entran deslizando.

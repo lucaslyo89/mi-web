@@ -7,6 +7,8 @@ import DiagonalBand from '../components/DiagonalBand.astro';
 import BrandArt from '../components/BrandArt.astro';
 import { t, url, type Lang } from '../i18n/utils';
 import { getProjects } from '../data/projects';
+import { Image } from 'astro:assets';
+import photo from '../assets/photos/lucas-estudio.jpg';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -54,6 +56,14 @@ const featured = projects.filter((p) => p.data.featured);
   <section class="container section intro">
     <SectionHeader index="01" eyebrow={t(lang, 'home.introEyebrow')} />
     <div class="intro__grid">
+      <!-- Foto: entra con el barrido diagonal y, con el scroll, la imagen se desplaza apenas dentro del marco -->
+      <figure class="intro__photo">
+        <span class="intro__accent" aria-hidden="true" data-offset></span>
+        <div class="intro__frame" data-wipe>
+          <Image src={photo} alt={t(lang, 'about.photoAlt')} widths={[480, 800, 1200]} sizes="(max-width: 900px) 90vw, 36vw" data-drift />
+        </div>
+      </figure>
+      <div class="intro__text">
       <p class="h3 intro__lead" data-reveal>{t(lang, 'home.intro')}</p>
       <div class="intro__side">
         <p class="muted" data-reveal>{t(lang, 'home.intro2')}</p>
@@ -61,6 +71,7 @@ const featured = projects.filter((p) => p.data.featured);
           <div class="stat"><p class="stat__value" data-count="14" data-prefix="+">+14</p><p class="stat__label">{t(lang, 'home.stat1')}</p></div>
           <div class="stat"><p class="stat__value" data-count="4">4</p><p class="stat__label">{t(lang, 'home.stat2')}</p></div>
         </div>
+      </div>
       </div>
     </div>
   </section>
@@ -135,16 +146,26 @@ const featured = projects.filter((p) => p.data.featured);
     100% { transform: translateY(100%); }
   }
 
-  .intro__grid { display: grid; grid-template-columns: 7fr 5fr; gap: var(--space-16); margin-top: var(--space-12); }
+  .intro__grid { display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: clamp(48px, 7vw, 112px); margin-top: var(--space-12); align-items: center; }
+  .intro__text { display: grid; gap: var(--space-12); }
   .intro__lead { max-width: 30ch; font-size: clamp(28px, 2.6vw, 40px); line-height: 1.25; }
-  .intro__side { display: grid; align-content: start; gap: var(--space-12); }
+  .intro__side { display: grid; align-content: start; gap: var(--space-12); max-width: 40rem; }
+  /* Foto con un contorno desplazado detrás, como el contorno del isotipo */
+  .intro__photo { position: relative; margin: 0; isolation: isolate; }
+  .intro__accent {
+    position: absolute; z-index: -1; inset: 0; translate: 18px 18px;
+    border: 1.5px solid var(--orange-300); border-radius: var(--radius-lg);
+  }
+  .intro__frame { aspect-ratio: 4 / 5; border-radius: var(--radius-lg); overflow: hidden; background: #e9ebee; }
+  .intro__frame :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; scale: 1.08; }
   .intro__stats { display: flex; flex-wrap: wrap; gap: var(--space-12); }
 
   .recent__rows { margin-top: var(--space-12); }
   .recent__more { display: flex; justify-content: flex-end; margin-top: var(--space-8); }
 
   @media (max-width: 900px) {
-    .intro__grid { grid-template-columns: 1fr; gap: var(--space-8); }
+    .intro__grid { grid-template-columns: 1fr; gap: var(--space-12); }
+    .intro__photo { width: min(100%, 420px); }
     /* En mobile el isotipo ocupa la parte de arriba y el texto queda abajo */
     .hero { justify-content: flex-end; padding-bottom: var(--space-16); }
     .hero__mark { width: 100vw; right: -14vw; top: 30%; }

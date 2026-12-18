@@ -29,7 +29,7 @@ Sistema visual de **Lucaslyo**, la marca personal de Lucas Gastón Benítez. Aba
 - **Vector:** `assets/logos/isotipo.svg` (de "Logo Animacion.svg"). Son tres "L" escalonadas, cada una en su propio path: grande (`#00204b`), media (`#00305b`) y chica (`#004583`). Así se pueden animar por separado.
 - **Sobre fondo oscuro:** las tres capas van de blanco a celeste (`#ffffff`, `#a8c3e0`, `#4f9ee3`).
 - **En la web:** en la UI (menú, favicon, cortina hacia la home) va el isotipo plano. El isotipo con textura de fluido animada es una pieza de arte: se usa en el hero, en los encabezados de Trabajos, Sobre mí y Contacto, en el 404 y en redes, nunca como ícono de interfaz.
-- **Animación:** en la carga se dibujan los contornos y las tres L se llenan de abajo hacia arriba con un borde diagonal que sigue el porcentaje; al final se abren en diagonal, hacen una pausa y vuelven sin rebote. En la cortina hacia la home las L entran escalonadas. En el hero aparecen de la grande a la chica y en cada escena cambian de pose (juntas, abiertas, giradas, apiladas). En hover del menú se abren apenas en diagonal.
+- **Animación:** en la carga se dibujan los contornos y las tres L se llenan de abajo hacia arriba con un borde diagonal que sigue el porcentaje; al final se abren en diagonal, hacen una pausa y vuelven sin rebote. En la cortina hacia la home las L entran escalonadas. En el hero aparecen de la grande a la chica y después quedan juntas y quietas: cada escena cambia solo la textura y la luz. En hover del menú se abren apenas en diagonal.
 - **No hagas:** rotar, deformar, cambiar el tracking del wordmark, aplicar sombras ni biseles (la versión 3D `logo_V1` es histórica, no se usa), ni poner el logo sobre fotos sin un velo `bg`.
 - **Área de resguardo:** como mínimo el alto del trazo corto de la "L" chica, alrededor de todo el logo.
 
@@ -149,8 +149,8 @@ Suave y sin apuro: los movimientos se desaceleran largo (expo out) y nada rebota
   - **Carga:** solo en la primera visita, con el isotipo que se dibuja y se llena. Sale en dos capas hacia arriba (navy y acento) y la página entra mientras salen.
   - **Entre páginas:** dos capas en `angle-soft`; la de acento toma el color del destino (naranja Trabajos, naranja claro Sobre mí, verde Contacto, azul Inicio). El nombre del destino entra entero con un fundido corto y una subida mínima (sin letras sueltas ni giros), y crece una línea naranja. Al llegar, el título y las capas salen a la vez (sin pantalla vacía), el acento sigue al navy pegado como un filo de color y los textos del encabezado se animan recién cuando quedan a la vista.
   - **Textos:** suben línea por línea dentro de una máscara. Los títulos de los encabezados entran palabra por palabra.
-  - **Isotipo con textura:** cambia de textura con un barrido diagonal capa por capa (de la L grande a la chica). Hero: cada 6s, con pose y luz nuevas. Encabezados: cada 7s.
-  - **Imágenes:** barrido diagonal con borde difuminado.
+  - **Isotipo con textura:** el logo nunca se desarma ni gira. Hero: cada 6s la textura nueva entra con un fundido suave (1,8s, zoom leve), las tres L juntas, y la luz de fondo cambia de color. Encabezados: cada 7s, barrido diagonal capa por capa.
+  - **Imágenes:** barrido diagonal con borde difuminado. Retratos (home, 01 Quién soy): además, un contorno `orange-300` desplazado 18 px que sale de detrás de la foto, y la imagen que se desplaza ±4% dentro de su marco con el scroll. Nada sigue al mouse.
   - **Stats:** cuentan hacia arriba una sola vez.
   - **Hero y encabezados:** el isotipo aparece con un barrido y después queda fijo: no sigue al mouse ni se desplaza con el scroll. Lo único que se mueve es su textura y el cambio de escena. Indicador de escena con guiones finos.
   - **Hover:** los links del menú ruedan, los secundarios se llenan en diagonal, las tarjetas suben 4px y su imagen se acerca un 4%.

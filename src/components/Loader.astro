@@ -48,7 +48,7 @@ const { lang } = Astro.props;
   .loader__accent { background: var(--brand); }
   .loader__inner { position: relative; display: grid; justify-items: center; gap: var(--space-8); }
   /* El SVG lo renderiza Isotipo: se le llega con selectores globales dentro de .loader */
-  .loader :global(.loader__logo) { width: clamp(120px, 16vw, 180px); }
+  .loader :global(.loader__logo) { width: clamp(120px, 16vw, 180px); overflow: visible; }
   .loader :global(.loader__logo .iso__shapes) { clip-path: url(#ld-clip); }
   .loader__outline path {
     stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-linejoin: round;
