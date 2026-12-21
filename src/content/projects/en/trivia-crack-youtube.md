@@ -7,6 +7,7 @@ tags: [UX/UI, Flows, Interactive video]
 categories: [producto, game-design]
 cover: ../../../assets/projects/trivia-crack-youtube/cover.jpg
 coverAlt: Trivia Crack being played inside YouTube
+headerImages: [../../../assets/projects/trivia-crack-youtube/cabecera-pantallas.jpg]
 tone: '#2c6a8c'
 summary: A mobile game turned into an interactive YouTube experience, without losing what makes it fun.
 featured: true

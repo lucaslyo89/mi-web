@@ -24,6 +24,10 @@ const projects = defineCollection({
       label: z.string().optional(),
       cover: image(),
       coverAlt: z.string(),
+      /** Imágenes que se alternan con la portada en el encabezado del caso. */
+      headerImages: z.array(image()).default([]),
+      /** Destacado en la grilla de Trabajos: ocupa el ancho completo. */
+      highlight: z.boolean().default(false),
       /** Color del proyecto: fondo del panel donde se apoyan las pantallas de celular. */
       tone: z.string().default('#002951'),
       summary: z.string(),

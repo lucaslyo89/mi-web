@@ -8,6 +8,7 @@ categories: [producto]
 label: Propuesta
 cover: ../../../assets/projects/gloud-vr/cover.jpg
 coverAlt: Pantallas de la propuesta Gloud VR
+headerImages: [../../../assets/projects/gloud-vr/paso-testing.jpg, ../../../assets/projects/gloud-vr/catalogo.jpg]
 tone: '#0b1a3a'
 summary: Un producto de realidad virtual pensado desde cero para una marca de entretenimiento, por iniciativa propia.
 featured: true

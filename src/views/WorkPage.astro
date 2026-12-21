@@ -5,6 +5,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import PageHead from '../components/PageHead.astro';
 import { t, type Lang } from '../i18n/utils';
 import { getProjects, categories } from '../data/projects';
+import { wideFlags } from '../data/grid';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -12,8 +13,7 @@ const projects = await getProjects(lang);
 const counts = Object.fromEntries(
   categories.map((c) => [c, projects.filter((p) => p.data.categories.includes(c)).length]),
 );
-/** Ritmo de la grilla: uno a lo ancho y dos a la par. Si el último queda solo, también va a lo ancho. */
-const isWide = (i: number, n: number) => i % 3 === 0 || (i % 3 === 1 && i === n - 1);
+const wide = wideFlags(projects.map((p) => p.data.highlight));
 const usedCategories = categories.filter((c) => counts[c] > 0);
 ---
 <Base lang={lang} page="work" title={t(lang, 'nav.work')} description={t(lang, 'work.metaDescription')}>
@@ -45,7 +45,7 @@ const usedCategories = categories.filter((c) => counts[c] > 0);
 
     <ul class="work__grid" data-view-panel="grid">
       {projects.map((p, i) => (
-        <li data-categories={p.data.categories.join(' ')} data-wide={isWide(i, projects.length) ? '' : undefined}><ProjectCard lang={lang} project={p} eager={i === 0} /></li>
+        <li data-categories={p.data.categories.join(' ')} data-highlight={p.data.highlight ? '' : undefined} data-wide={wide[i] ? '' : undefined}><ProjectCard lang={lang} project={p} eager={i === 0} /></li>
       ))}
     </ul>
 
@@ -59,6 +59,8 @@ const usedCategories = categories.filter((c) => counts[c] > 0);
 </Base>
 
 <script>
+  import { wideFlags } from '../data/grid';
+
   const root = document.querySelector<HTMLElement>('[data-work]');
   if (root) {
     const filterBtns = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
@@ -75,7 +77,8 @@ const usedCategories = categories.filter((c) => counts[c] > 0);
       });
       // El ritmo de la grilla se arma de nuevo con los que quedaron a la vista.
       const shown = [...root.querySelectorAll<HTMLElement>('.work__grid > li:not([hidden])')];
-      shown.forEach((el, i) => el.toggleAttribute('data-wide', i % 3 === 0 || (i % 3 === 1 && i === shown.length - 1)));
+      const flags = wideFlags(shown.map((el) => el.hasAttribute('data-highlight')));
+      shown.forEach((el, i) => el.toggleAttribute('data-wide', flags[i]));
       window.dispatchEvent(new Event('resize'));
     }));
 
@@ -115,10 +118,10 @@ const usedCategories = categories.filter((c) => counts[c] > 0);
 
   .work__grid {
     list-style: none; margin: 0; padding: 0;
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-24) var(--space-8);
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8);
   }
   .work__grid > li[data-wide] { grid-column: 1 / -1; }
-  @media (max-width: 720px) { .work__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-16); } }
+  @media (max-width: 720px) { .work__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); } }
 
-  .work__soon { margin-top: var(--space-24); color: var(--text-muted); display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: baseline; }
+  .work__soon { margin-top: var(--space-16); color: var(--text-muted); display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: baseline; }
 </style>

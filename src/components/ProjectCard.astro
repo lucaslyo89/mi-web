@@ -1,14 +1,17 @@
 ---
 /**
- * Proyecto en la grilla de Trabajos: la imagen manda y el texto va suelto debajo, sin caja ni etiquetas.
- * `wide` ocupa el ancho completo (lo decide WorkPage, y lo recalcula al filtrar).
+ * Proyecto en la grilla de Trabajos: la imagen manda dentro de una tarjeta sutil: borde fino y fondo apenas más claro que la página.
+ * `wide` ocupa el ancho completo (destacados; ver data/grid.ts).
  */
 import { Image } from 'astro:assets';
+import Categories from './Categories.astro';
 import { projectUrl, type Lang } from '../i18n/utils';
 import type { Project } from '../data/projects';
 
 interface Props { lang: Lang; project: Project; eager?: boolean }
 const { lang, project: p, eager = false } = Astro.props;
+// "Propuesta" se aclara junto al cliente: no fue un encargo.
+const client = p.data.label ? `${p.data.label}, ${p.data.client}` : p.data.client;
 ---
 <a class="card" href={projectUrl(lang, p.slug)} data-curtain={p.data.title}>
   <div class="card__media">
@@ -17,30 +20,41 @@ const { lang, project: p, eager = false } = Astro.props;
   <div class="card__text">
     <h2 class="card__title"><span>{p.data.title}</span></h2>
     <p class="card__summary">{p.data.summary}</p>
-    <p class="card__meta">{p.data.client}<br />{p.data.servicesLine}</p>
+    <div class="card__foot">
+      <Categories lang={lang} project={p} />
+      <span class="card__client">{client}</span>
+    </div>
   </div>
 </a>
 
 <style>
-  .card { display: block; }
-  .card__media { aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface-raised); border-radius: var(--radius-md); }
+  .card {
+    display: flex; flex-direction: column; height: 100%; overflow: hidden;
+    background: #f8f9fb; border: 1px solid #e8ecf1; border-radius: var(--radius-lg);
+    transition: background-color var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out);
+  }
+  .card__media { aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface-raised); }
   .card__media :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
-  .card__text { display: grid; gap: var(--space-2) var(--space-8); padding-top: var(--space-6); }
+  .card__text { flex: 1; display: grid; grid-template-rows: auto 1fr auto; gap: var(--space-3); padding: var(--space-6) var(--space-8) var(--space-6); }
   .card__title { font-family: var(--font-heading); font-weight: 400; font-size: var(--fs-display-s); line-height: 1.1; letter-spacing: -0.01em; }
   /* Subrayado que se dibuja al pasar el mouse o llegar con el teclado */
   .card__title span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 3px; transition: background-size var(--duration-slow) var(--ease-out); }
   .card:focus-visible .card__title span { background-size: 100% 1px; }
   .card__summary { max-width: 46ch; }
-  .card__meta { color: var(--text-muted); font-size: 16px; line-height: 24px; }
+  .card__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-6); margin-top: var(--space-3); }
+  .card__client { color: var(--text-muted); font-size: 16px; line-height: 24px; }
   @media (hover: hover) {
+    .card:hover { background: var(--white); border-color: #d3dae3; }
     .card:hover .card__media :global(img) { transform: scale(1.025); }
     .card:hover .card__title span { background-size: 100% 1px; }
   }
 
-  /* Proyecto a lo ancho: título, resumen y datos en una sola línea de lectura */
+  /* Destacado: imagen más panorámica; título a la izquierda, resumen y datos a la derecha */
   @media (min-width: 901px) {
-    :global([data-wide]) .card__text { grid-template-columns: 1fr 1.2fr auto; align-items: baseline; }
-    :global([data-wide]) .card__title { font-size: var(--fs-display-m); }
-    :global([data-wide]) .card__meta { text-align: right; }
+    :global([data-wide]) .card__media { aspect-ratio: 2 / 1; }
+    :global([data-wide]) .card__text { grid-template-columns: 1fr 1.3fr; grid-template-rows: auto auto; column-gap: var(--space-8); padding-block: var(--space-8); }
+    :global([data-wide]) .card__title { grid-row: 1 / 3; font-size: var(--fs-display-m); }
+    :global([data-wide]) .card__summary { max-width: 56ch; font-size: 20px; line-height: 30px; }
   }
+  @media (max-width: 720px) { .card__text { padding: var(--space-4) var(--space-6) var(--space-6); } }
 </style>

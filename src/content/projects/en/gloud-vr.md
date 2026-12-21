@@ -8,6 +8,7 @@ categories: [producto]
 label: Proposal
 cover: ../../../assets/projects/gloud-vr/cover.jpg
 coverAlt: Gloud VR proposal screens
+headerImages: [../../../assets/projects/gloud-vr/paso-testing.jpg, ../../../assets/projects/gloud-vr/catalogo.jpg]
 tone: '#0b1a3a'
 summary: A virtual reality product designed from scratch for an entertainment brand, on my own initiative.
 featured: true

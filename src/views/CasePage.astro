@@ -1,13 +1,15 @@
 ---
 /**
  * Página de un caso.
- * - Encabezado: la imagen del proyecto de fondo, cortada con la diagonal del isotipo (30°).
+ * - Encabezado: las imágenes del proyecto a lo ancho, que se alternan con un fundido, y un filtro azul en
+ *   diagonal (los 30° del isotipo) sobre la misma imagen, donde se apoya el texto.
  * - Cuerpo: título de cada sección a la izquierda y texto a la derecha.
  * - Imágenes: se escriben en el Markdown, en un mismo párrafo. La cantidad define el formato:
  *     1 imagen = a lo ancho · 2 = a la par · 3 o más = pantallas de celular sobre el color del proyecto (`tone`).
  */
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
+import Categories from '../components/Categories.astro';
 import Base from '../layouts/Base.astro';
 import { t, url, projectUrl, type Lang } from '../i18n/utils';
 import type { Project } from '../data/projects';
@@ -23,15 +25,23 @@ const alternates = otherSlugExists
 <Base lang={lang} title={d.title} description={d.summary} alternates={alternates} curtainTitle={d.title} image={{ src: d.cover, alt: d.coverAlt }}>
   <article style={`--tone: ${d.tone}`}>
     <header class="case-hero">
-      <div class="case-hero__media">
-        <div class="case-hero__frame" data-wipe>
-          <Image src={d.cover} alt={d.coverAlt} widths={[800, 1400]} sizes="(max-width: 900px) 100vw, 100vw" loading="eager" fetchpriority="high" data-drift />
-        </div>
+      <div class="case-hero__media" data-wipe data-case-slides>
+        {[d.cover, ...d.headerImages].map((src, i) => (
+          <div class="case-hero__slide">
+            <Image src={src} alt={i === 0 ? d.coverAlt : ''} widths={[800, 1400]} sizes="100vw" loading="eager" fetchpriority={i === 0 ? 'high' : 'low'} />
+          </div>
+        ))}
+      </div>
+      <div class="case-hero__filter" aria-hidden="true">
+        {[d.cover, ...d.headerImages].map((src) => (
+          <div class="case-hero__slide"><Image src={src} alt="" width={96} loading="eager" /></div>
+        ))}
       </div>
       <div class="container case-hero__text">
         <a class="case-hero__back" href={url(lang, 'work')}><span aria-hidden="true">← </span>{t(lang, 'case.back')}</a>
         <h1 class="display-xl case-hero__title" data-reveal>{d.title}</h1>
         <p class="body-l case-hero__summary">{d.summary}</p>
+        <Categories lang={lang} project={project} />
       </div>
     </header>
 
@@ -72,23 +82,29 @@ const alternates = otherSlugExists
   /* ---------- Encabezado ----------
      El corte sigue el ángulo del isotipo: 30° equivale a correr el borde 0.577 × alto. */
   .case-hero {
-    --hero-h: clamp(560px, 84vh, 840px); --hero-h: clamp(560px, 84svh, 840px);
+    --hero-h: clamp(480px, 60vh, 580px); --hero-h: clamp(480px, 60svh, 580px);
+    --cut: max(36%, 50vw - 210px); /* dónde toca el piso la diagonal; en pantallas anchas acompaña al contenedor */
     position: relative; height: var(--hero-h); overflow: hidden; isolation: isolate;
-    display: flex; align-items: flex-end; padding-bottom: var(--space-16);
+    display: flex; align-items: flex-end; padding-bottom: var(--space-12);
   }
-  .case-hero__media {
-    position: absolute; z-index: -1; inset: 0 0 0 max(34%, 50vw - 230px); /* en pantallas anchas acompaña al contenedor */
-    clip-path: polygon(calc(var(--hero-h) * 0.577) 0, 100% 0, 100% 100%, 0 100%);
+  .case-hero__media { position: absolute; z-index: -2; inset: 0; overflow: hidden; }
+  .case-hero__slide { position: absolute; inset: 0; }
+  .case-hero__slide + .case-hero__slide { opacity: 0; }
+  .case-hero__slide :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 100% 38%; }
+  /* Filtro: una copia mínima (96 px) de la misma imagen, desenfocada y teñida de azul */
+  .case-hero__filter {
+    position: absolute; z-index: -1; inset: 0; overflow: hidden; background: var(--navy-950);
+    clip-path: polygon(0 0, calc(var(--cut) + var(--hero-h) * 0.577) 0, var(--cut) 100%, 0 100%);
   }
-  .case-hero__frame { position: absolute; inset: 0; }
-  .case-hero__frame :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; scale: 1.1; }
+  .case-hero__filter :global(img) { filter: blur(28px); scale: 1.12; }
+  .case-hero__filter::after { content: ''; position: absolute; z-index: 3; inset: 0; background: rgba(0, 26, 51, 0.76); }
   /* Velo superior: los links de la nav se leen sobre cualquier imagen */
   .case-hero__media::after {
-    content: ''; position: absolute; inset: 0 0 auto 0; height: calc(var(--nav-h) * 2);
+    content: ''; position: absolute; z-index: 3; inset: 0 0 auto 0; height: calc(var(--nav-h) * 1.8);
     background: linear-gradient(180deg, rgba(0, 26, 51, 0.85) 20%, rgba(0, 26, 51, 0));
   }
-  .case-hero__text { display: grid; justify-items: start; gap: var(--space-6); }
-  .case-hero__title { max-width: 7.5em; font-size: clamp(3rem, 5.4vw, 5.5rem); }
+  .case-hero__text { display: grid; justify-items: start; gap: var(--space-4); --text-muted: #cdd5dd; }
+  .case-hero__title { max-width: 7.5em; font-size: clamp(2.75rem, 4.4vw, 4.25rem); }
   .case-hero__summary { max-width: 25rem; color: var(--text-muted); }
   .case-hero__back { padding-block: var(--space-2); color: var(--text-muted); transition: color var(--duration-fast) var(--ease-out); }
   .case-hero__back:hover { color: var(--text); }
@@ -143,7 +159,9 @@ const alternates = otherSlugExists
   @media (max-width: 900px) {
     /* Imagen arriba, con el corte en el borde de abajo; el texto debajo */
     .case-hero { height: auto; display: block; padding-bottom: var(--space-12); }
-    .case-hero__media { position: relative; inset: auto; height: 96vw; max-height: 60vh; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14vw), 0 100%); }
+    .case-hero__filter { display: none; }
+    .case-hero__slide :global(img) { object-position: 100% 50%; }
+    .case-hero__media { position: relative; height: 96vw; max-height: 60vh; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14vw), 0 100%); }
     .case-hero__text { gap: var(--space-4); padding-top: var(--space-6); }
     .case-hero__summary { max-width: 34rem; }
 

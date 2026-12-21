@@ -10,6 +10,16 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-21 (10) — Tarjetas sutiles y encabezado de los casos más bajo
+
+- **Hecho:**
+  - Trabajos: cada proyecto dentro de una tarjeta sutil; el destacado se elige con `highlight: true` y va a lo ancho. Las categorías vuelven como texto chico con un punto de color.
+  - Caso: encabezado más bajo en escritorio (60% del alto de pantalla, máximo 580 px). La imagen va a lo ancho y el texto se apoya en un filtro azul en diagonal hecho con la misma imagen.
+  - La imagen del encabezado se alterna con otras del proyecto (`headerImages`), con un fundido de 2 s cada 6 s. Con movimiento reducido queda fija.
+- **Versión:** `v17-tarjetas-y-encabezado`.
+
+---
+
 ## 2026-12-21 (9) — Rediseño de Trabajos y de la página de cada caso
 
 - **Hecho:**

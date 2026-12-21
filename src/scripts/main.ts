@@ -397,6 +397,32 @@ function initPageHead(delay = 0) {
   }
 }
 
+/* ---------- Encabezado de un caso ----------
+   Las imágenes del proyecto se alternan con un fundido lento y un acercamiento apenas visible. */
+function initCaseHero() {
+  const box = document.querySelector<HTMLElement>('[data-case-slides]');
+  if (!box) return;
+  const slides = [...box.querySelectorAll<HTMLElement>('.case-hero__slide')];
+  // Las copias desenfocadas del filtro azul cambian junto con la imagen.
+  const tints = [...document.querySelectorAll<HTMLElement>('.case-hero__filter .case-hero__slide')];
+  const zoom = (el: HTMLElement) => gsap.fromTo(el, { scale: 1 }, { scale: 1.06, duration: 9, ease: 'sine.out', overwrite: 'auto' });
+  zoom(slides[0]);
+  if (slides.length < 2) return;
+  let current = 0;
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(box);
+  window.setInterval(() => {
+    if (!visible || document.hidden) return;
+    const from = [slides[current], tints[current]];
+    current = (current + 1) % slides.length;
+    const to = [slides[current], tints[current]];
+    // La que entra va arriba; la anterior se apaga recién cuando quedó tapada.
+    [...slides, ...tints].forEach((s) => gsap.set(s, { zIndex: to.includes(s) ? 2 : from.includes(s) ? 1 : 0 }));
+    zoom(slides[current]);
+    gsap.fromTo(to, { opacity: 0 }, { opacity: 1, duration: 2, ease: 'sine.inOut', onComplete: () => { gsap.set(from, { opacity: 0 }); } });
+  }, 6000);
+}
+
 /* ---------- Textos por línea, barridos, bandas y stats ---------- */
 function initReveal() {
   // Cada línea sube dentro de su máscara.
@@ -522,6 +548,7 @@ if (reduced) {
   });
   document.fonts.ready.then(() => {
     initReveal();
+    initCaseHero();
     ScrollTrigger.refresh();
   });
 }

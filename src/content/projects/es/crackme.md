@@ -7,6 +7,8 @@ tags: [Identidad, UI, Mobile]
 categories: [producto, game-design, direccion-de-arte]
 cover: ../../../assets/projects/crackme/cover.jpg
 coverAlt: Pantallas de la app CrackMe
+headerImages: [../../../assets/projects/crackme/cabecera-pantallas.jpg]
+highlight: true
 tone: '#e8433c'
 summary: Trivia creada por creadores para su comunidad. Terminó siendo la feature principal del rediseño de Trivia Crack.
 featured: true

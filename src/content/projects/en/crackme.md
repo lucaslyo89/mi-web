@@ -7,6 +7,8 @@ tags: [Branding, UI, Mobile]
 categories: [producto, game-design, direccion-de-arte]
 cover: ../../../assets/projects/crackme/cover.jpg
 coverAlt: CrackMe app screens
+headerImages: [../../../assets/projects/crackme/cabecera-pantallas.jpg]
+highlight: true
 tone: '#e8433c'
 summary: Trivia made by creators for their community. It became the core feature of the Trivia Crack redesign.
 featured: true
