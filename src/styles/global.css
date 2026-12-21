@@ -1,6 +1,8 @@
 @import "./tokens.css";
 
 *, *::before, *::after { box-sizing: border-box; }
+/* Lo oculto queda oculto aunque su clase defina un display (grid, flex…) */
+[hidden] { display: none !important; }
 
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--nav-h); }
 html.lenis, html.lenis body { height: auto; }

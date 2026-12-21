@@ -28,7 +28,7 @@ const alternates = otherSlugExists
       <div class="case-hero__media" data-wipe data-case-slides>
         {[d.cover, ...d.headerImages].map((src, i) => (
           <div class="case-hero__slide">
-            <Image src={src} alt={i === 0 ? d.coverAlt : ''} widths={[800, 1400]} sizes="100vw" loading="eager" fetchpriority={i === 0 ? 'high' : 'low'} />
+            <Image src={src} alt={i === 0 ? d.coverAlt : ''} widths={[800, 1400, 2000, 2880]} sizes="100vw" loading="eager" fetchpriority={i === 0 ? 'high' : 'low'} />
           </div>
         ))}
       </div>
@@ -118,11 +118,11 @@ const alternates = otherSlugExists
      Márgenes, columna de títulos y columna de texto; las imágenes cruzan las columnas. */
   .case__body {
     display: grid; column-gap: 0; padding-block: var(--space-24);
-    grid-template-columns: minmax(var(--container-pad), 1fr) minmax(0, 413px) minmax(0, 827px) minmax(var(--container-pad), 1fr);
+    grid-template-columns: minmax(var(--container-pad), 1fr) minmax(0, 250px) minmax(0, 990px) minmax(var(--container-pad), 1fr);
   }
-  .case__body > :global(*) { grid-column: 3; max-width: 40rem; margin: 0 0 var(--space-6); font-size: 20px; line-height: 32px; }
+  .case__body > :global(*) { grid-column: 3; max-width: 42rem; margin: 0 0 var(--space-6); font-size: 20px; line-height: 32px; }
   .case__body > :global(h2) {
-    grid-column: 2; margin: 0 var(--space-8) var(--space-6) 0;
+    grid-column: 2; margin: 0 var(--space-6) var(--space-6) 0;
     font-family: var(--font-heading); font-weight: 400; font-size: var(--fs-display-s); line-height: 32px; letter-spacing: -0.01em;
   }
   .case__body > :global(:not(h2) + h2), .case__body > :global(:not(h2) + h2 + *) { margin-top: var(--space-12); }

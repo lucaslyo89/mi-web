@@ -10,6 +10,15 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-21 (11) — Alineaciones, columnas de los casos y nitidez
+
+- **Hecho:** números de los filtros centrados con el texto; puntos de las categorías centrados con la letra; títulos de los casos más cerca del texto (columna de 250 px, antes 413); portadas de Trivia Crack y Gloud VR en mayor tamaño; las imágenes se sirven hasta 2880 px de ancho si el original lo permite; tamaños de exportación sumados a la ficha.
+- **Error corregido:** el selector de Trabajos no ocultaba la grilla al elegir la lista. Ahora es un solo control con texto (Grilla o Lista) y la prueba automática lo revisa.
+- **Versión:** `v18-alineaciones`.
+- **Pendiente:** portada original de CrackMe (la del PDF mide 645 px de ancho) y originales de todas las pantallas.
+
+---
+
 ## 2026-12-21 (10) — Tarjetas sutiles y encabezado de los casos más bajo
 
 - **Hecho:**

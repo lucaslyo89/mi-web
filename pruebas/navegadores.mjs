@@ -19,9 +19,15 @@ if(mob){await pg.locator('button[aria-expanded]:visible').first().tap();await pg
 await pg.waitForURL('**/contacto/',{timeout:9000});await pg.waitForTimeout(2500);chk('navegación a Contacto',(await pg.locator('h1').innerText()).replace(/\s+/g,' ').includes('próxima idea'));
 await pg.locator('button[type=submit]').click();chk('formulario vacío avisa',await pg.locator('.form__error').isVisible());
 chk('sin errores al navegar',!errs.length,errs.join(' | '));
+// Trabajos: grilla o lista, y filtros
+await pg.goto(B+'es/trabajos/');await pg.waitForTimeout(2500);
+const vis=()=>pg.evaluate(()=>[...document.querySelectorAll('[data-view-panel]')].filter(e=>e.offsetHeight>0).map(e=>e.dataset.viewPanel).join());
+const v=[await vis()];for(const k of ['list','grid']){await pg.locator(`[data-view=${k}]`).click();v.push(await vis())}
+chk('vista grilla/lista',v.join('>')=='grid>list>grid',v.join('>'));
+await pg.locator('[data-filter=game-design]').click();chk('filtro',await pg.evaluate(()=>[...document.querySelectorAll('.work__grid > li')].every(e=>(e.offsetHeight>0)==e.dataset.categories.includes('game-design'))));
 // texturas: que cambien con fundido
 const on=()=>pg.evaluate(()=>[...document.querySelectorAll('.ba__l1 .ba__t')].findIndex(t=>t.classList.contains('is-on')));
-await pg.evaluate(()=>scrollTo(0,0));const a=await on();await pg.waitForTimeout(12500);const b=await on();chk('textura cambia',a!=b,a+'→'+b);
+await pg.goto(B+'es/contacto/');await pg.waitForTimeout(1500);const a=await on();await pg.waitForTimeout(12500);const b=await on();chk('textura cambia',a!=b,a+'→'+b);
 await pg.goto(B);await pg.waitForURL(/\/(es|en)\/$/);chk('raíz redirige',true,pg.url());
 // inyección bloqueada
 await pg.waitForTimeout(500);chk('CSP bloquea script ajeno',await pg.evaluate(async()=>{const s=document.createElement('script');s.textContent='window.__x=1';document.body.append(s);await 0;return !window.__x}));

@@ -13,7 +13,7 @@ const { lang, project } = Astro.props;
 <style>
   .cats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-4); color: var(--text-muted); font-size: 16px; line-height: 24px; }
   .cats li { display: inline-flex; align-items: center; gap: 7px; }
-  .cats li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--dot); }
+  .cats li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--dot); translate: 0 -0.75px; /* al centro de la letra, no de la línea */ }
   .cats__producto { --dot: var(--highlight); }
   .cats__game-design { --dot: var(--orange-300); }
   .cats__direccion-de-arte { --dot: var(--brand); }
