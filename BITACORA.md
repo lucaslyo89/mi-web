@@ -13,9 +13,10 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 ## 2026-12-21 (5) — Estrategia de marca explicada en Sobre mí
 
 - **Hecho:** la bio ampliada suma una frase sobre estrategia de marca (ES/EN), la etiqueta del servicio 03 pasa a "Marca y motion" / "Brand & motion" y la descripción de Sobre mí para buscadores también la nombra.
+- **Números (+14 y 6):** el número y su texto quedan alineados arriba en los dos bloques, en la home y en Sobre mí.
 - **Decisiones:** el rol de la web queda en "Graphic, Product & Game Designer". La imagen de herramientas internas sigue en el repo por ahora.
 - **Pendiente:** antes de subir el caso de herramientas internas, tapar las caras de las personas en sus imágenes.
-- **Versión:** `v13-estrategia-marca`.
+- **Versión:** `v13-estrategia-marca`; con los números alineados, `v13.1-numeros-alineados`.
 
 ---
 
