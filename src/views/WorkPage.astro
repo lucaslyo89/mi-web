@@ -82,14 +82,24 @@ const usedCategories = categories.filter((c) => counts[c] > 0);
       window.dispatchEvent(new Event('resize'));
     }));
 
-    viewBtns.forEach((btn) => btn.addEventListener('click', () => {
+    const show = (btn: HTMLButtonElement) => {
       press(viewBtns, btn);
       root.querySelectorAll<HTMLElement>('[data-view-panel]').forEach((p) => {
         p.hidden = p.dataset.viewPanel !== btn.dataset.view;
         p.classList.toggle('is-in', !p.hidden);
       });
       window.dispatchEvent(new Event('resize'));
-    }));
+    };
+    viewBtns.forEach((btn) => btn.addEventListener('click', () => show(btn)));
+
+    // En pantallas chicas no hay selector: siempre tarjetas.
+    const small = matchMedia('(max-width: 720px)');
+    const toGrid = () => {
+      const grid = root.querySelector<HTMLButtonElement>('[data-view="grid"]');
+      if (small.matches && grid && grid.getAttribute('aria-pressed') !== 'true') show(grid);
+    };
+    small.addEventListener('change', toGrid);
+    toGrid();
   }
 </script>
 
@@ -129,7 +139,10 @@ const usedCategories = categories.filter((c) => counts[c] > 0);
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8);
   }
   .work__grid > li[data-wide] { grid-column: 1 / -1; }
-  @media (max-width: 720px) { .work__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); } }
+  @media (max-width: 720px) {
+    .work__views { display: none; }
+    .work__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  }
 
   .work__soon { margin-top: var(--space-16); color: var(--text-muted); display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: baseline; }
 </style>

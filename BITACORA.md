@@ -10,6 +10,13 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-21 (13) — Trabajos en celular: solo tarjetas
+
+- **Hecho:** en pantallas de hasta 720 px se oculta el selector Grilla/Lista y siempre se ven las tarjetas; si alguien estaba en Lista y achica la ventana, vuelve a Grilla. La prueba de navegadores lo revisa en iPhone.
+- **Motivo:** en celular la lista no suma y el control ocupaba lugar arriba de los trabajos.
+
+---
+
 ## 2026-12-21 (12) — Base para cargar proyectos
 
 - **Hecho:**
