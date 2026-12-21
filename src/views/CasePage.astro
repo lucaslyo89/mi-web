@@ -14,7 +14,7 @@ const alternates = otherSlugExists
   : undefined;
 const tagClass = { producto: 'tag--ux', 'game-design': 'tag--game', 'direccion-de-arte': 'tag--motion' } as const;
 ---
-<Base lang={lang} title={d.title} description={d.summary} alternates={alternates} curtainTitle={d.title}>
+<Base lang={lang} title={d.title} description={d.summary} alternates={alternates} curtainTitle={d.title} image={{ src: d.cover, alt: d.coverAlt }}>
   <article>
     <header class="container page-head case__head">
       <a class="label case__back" href={url(lang, 'work')}>← {t(lang, 'case.back')}</a>

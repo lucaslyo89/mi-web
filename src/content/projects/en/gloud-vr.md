@@ -23,4 +23,4 @@ It shows how I approach a product from scratch for an entertainment brand, on my
 
 ## My role
 
-Concept, design and presentation of the proposal. **[MISSING: which pieces were made, e.g. concept, screens or a deck]**
+Concept, design, and presentation of the proposal. **[MISSING: which pieces were made, e.g. concept, screens or a deck]**

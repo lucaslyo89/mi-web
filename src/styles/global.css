@@ -79,7 +79,7 @@ button { font: inherit; color: inherit; }
   transition: background-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-base) var(--ease-out),
     color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), transform var(--duration-base) var(--ease-out);
 }
-.btn--primary { background: var(--action); color: var(--on-action); padding: 16px 30px; }
+.btn--primary { background: var(--action-fill); color: var(--on-action); padding: 16px 30px; }
 .btn--primary:hover { background: var(--action-hover); }
 /* Lo que se mueve en hover, solo con mouse (en táctil quedaría "pegado" después del toque) */
 @media (hover: hover) { .btn--primary:hover { box-shadow: var(--shadow-action); transform: translateY(-2px); } }

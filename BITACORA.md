@@ -10,6 +10,19 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-21 (6) — Imagen para compartir, accesibilidad, velocidad y textos
+
+- **Hecho:**
+  - Imagen para redes de 1200×630 en ES y EN (`public/og/`), con el isotipo, el nombre, el rol y las disciplinas. Los casos comparten su propia portada.
+  - Fotos de la home y Sobre mí con el fondo en gris pleno (se iba un puntito de la pared).
+  - Accesibilidad: naranja del botón primario apenas más oscuro (`#c94a00`, 4.7:1), selector de idioma con nombre accesible que incluye el texto visible, párrafos animados sin `aria-label` y números de Servicios como decorativos.
+  - Textos: "game design" en minúscula en la intro, coma de Oxford pareja en todo el inglés y descripción de la foto de la home acorde al recorte.
+- **Verificado:** axe (WCAG 2.2 AA) sin errores en 8 páginas, a 1440 y 390 px. Lighthouse en celular simulado: rendimiento 98, accesibilidad 100, buenas prácticas 100, SEO 100. Prueba completa en Firefox.
+- **Versión:** `v14-imagen-y-accesibilidad`.
+- **Pendiente:** portada de Trivia Crack en YouTube (la actual es la del 10.º aniversario); ver la tarjeta en WhatsApp y LinkedIn con la web publicada; sincronizar el README del design system con el artifact.
+
+---
+
 ## 2026-12-21 (5) — Estrategia de marca explicada en Sobre mí
 
 - **Hecho:** la bio ampliada suma una frase sobre estrategia de marca (ES/EN), la etiqueta del servicio 03 pasa a "Marca y motion" / "Brand & motion" y la descripción de Sobre mí para buscadores también la nombra.

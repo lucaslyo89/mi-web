@@ -24,7 +24,7 @@ const links: Page[] = ['work', 'about', 'contact'];
     {links.map((p) => (
       <a class="nav__link" data-magnetic="0.2" href={url(lang, p)} aria-current={p === page ? 'page' : undefined}><span class="roll"><span class="roll__text">{t(lang, `nav.${p}`)}</span></span></a>
     ))}
-    <a class="nav__lang" href={otherHref} hreflang={other} lang={other} aria-label={t(lang, 'nav.switch')}>
+    <a class="nav__lang" href={otherHref} hreflang={other} lang={other} aria-label={`${other.toUpperCase()}, ${t(other, 'nav.switchSelf')}`}>
       {other.toUpperCase()}
     </a>
   </nav>
@@ -47,7 +47,7 @@ const links: Page[] = ['work', 'about', 'contact'];
         </a>
       ))}
     </nav>
-    <a class="btn btn--secondary menu__lang" href={otherHref} hreflang={other} lang={other} aria-label={t(lang, 'nav.switch')}>
+    <a class="btn btn--secondary menu__lang" href={otherHref} hreflang={other} lang={other}>
       {t(lang, 'nav.switchLong')}
     </a>
   </div>

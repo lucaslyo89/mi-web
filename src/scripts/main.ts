@@ -404,6 +404,8 @@ function initReveal() {
     if (el.closest('[data-head-section]')) return;
     SplitText.create(el, {
       type: 'lines', mask: 'lines', linesClass: 'rl', autoSplit: true,
+      // Los párrafos no admiten aria-label: se leen por sus líneas. Los títulos sí lo llevan.
+      aria: /^H[1-6]$/.test(el.tagName) ? 'auto' : 'none',
       onSplit: (self) => {
         gsap.set(el, { visibility: 'visible' });
         return gsap.from(self.lines, {

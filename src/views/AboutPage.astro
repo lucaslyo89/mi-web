@@ -38,7 +38,7 @@ const serviceTag = { 1: 'tag--ux', 2: 'tag--game', 3: 'tag--motion' } as const;
       {services.map((n) => (
         <li class="service">
           <div class="service__top">
-            <span class="service__num">{String(n).padStart(2, '0')}</span>
+            <span class="service__num" aria-hidden="true">{String(n).padStart(2, '0')}</span>
             <span class:list={['tag', serviceTag[n]]}>{t(lang, `about.s${n}.tag`)}</span>
           </div>
           <h3 class="h3">{t(lang, `about.s${n}.title`)}</h3>
@@ -63,7 +63,7 @@ const serviceTag = { 1: 'tag--ux', 2: 'tag--game', 3: 'tag--motion' } as const;
   .services { list-style: none; margin: var(--space-12) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8); }
   .service { display: grid; align-content: start; gap: var(--space-4); padding: var(--space-8); background: var(--surface); border-radius: var(--radius-lg); box-shadow: inset 0 3px 0 var(--action); }
   .service__top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); margin-bottom: var(--space-4); }
-  .service__num { font-family: var(--font-num); font-weight: 400; font-size: 40px; line-height: 1.1; color: var(--surface-raised); -webkit-text-stroke: 1px var(--text-muted); }
+  .service__num { font-family: var(--font-num); font-weight: 400; font-size: 40px; line-height: 1.1; color: transparent; -webkit-text-stroke: 1px var(--text-muted); }
 
   @media (max-width: 900px) {
     .about__bio { grid-template-columns: 1fr; }

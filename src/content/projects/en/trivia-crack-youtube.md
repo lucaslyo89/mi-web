@@ -18,7 +18,7 @@ Trivia Crack is one of the best-known quiz games. The goal was to bring its expe
 
 ## Problem
 
-YouTube has different capabilities and limits than a mobile app. We had to decide which parts of the game stayed, which were adapted and how it would be played there. **[MISSING: confirm the hardest constraint]**
+YouTube has different capabilities and limits than a mobile app. We had to decide which parts of the game stayed, which were adapted, and how it would be played there. **[MISSING: confirm the hardest constraint]**
 
 ## My role
 
@@ -29,7 +29,7 @@ I designed the interface and flows of the experience, working with engineering a
 1. Researched what YouTube allows for interactive games and studied similar cases.
 2. Defined with the team which Trivia Crack features stayed and which were adapted.
 3. Designed on-brand wireframes and mockups in Adobe XD.
-4. Built the user flows: navigation, challenges and interaction with other players.
+4. Built the user flows: navigation, challenges, and interaction with other players.
 5. Iterated through usability tests, from the initial flow to the final one.
 
 ## What improved

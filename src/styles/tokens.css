@@ -29,6 +29,8 @@
   --text: var(--white);
   --text-muted: var(--gray-300);
   --action: var(--orange-600);
+  /* Fondo del botón primario: orange-600 apenas más oscuro para que el texto blanco de 18px llegue a 4.7:1 */
+  --action-fill: #c94a00;
   --action-hover: var(--orange-700);
   --on-action: var(--white);
   --accent-text: var(--orange-300);

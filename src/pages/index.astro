@@ -1,6 +1,6 @@
 ---
 // Raíz "/": manda a /en/ si el navegador está en inglés; si no, a /es/.
-import { withBase } from '../i18n/utils';
+import { t, withBase } from '../i18n/utils';
 const es = withBase('/es/');
 const en = withBase('/en/');
 const noindex = import.meta.env.BASE_URL !== '/';
@@ -13,6 +13,14 @@ const noindex = import.meta.env.BASE_URL !== '/';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Lucas Benítez — Graphic, Product & Game Designer</title>
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="description" content={t('es', 'meta.description')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t('es', 'meta.siteName')} />
+    <meta property="og:description" content={t('es', 'meta.description')} />
+    <meta property="og:image" content={new URL(withBase('/og/es.jpg'), Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="alternate" hreflang="es" href={es} />
     <link rel="alternate" hreflang="en" href={en} />
     <script is:inline define:vars={{ es, en }}>

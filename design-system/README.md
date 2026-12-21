@@ -48,7 +48,7 @@ Pedí siempre los colores por **rol**, no por valor crudo.
 | `text` | `white` (17.6:1) | `navy-900` (13:1) | Titulares y párrafos |
 | `text-muted` | `gray-300` (9.4:1) | `gray-800` (6.3:1) | Bajadas, metadatos |
 | `accent-text` | `orange-300` (8.6:1) | `orange-700` | Eyebrows, links, palabras clave |
-| `action` / `on-action` | `orange-600` / `white` | igual | CTA primario, uno por vista |
+| `action` / `on-action` | `orange-600` / `white` | igual | CTA primario, uno por vista. Con texto de menos de 19px bold (los botones de la web, 18px), el fondo es `#c94a00`: 4.7:1 con blanco |
 | `brand` | `blue-600` | `navy-800` | Bloques e isotipo; nunca texto chico en dark |
 | `highlight` / `on-highlight` | `green-500` / `navy-950` | igual | Disciplina UX, éxito, datos |
 | `focus` | `orange-300` | `blue-600` | Anillo de foco |
@@ -127,7 +127,7 @@ Pedí siempre los colores por **rol**, no por valor crudo.
   - Nada de stock genérico de "gente en la oficina".
 - **Foto de perfil:**
   - El hero no lleva foto: el protagonista es el isotipo con textura.
-  - Home (01 Quién soy): de pie, manos en los bolsillos. Sobre mí: de brazos cruzados. Las dos de estudio, con esquinas `radius-lg` y aire sobre la cabeza.
+  - Home (01 Quién soy): de pie, manos en los bolsillos. Sobre mí: de brazos cruzados. Las dos de estudio, con el fondo en gris pleno, esquinas `radius-lg` y aire sobre la cabeza.
 - **Texturas:** las de `materiales/` son de Unsplash o Envato; verificá su licencia antes de publicar.
   - Como fondo: overlay a menos del 15% de opacidad sobre `bg`.
   - Dentro del isotipo (`BrandArt`), a opacidad plena. La tela verde (2) y la piedra noche (9) quedaron afuera por oscuras.

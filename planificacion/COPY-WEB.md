@@ -31,7 +31,7 @@ Fuente de los textos de las pantallas. Todo sale del CV, del portfolio PDF y del
 - **EN:** From idea to product. Creativity, design, and vision to bring games and digital experiences to life.
 
 ### Home: 01 Quién soy
-- **ES:** Comencé mi camino en el diseño gráfico y hoy me enfoco en el diseño de productos digitales, el Game Design y mi recorrido como artista visual.
+- **ES:** Comencé mi camino en el diseño gráfico y hoy me enfoco en el diseño de productos digitales, el game design y mi recorrido como artista visual.
 - **EN:** I started my journey in graphic design, and today I focus on digital product design, game design, and my work as a visual artist.
 
 ### Home: destacado de recorrido

@@ -22,15 +22,15 @@ Creators had no simple way to turn what they know into a game for their follower
 
 ## My role
 
-I designed CrackMe's identity (logo, palette and visual system), the interface and the app flows. I worked with the engineering team throughout the process.
+I designed CrackMe's identity (logo, palette, and visual system), the interface, and the app flows. I worked with the engineering team throughout the process.
 
 ## Process
 
 1. Researched the social trivia market and analyzed similar apps to find opportunities.
 2. Defined goals and requirements with the team, making sure CrackMe had its own identity.
-3. Created the visual identity: logo, palette and system pieces (frames, themes, icons and trophies).
+3. Created the visual identity: logo, palette, and system pieces (frames, themes, icons, and trophies).
 4. Went from wireframes to mockups in Adobe XD, with the identity built into every screen.
-5. Designed the key flows: creating a challenge, sharing it and playing it.
+5. Designed the key flows: creating a challenge, sharing it, and playing it.
 6. Iterated on the design with user feedback and tests alongside engineering.
 
 ## What improved

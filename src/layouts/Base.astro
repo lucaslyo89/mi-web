@@ -21,11 +21,13 @@ interface Props {
   description?: string;
   /** "full": footer completo. "bar": solo la barra inferior (Contacto). */
   footer?: 'full' | 'bar';
+  /** Imagen para compartir (casos). Si no está, va la de marca: public/og/<idioma>.jpg. */
+  image?: { src: ImageMetadata; alt: string };
   /** Texto de la cortina al llegar a esta página. */
   curtainTitle?: string;
 }
 
-const { lang, page, title, description, footer = 'full', curtainTitle } = Astro.props;
+const { lang, page, title, description, footer = 'full', curtainTitle, image } = Astro.props;
 const alternates: Record<Lang, string> | undefined =
   Astro.props.alternates ?? (page ? { es: url('es', page), en: url('en', page) } : undefined);
 
@@ -33,6 +35,11 @@ const fullTitle = title ? `${title} — Lucas Benítez` : t(lang, 'meta.siteName
 const desc = description ?? t(lang, 'meta.description');
 const site = Astro.site ?? new URL('https://lucaslyo.com.ar');
 const canonical = new URL(Astro.url.pathname, site).href;
+// Imagen para compartir en redes: 1200×630, con URL absoluta (la piden WhatsApp, LinkedIn y compañía).
+const og = image
+  ? { src: (await getImage({ src: image.src, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src, alt: image.alt }
+  : { src: withBase(`/og/${lang}.jpg`), alt: t(lang, 'meta.ogAlt') };
+const ogImage = new URL(og.src, site).href;
 // En la vista previa (GitHub Pages) el sitio no se indexa.
 const noindex = import.meta.env.BASE_URL !== '/';
 const favicon = await getImage({ src: isotipo, width: 64, height: 64, format: 'png' });
@@ -62,6 +69,12 @@ const touchIcon = await getImage({ src: isotipo, width: 180, height: 180, format
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
+    <meta property="og:site_name" content="Lucas Lyo" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={og.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content={lang === 'es' ? 'es_AR' : 'en_US'} />
     <meta name="theme-color" content="#001a33" />
     <script is:inline>
