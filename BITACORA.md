@@ -10,6 +10,13 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-21 (7) — Home: textos más genéricos y menos aire en Quién soy
+
+- **Hecho:** se quitó "que dejan huella" de la bajada del inicio y de la descripción para buscadores. En Quién soy, la descripción ya no nombra marcas ni juegos (se ven en los casos) y queda a 24 px del texto grande (antes 48).
+- **Versión:** `v15-home-generica`.
+
+---
+
 ## 2026-12-21 (6) — Imagen para compartir, accesibilidad, velocidad y textos
 
 - **Hecho:**

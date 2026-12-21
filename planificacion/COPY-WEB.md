@@ -27,7 +27,7 @@ Fuente de los textos de las pantallas. Todo sale del CV, del portfolio PDF y del
 - **EN:** Graphic, Product & Game Designer
 
 ### Hero: intro
-- **ES:** De la idea al producto. Creatividad, diseño y visión para dar vida a juegos y experiencias digitales que dejan huella.
+- **ES:** De la idea al producto. Creatividad, diseño y visión para dar vida a juegos y experiencias digitales.
 - **EN:** From idea to product. Creativity, design, and vision to bring games and digital experiences to life.
 
 ### Home: 01 Quién soy
@@ -35,8 +35,8 @@ Fuente de los textos de las pantallas. Todo sale del CV, del portfolio PDF y del
 - **EN:** I started my journey in graphic design, and today I focus on digital product design, game design, and my work as a visual artist.
 
 ### Home: destacado de recorrido
-- **ES:** Entre otros proyectos, me desempeñé como director de arte en agencias, diseñé lanzamientos en puntos de venta para títulos como God of War y Marvel's Spider-Man en PlayStation, y luego di forma a la experiencia de juegos como Trivia Crack y CrackMe.
-- **EN:** Among other projects, I worked as an art director at agencies, designed retail launch campaigns for PlayStation titles like God of War and Marvel's Spider-Man, and later shaped the player experience for games like Trivia Crack and CrackMe.
+- **ES:** Trabajé como director de arte en agencias, con campañas y lanzamientos para marcas de entretenimiento, tecnología y consumo masivo. Después me sumé a la industria de los videojuegos, donde diseñé la experiencia de juegos y apps.
+- **EN:** I worked as an art director at agencies, on campaigns and launches for entertainment, technology, and consumer brands. I then moved into the video game industry, where I designed the experience of games and apps.
 
 ### Trabajos: título
 - **ES:** Proyectos destacados y casos de éxito
