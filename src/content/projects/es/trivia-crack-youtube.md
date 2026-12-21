@@ -7,6 +7,7 @@ tags: [UX/UI, Flujos, Video interactivo]
 categories: [producto, game-design]
 cover: ../../../assets/projects/trivia-crack-youtube/cover.jpg
 coverAlt: Trivia Crack jugándose dentro de YouTube
+tone: '#2c6a8c'
 summary: Un juego mobile convertido en experiencia interactiva dentro de YouTube, sin perder su esencia.
 featured: true
 order: 2
@@ -24,6 +25,12 @@ YouTube tiene otras capacidades y límites que una app mobile. Había que decidi
 
 Diseñé la interfaz y los flujos de la experiencia, en colaboración con desarrollo y otros diseñadores.
 
+![Trivia Crack entre los juegos de YouTube](../../../assets/projects/trivia-crack-youtube/movil-youtube.jpg)
+![Portada del juego al cargar](../../../assets/projects/trivia-crack-youtube/movil-portada.jpg)
+![Pantalla Cómo jugar](../../../assets/projects/trivia-crack-youtube/movil-como-jugar.jpg)
+![Pregunta con cuatro opciones](../../../assets/projects/trivia-crack-youtube/movil-pregunta.jpg)
+![Pantalla de nuevo récord](../../../assets/projects/trivia-crack-youtube/movil-record.jpg)
+
 ## Proceso
 
 1. Investigué qué permite YouTube para juegos interactivos y estudié casos parecidos.
@@ -35,6 +42,8 @@ Diseñé la interfaz y los flujos de la experiencia, en colaboración con desarr
 ## Qué se mejoró
 
 El paso del flujo inicial al final es el mejor antes y después del caso. **[FALTA: qué cambió entre uno y otro y por qué]**
+
+![Diagrama del flujo final, con las pantallas conectadas](../../../assets/projects/trivia-crack-youtube/flujo-final.jpg)
 
 ## Resultado
 

@@ -10,6 +10,19 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-21 (9) — Rediseño de Trabajos y de la página de cada caso
+
+- **Hecho:**
+  - Trabajos: imágenes grandes sin caja (una a lo ancho y dos a la par), filtros como texto subrayado y sin etiquetas de categoría.
+  - Caso: encabezado con la imagen del proyecto de fondo, cortada con la diagonal de 30° del isotipo; títulos a la izquierda y texto a la derecha; cierre con la imagen del proyecto siguiente.
+  - Imágenes en el Markdown según cuántas van en el mismo párrafo: 1 a lo ancho, 2 a la par, 3 o más como pantallas de celular sobre el color del proyecto (`tone`).
+  - Pantallas de los tres casos sacadas del portfolio en PDF.
+- **Decisiones:** la categoría queda solo en los filtros.
+- **Versión:** `v16-casos-rediseñados`.
+- **Pendiente:** reemplazar las pantallas del PDF por los originales.
+
+---
+
 ## 2026-12-21 (8) — Foto de la home centrada y ficha para los casos
 
 - **Hecho:** la foto de Quién soy queda centrada en su marco, con aire a los dos lados. Ficha única para cargar proyectos en `materiales/8- Casos para subir/` (fuera del repo).

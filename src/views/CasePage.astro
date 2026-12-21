@@ -1,4 +1,11 @@
 ---
+/**
+ * Página de un caso.
+ * - Encabezado: la imagen del proyecto de fondo, cortada con la diagonal del isotipo (30°).
+ * - Cuerpo: título de cada sección a la izquierda y texto a la derecha.
+ * - Imágenes: se escriben en el Markdown, en un mismo párrafo. La cantidad define el formato:
+ *     1 imagen = a lo ancho · 2 = a la par · 3 o más = pantallas de celular sobre el color del proyecto (`tone`).
+ */
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
@@ -12,94 +19,149 @@ const { Content } = await render(project);
 const alternates = otherSlugExists
   ? { es: projectUrl('es', project.slug), en: projectUrl('en', project.slug) }
   : undefined;
-const tagClass = { producto: 'tag--ux', 'game-design': 'tag--game', 'direccion-de-arte': 'tag--motion' } as const;
 ---
 <Base lang={lang} title={d.title} description={d.summary} alternates={alternates} curtainTitle={d.title} image={{ src: d.cover, alt: d.coverAlt }}>
-  <article>
-    <header class="container page-head case__head">
-      <a class="label case__back" href={url(lang, 'work')}>← {t(lang, 'case.back')}</a>
-      <div class="case__tags">
-        {d.label && <span class="tag tag--label">{d.label}</span>}
-        {d.categories.map((c) => <span class:list={['tag', tagClass[c]]}>{t(lang, `work.cat.${c}`)}</span>)}
-      </div>
-      <h1 class="display-xl" data-reveal>{d.title}</h1>
-      <p class="body-l case__summary">{d.summary}</p>
-
-      <dl class="case__meta">
-        <div><dt class="label">{t(lang, 'case.client')}</dt><dd>{d.client}</dd></div>
-        <div><dt class="label">{t(lang, 'case.year')}</dt><dd>{d.year ?? <span class="missing">[FALTA: año]</span>}</dd></div>
-        <div><dt class="label">{t(lang, 'case.services')}</dt><dd>{d.services.join(' · ')}</dd></div>
-      </dl>
-    </header>
-
-    <div class="case__cover-band">
-      <div class="container" data-wipe>
-        <div class="case__cover">
-          <Image src={d.cover} alt={d.coverAlt} widths={[800, 1240, 1800]} sizes="(max-width: 1300px) 100vw, 1240px" loading="eager" />
+  <article style={`--tone: ${d.tone}`}>
+    <header class="case-hero">
+      <div class="case-hero__media">
+        <div class="case-hero__frame" data-wipe>
+          <Image src={d.cover} alt={d.coverAlt} widths={[800, 1400]} sizes="(max-width: 900px) 100vw, 100vw" loading="eager" fetchpriority="high" data-drift />
         </div>
       </div>
-    </div>
+      <div class="container case-hero__text">
+        <a class="case-hero__back" href={url(lang, 'work')}><span aria-hidden="true">← </span>{t(lang, 'case.back')}</a>
+        <h1 class="display-xl case-hero__title" data-reveal>{d.title}</h1>
+        <p class="body-l case-hero__summary">{d.summary}</p>
+      </div>
+    </header>
 
     <div class="theme-light">
-      <div class="container case__body">
+      <dl class="container case__meta">
+        <div><dt>{t(lang, 'case.client')}</dt><dd>{d.client}</dd></div>
+        <div><dt>{t(lang, 'case.year')}</dt><dd>{d.year ?? <span class="missing">[FALTA: año]</span>}</dd></div>
+        <div><dt>{t(lang, 'case.services')}</dt><dd>{d.servicesLine}</dd></div>
+      </dl>
+      <div class="case__body">
         <Content />
       </div>
     </div>
   </article>
 
-  <div class="theme-light">
-  <section class="container section case__end">
-    {next && (
-      <a class="case__next" href={projectUrl(lang, next.slug)} data-curtain={next.data.title}>
-        <span class="label label--accent">{t(lang, 'case.next')}</span>
-        <span class="display-l case__next-title">{next.data.title} <span aria-hidden="true">→</span></span>
-      </a>
-    )}
-  </section>
-  </div>
+  {next && (
+    <a class="case-next theme-light" href={projectUrl(lang, next.slug)} data-curtain={next.data.title}>
+      <span class="case-next__media" aria-hidden="true">
+        <Image src={next.data.cover} alt="" widths={[800, 1400]} sizes="(max-width: 900px) 100vw, 60vw" />
+      </span>
+      <span class="container case-next__text">
+        <span class="case-next__label">{t(lang, 'case.next')}</span>
+        <span class="display-l case-next__title">{next.data.title}</span>
+      </span>
+    </a>
+  )}
 </Base>
 
+<script>
+  // La tira de pantallas se desliza de costado en el celular: con foco, también se recorre con el teclado.
+  document.querySelectorAll<HTMLElement>('.case__body > p:has(> img:nth-child(3))').forEach((strip) => {
+    const sync = () => (strip.scrollWidth > strip.clientWidth ? strip.setAttribute('tabindex', '0') : strip.removeAttribute('tabindex'));
+    new ResizeObserver(sync).observe(strip);
+  });
+</script>
+
 <style>
-  .case__head { display: grid; gap: var(--space-6); padding-bottom: var(--space-12); }
-  .case__back { justify-self: start; transition: color var(--duration-fast) var(--ease-out); }
-  .case__back:hover { color: var(--text); }
-  .case__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .case__summary { max-width: var(--measure); color: var(--text-muted); }
-  .case__meta {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8);
-    margin: var(--space-6) 0 0; padding-top: var(--space-6); border-top: var(--hairline) solid var(--border);
+  /* ---------- Encabezado ----------
+     El corte sigue el ángulo del isotipo: 30° equivale a correr el borde 0.577 × alto. */
+  .case-hero {
+    --hero-h: clamp(560px, 84vh, 840px); --hero-h: clamp(560px, 84svh, 840px);
+    position: relative; height: var(--hero-h); overflow: hidden; isolation: isolate;
+    display: flex; align-items: flex-end; padding-bottom: var(--space-16);
   }
-  .case__meta dt { margin-bottom: var(--space-2); }
-  .case__meta dd { margin: 0; }
+  .case-hero__media {
+    position: absolute; z-index: -1; inset: 0 0 0 max(34%, 50vw - 230px); /* en pantallas anchas acompaña al contenedor */
+    clip-path: polygon(calc(var(--hero-h) * 0.577) 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .case-hero__frame { position: absolute; inset: 0; }
+  .case-hero__frame :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; scale: 1.1; }
+  /* Velo superior: los links de la nav se leen sobre cualquier imagen */
+  .case-hero__media::after {
+    content: ''; position: absolute; inset: 0 0 auto 0; height: calc(var(--nav-h) * 2);
+    background: linear-gradient(180deg, rgba(0, 26, 51, 0.85) 20%, rgba(0, 26, 51, 0));
+  }
+  .case-hero__text { display: grid; justify-items: start; gap: var(--space-6); }
+  .case-hero__title { max-width: 7.5em; font-size: clamp(3rem, 5.4vw, 5.5rem); }
+  .case-hero__summary { max-width: 25rem; color: var(--text-muted); }
+  .case-hero__back { padding-block: var(--space-2); color: var(--text-muted); transition: color var(--duration-fast) var(--ease-out); }
+  .case-hero__back:hover { color: var(--text); }
 
-  /* Mitad navy, mitad blanco: la portada une las dos zonas */
-  .case__cover-band { background: linear-gradient(180deg, var(--bg) 50%, var(--white) 50%); }
-  .case__cover {
-    aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-raised);
-    border-radius: var(--radius-lg);
-  }
-  .case__cover :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  /* ---------- Datos ---------- */
+  .case__meta { display: flex; flex-wrap: wrap; gap: var(--space-6) var(--space-24); margin-block: 0; padding-top: var(--space-12); }
+  .case__meta dt { color: var(--text-muted); font-size: 16px; line-height: 24px; }
+  .case__meta dd { margin: 0; font-size: 21px; line-height: 30px; font-weight: 500; }
 
-  .case__body { max-width: calc(var(--measure) + 2 * var(--container-pad)); padding-block: var(--space-24) var(--space-16); }
-  .case__body :global(h2) {
-    display: flex; align-items: center; gap: var(--space-3);
-    margin: var(--space-16) 0 var(--space-4);
-    color: var(--accent-text); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+  /* ---------- Cuerpo ----------
+     Márgenes, columna de títulos y columna de texto; las imágenes cruzan las columnas. */
+  .case__body {
+    display: grid; column-gap: 0; padding-block: var(--space-24);
+    grid-template-columns: minmax(var(--container-pad), 1fr) minmax(0, 413px) minmax(0, 827px) minmax(var(--container-pad), 1fr);
   }
-  .case__body :global(h2)::before { content: ''; width: 48px; height: 1px; background: currentColor; opacity: 0.7; }
-  .case__body :global(h2:first-child) { margin-top: 0; }
-  .case__body :global(p), .case__body :global(li) { color: var(--text); }
-  .case__body :global(ol), .case__body :global(ul) { padding-left: var(--space-6); display: grid; gap: var(--space-2); }
-  .case__body :global(li::marker) { color: var(--accent-text); font-weight: 700; }
+  .case__body > :global(*) { grid-column: 3; max-width: 40rem; margin: 0 0 var(--space-6); font-size: 20px; line-height: 32px; }
+  .case__body > :global(h2) {
+    grid-column: 2; margin: 0 var(--space-8) var(--space-6) 0;
+    font-family: var(--font-heading); font-weight: 400; font-size: var(--fs-display-s); line-height: 32px; letter-spacing: -0.01em;
+  }
+  .case__body > :global(:not(h2) + h2), .case__body > :global(:not(h2) + h2 + *) { margin-top: var(--space-12); }
   .case__body :global(strong) { color: var(--accent-text); font-weight: 700; }
-  .case__body :global(img) { margin-block: var(--space-8); }
 
-  .case__end { border-top: var(--hairline) solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-16); }
-  .case__next { display: grid; gap: var(--space-3); flex: 1 1 28rem; }
-  .case__next-title { transition: color var(--duration-base) var(--ease-out); }
-  .case__next:hover .case__next-title { color: var(--accent-text); }
+  /* Pasos del proceso: son una secuencia, van numerados */
+  .case__body > :global(ol) { list-style: none; padding: 0; counter-reset: paso; }
+  .case__body > :global(ol > li) { counter-increment: paso; display: grid; grid-template-columns: 3rem 1fr; padding-block: var(--space-4); border-top: var(--hairline) solid var(--border); }
+  .case__body > :global(ol > li:first-child) { border-top: 0; padding-top: 0; }
+  .case__body > :global(ol > li)::before { content: counter(paso); font-family: var(--font-num); font-size: 15px; color: var(--accent-text); }
 
-  @media (max-width: 720px) {
-    .case__meta { grid-template-columns: 1fr; gap: var(--space-4); }
+  /* Imágenes */
+  .case__body > :global(p:has(> img)) { grid-column: 2 / 4; max-width: none; margin-block: var(--space-16); }
+  .case__body > :global(p:has(> img) + p:has(> img)) { margin-top: calc(var(--space-8) - var(--space-16)); }
+  .case__body :global(img) { display: block; width: 100%; height: auto; border-radius: var(--radius-md); outline: 1px solid rgba(0, 26, 51, 0.08); outline-offset: -1px; }
+  .case__body > :global(p:has(> img:nth-child(2))) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); align-items: start; }
+  .case__body > :global(p:has(> img:nth-child(3))) {
+    grid-column: 1 / -1; display: flex; justify-content: safe center; align-items: center; gap: clamp(20px, 2.6vw, 44px);
+    padding: var(--space-24) var(--container-pad); background: var(--tone); overflow-x: auto; overscroll-behavior-x: contain;
+  }
+  .case__body > :global(p:has(> img:nth-child(3)) > img) { flex: 0 1 250px; min-width: 170px; border-radius: var(--radius-lg); }
+  .case__body > :global(p:has(> img:nth-child(3)) > img:nth-child(even)) { translate: 0 var(--space-8); }
+
+  /* ---------- Siguiente proyecto: el mismo corte del encabezado ---------- */
+  .case-next { --next-h: 380px; position: relative; display: flex; align-items: center; height: var(--next-h); overflow: hidden; isolation: isolate; background: var(--surface); }
+  .case-next__media { position: absolute; z-index: -1; inset: 0 0 0 45%; overflow: hidden; clip-path: polygon(calc(var(--next-h) * 0.577) 0, 100% 0, 100% 100%, 0 100%); }
+  .case-next__media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 100% 40%; scale: 1.3; transform-origin: 100% 40%; transition: transform 1.2s var(--ease-out); }
+  .case-next__text { display: grid; gap: var(--space-2); }
+  .case-next__label { color: var(--text-muted); font-size: 18px; }
+  .case-next__title { max-width: 9em; }
+  @media (hover: hover) { .case-next:hover .case-next__media :global(img) { transform: scale(1.04); } }
+
+  @media (max-width: 1240px) { .case-hero__summary { max-width: 20rem; } }
+  @media (max-width: 900px) {
+    /* Imagen arriba, con el corte en el borde de abajo; el texto debajo */
+    .case-hero { height: auto; display: block; padding-bottom: var(--space-12); }
+    .case-hero__media { position: relative; inset: auto; height: 96vw; max-height: 60vh; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14vw), 0 100%); }
+    .case-hero__text { gap: var(--space-4); padding-top: var(--space-6); }
+    .case-hero__summary { max-width: 34rem; }
+
+    .case__meta { gap: var(--space-6) var(--space-12); }
+    .case__body { padding-block: var(--space-16); grid-template-columns: var(--container-pad) minmax(0, 1fr) var(--container-pad); }
+    .case__body > :global(*), .case__body > :global(h2), .case__body > :global(p:has(> img)) { grid-column: 2; }
+    .case__body > :global(h2) { margin: 0 0 var(--space-3); }
+    .case__body > :global(:not(h2) + h2) { margin-top: var(--space-8); }
+    .case__body > :global(:not(h2) + h2 + *) { margin-top: 0; }
+    .case__body > :global(p:has(> img)) { margin-block: var(--space-8) var(--space-12); }
+    .case__body > :global(p:has(> img:nth-child(2))) { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+    .case__body > :global(p:has(> img) + p:has(> img)) { margin-top: calc(var(--space-4) - var(--space-12)); }
+    /* Las pantallas se deslizan de costado */
+    .case__body > :global(p:has(> img:nth-child(3))) { grid-column: 1 / -1; justify-content: flex-start; padding-block: var(--space-12) var(--space-16); gap: var(--space-4); scroll-snap-type: x proximity; }
+    .case__body > :global(p:has(> img:nth-child(3)) > img) { flex: 0 0 58vw; max-width: 250px; scroll-snap-align: center; }
+
+    .case-next { height: auto; display: block; padding-bottom: var(--space-12); }
+    .case-next__media { position: relative; inset: auto; display: block; height: 62vw; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14vw), 0 100%); }
+    .case-next__text { padding-top: var(--space-6); }
   }
 </style>

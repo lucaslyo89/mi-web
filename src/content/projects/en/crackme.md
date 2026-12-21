@@ -7,6 +7,7 @@ tags: [Branding, UI, Mobile]
 categories: [producto, game-design, direccion-de-arte]
 cover: ../../../assets/projects/crackme/cover.jpg
 coverAlt: CrackMe app screens
+tone: '#e8433c'
 summary: Trivia made by creators for their community. It became the core feature of the Trivia Crack redesign.
 featured: true
 order: 1
@@ -24,6 +25,11 @@ Creators had no simple way to turn what they know into a game for their follower
 
 I designed CrackMe's identity (logo, palette, and visual system), the interface, and the app flows. I worked with the engineering team throughout the process.
 
+![CrackMe home screen inviting players to challenge the world](../../../assets/projects/crackme/movil-inicio.jpg)
+![Question search by category](../../../assets/projects/crackme/movil-buscar.jpg)
+![Category wheel ready to spin](../../../assets/projects/crackme/movil-ruleta.jpg)
+![Category wheel after the spin](../../../assets/projects/crackme/movil-ruleta-premio.jpg)
+
 ## Process
 
 1. Researched the social trivia market and analyzed similar apps to find opportunities.
@@ -36,6 +42,9 @@ I designed CrackMe's identity (logo, palette, and visual system), the interface,
 ## What improved
 
 **[MISSING: two or three concrete design decisions]**
+
+![Launch piece, in Spanish: Be the star of Trivia Crack](../../../assets/projects/crackme/pieza-estrella.jpg)
+![Launch piece, in Spanish: Have fun and create](../../../assets/projects/crackme/pieza-divertite.jpg)
 
 ## Outcome
 

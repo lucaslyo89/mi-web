@@ -7,6 +7,7 @@ tags: [UX/UI, Flows, Interactive video]
 categories: [producto, game-design]
 cover: ../../../assets/projects/trivia-crack-youtube/cover.jpg
 coverAlt: Trivia Crack being played inside YouTube
+tone: '#2c6a8c'
 summary: A mobile game turned into an interactive YouTube experience, without losing what makes it fun.
 featured: true
 order: 2
@@ -24,6 +25,12 @@ YouTube has different capabilities and limits than a mobile app. We had to decid
 
 I designed the interface and flows of the experience, working with engineering and other designers.
 
+![Trivia Crack among the YouTube games](../../../assets/projects/trivia-crack-youtube/movil-youtube.jpg)
+![Game cover while loading](../../../assets/projects/trivia-crack-youtube/movil-portada.jpg)
+![How to play screen](../../../assets/projects/trivia-crack-youtube/movil-como-jugar.jpg)
+![Question with four options](../../../assets/projects/trivia-crack-youtube/movil-pregunta.jpg)
+![New record screen](../../../assets/projects/trivia-crack-youtube/movil-record.jpg)
+
 ## Process
 
 1. Researched what YouTube allows for interactive games and studied similar cases.
@@ -35,6 +42,8 @@ I designed the interface and flows of the experience, working with engineering a
 ## What improved
 
 Going from the initial flow to the final one is the best before-and-after of the case. **[MISSING: what changed between them and why]**
+
+![Diagram of the final flow, with its screens connected](../../../assets/projects/trivia-crack-youtube/flujo-final.jpg)
 
 ## Outcome
 

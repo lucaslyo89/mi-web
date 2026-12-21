@@ -24,7 +24,8 @@ const projects = defineCollection({
       label: z.string().optional(),
       cover: image(),
       coverAlt: z.string(),
-      hoverColor: z.string().default('#E9EAEB'),
+      /** Color del proyecto: fondo del panel donde se apoyan las pantallas de celular. */
+      tone: z.string().default('#002951'),
       summary: z.string(),
       featured: z.boolean().default(false),
       order: z.number().default(99),

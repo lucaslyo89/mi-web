@@ -1,53 +1,46 @@
 ---
-/** Tarjeta de proyecto: toda la tarjeta es un link, imagen 16:10 con el borde inferior cortado en diagonal. */
+/**
+ * Proyecto en la grilla de Trabajos: la imagen manda y el texto va suelto debajo, sin caja ni etiquetas.
+ * `wide` ocupa el ancho completo (lo decide WorkPage, y lo recalcula al filtrar).
+ */
 import { Image } from 'astro:assets';
-import { t, projectUrl, type Lang } from '../i18n/utils';
+import { projectUrl, type Lang } from '../i18n/utils';
 import type { Project } from '../data/projects';
 
-interface Props { lang: Lang; project: Project }
-const { lang, project: p } = Astro.props;
-const tagClass = { producto: 'tag--ux', 'game-design': 'tag--game', 'direccion-de-arte': 'tag--motion' } as const;
+interface Props { lang: Lang; project: Project; eager?: boolean }
+const { lang, project: p, eager = false } = Astro.props;
 ---
 <a class="card" href={projectUrl(lang, p.slug)} data-curtain={p.data.title}>
   <div class="card__media">
-    <Image src={p.data.cover} alt={p.data.coverAlt} widths={[600, 1000, 1400]} sizes="(max-width: 720px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+    <Image src={p.data.cover} alt={p.data.coverAlt} widths={[600, 1000, 1400]} sizes="(max-width: 720px) 100vw, 1180px" loading={eager ? 'eager' : 'lazy'} />
   </div>
-  <div class="card__body">
-    <div class="card__tags">
-      {p.data.label && <span class="tag tag--label">{p.data.label}</span>}
-      {p.data.categories.map((c) => <span class:list={['tag', tagClass[c]]}>{t(lang, `work.cat.${c}`)}</span>)}
-    </div>
-    <h2 class="display-s card__title">{p.data.title}</h2>
-    <p class="card__meta">
-      {p.data.client} · {p.data.servicesLine} · {p.data.year ?? <span class="missing">[FALTA: año]</span>}
-    </p>
+  <div class="card__text">
+    <h2 class="card__title"><span>{p.data.title}</span></h2>
     <p class="card__summary">{p.data.summary}</p>
-    <span class="card__cta">{t(lang, 'work.viewCase')} <span aria-hidden="true">→</span></span>
+    <p class="card__meta">{p.data.client}<br />{p.data.servicesLine}</p>
   </div>
 </a>
 
 <style>
-  .card {
-    position: relative; display: grid; grid-template-rows: auto 1fr; height: 100%;
-    background: var(--surface); overflow: hidden; border-radius: var(--radius-lg);
-    transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
-  }
-  /* Los hover que mueven algo solo con mouse: en táctil quedarían "pegados" después del toque */
-  @media (hover: hover) { .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); } }
-  .card__media {
-    aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-raised);
-  }
-  .card__media :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform var(--duration-slow) var(--ease-out); }
-  @media (hover: hover) { .card:hover .card__media :global(img) { transform: scale(1.04); } }
-  .card__body { display: grid; align-content: start; gap: var(--space-3); padding: var(--space-4) var(--space-6) var(--space-6); }
-  .card__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .card__title { margin-top: var(--space-2); }
+  .card { display: block; }
+  .card__media { aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface-raised); border-radius: var(--radius-md); }
+  .card__media :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .card__text { display: grid; gap: var(--space-2) var(--space-8); padding-top: var(--space-6); }
+  .card__title { font-family: var(--font-heading); font-weight: 400; font-size: var(--fs-display-s); line-height: 1.1; letter-spacing: -0.01em; }
+  /* Subrayado que se dibuja al pasar el mouse o llegar con el teclado */
+  .card__title span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 3px; transition: background-size var(--duration-slow) var(--ease-out); }
+  .card:focus-visible .card__title span { background-size: 100% 1px; }
+  .card__summary { max-width: 46ch; }
   .card__meta { color: var(--text-muted); font-size: 16px; line-height: 24px; }
-  .card__summary { font-size: 16px; line-height: 24px; }
-  .card__cta { margin-top: var(--space-2); color: var(--accent-text); font-weight: 500; font-size: 17px; }
-  @media (hover: hover) { .card:hover .card__cta span { display: inline-block; transform: translateX(4px); transition: transform var(--duration-fast) var(--ease-out); } }
+  @media (hover: hover) {
+    .card:hover .card__media :global(img) { transform: scale(1.025); }
+    .card:hover .card__title span { background-size: 100% 1px; }
+  }
 
-  @media (prefers-reduced-motion: reduce) {
-    .card:hover { transform: none; }
+  /* Proyecto a lo ancho: título, resumen y datos en una sola línea de lectura */
+  @media (min-width: 901px) {
+    :global([data-wide]) .card__text { grid-template-columns: 1fr 1.2fr auto; align-items: baseline; }
+    :global([data-wide]) .card__title { font-size: var(--fs-display-m); }
+    :global([data-wide]) .card__meta { text-align: right; }
   }
 </style>
