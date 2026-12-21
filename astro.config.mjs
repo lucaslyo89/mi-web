@@ -13,6 +13,8 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'always',
+  // Las imágenes del Markdown se sirven en varios tamaños (el celular no baja la de escritorio)
+  image: { layout: 'constrained' },
   integrations: [sitemap({ i18n: { defaultLocale: 'es', locales: { es: 'es-AR', en: 'en-US' } } }), csp()],
   i18n: {
     locales: ['es', 'en'],

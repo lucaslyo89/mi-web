@@ -10,6 +10,19 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-21 (12) — Base para cargar proyectos
+
+- **Hecho:**
+  - `materiales/8- Casos para subir/` (fuera del repo): guía visual de imágenes, bases en PNG y SVG con el tamaño exacto, plantilla y carpetas de los tres casos con lo que ya teníamos escrito.
+  - `npm run proyectos` revisa cada carpeta y dice qué falta; `npm run proyectos:armar` convierte las imágenes y crea el caso como borrador (`scripts/proyectos.mjs`).
+  - Los borradores se ven con `npm run dev` y no se publican.
+  - Las imágenes del cuerpo se sirven en varios tamaños según la pantalla.
+- **Decisiones:** el nombre del archivo define el lugar (sección y número); la cantidad y la forma definen el formato. El inglés y la redacción final se hacen a mano sobre el borrador.
+- **Versión:** `v19-base-proyectos`.
+- **Pendiente:** los videos no los arma el comando.
+
+---
+
 ## 2026-12-21 (11) — Alineaciones, columnas de los casos y nitidez
 
 - **Hecho:** números de los filtros centrados con el texto; puntos de las categorías centrados con la letra; títulos de los casos más cerca del texto (columna de 250 px, antes 413); portadas de Trivia Crack y Gloud VR en mayor tamaño; las imágenes se sirven hasta 2880 px de ancho si el original lo permite; tamaños de exportación sumados a la ficha.

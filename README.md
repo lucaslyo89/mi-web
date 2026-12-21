@@ -27,3 +27,9 @@ Puedes modificar la paleta principal y los acentos visuales directamente en las 
 Para integrar tus animaciones o reels de motion graphics desde Vimeo (`vimeo.com/lucaslyo`), actualiza el atributo `src` del elemento `iframe` en la tarjeta de proyectos correspondiente:
 ```html
 <iframe src="[https://player.vimeo.com/video/TU_ID_DE_VIDEO](https://player.vimeo.com/video/TU_ID_DE_VIDEO)" width="100%" height="100%" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+## Cargar un proyecto
+
+1. Copiar la carpeta `_PLANTILLA` de `materiales/8- Casos para subir/` y nombrarla `04-nombre-del-proyecto` (el número es el orden).
+2. Completar `INFO.txt` y sumar las imágenes con los nombres de `GUIA-DE-IMAGENES.png`.
+3. `npm run proyectos` dice qué falta. `npm run proyectos:armar -- nombre-del-proyecto` crea el borrador en los dos idiomas.
+4. Verlo con `npm run dev`, corregir la redacción, traducir el inglés y sacar `draft: true` para publicarlo.
