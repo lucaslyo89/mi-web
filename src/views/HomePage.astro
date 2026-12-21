@@ -8,7 +8,7 @@ import BrandArt from '../components/BrandArt.astro';
 import { t, url, type Lang } from '../i18n/utils';
 import { getProjects } from '../data/projects';
 import { Image } from 'astro:assets';
-import photo from '../assets/photos/lucas-estudio.jpg';
+import photo from '../assets/photos/lucas-home.jpg';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -60,7 +60,7 @@ const featured = projects.filter((p) => p.data.featured);
       <figure class="intro__photo">
         <span class="intro__accent" aria-hidden="true" data-offset></span>
         <div class="intro__frame" data-wipe>
-          <Image src={photo} alt={t(lang, 'about.photoAlt')} widths={[480, 800, 1200]} sizes="(max-width: 900px) 90vw, 36vw" data-drift />
+          <Image src={photo} alt={t(lang, 'home.photoAlt')} widths={[480, 800, 1200]} sizes="(max-width: 900px) 90vw, 36vw" data-drift />
         </div>
       </figure>
       <div class="intro__text">
@@ -69,7 +69,7 @@ const featured = projects.filter((p) => p.data.featured);
         <p class="muted" data-reveal>{t(lang, 'home.intro2')}</p>
         <div class="intro__stats">
           <div class="stat"><p class="stat__value" data-count="14" data-prefix="+">+14</p><p class="stat__label">{t(lang, 'home.stat1')}</p></div>
-          <div class="stat"><p class="stat__value" data-count="5">5</p><p class="stat__label">{t(lang, 'home.stat2')}</p></div>
+          <div class="stat"><p class="stat__value" data-count="6">6</p><p class="stat__label">{t(lang, 'home.stat2')}</p></div>
         </div>
       </div>
       </div>
@@ -186,7 +186,7 @@ const featured = projects.filter((p) => p.data.featured);
     .hero__actions :global(.btn) { flex: 1 1 auto; }
     .hero__lead { font-size: 17px; line-height: 25px; margin-top: 0; }
     /* Isotipo más chico y arriba: deja lugar a la intro */
-    .hero__mark { width: 80vw; right: -8vw; top: 25%; }
+    .hero__mark { width: 80vw; right: -8vw; top: 23%; }
     .hero__start { display: none; }
     .hero__dots { bottom: auto; top: calc(var(--nav-h) + var(--space-4)); }
   }

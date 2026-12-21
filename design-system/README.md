@@ -127,11 +127,11 @@ Pedí siempre los colores por **rol**, no por valor crudo.
   - Nada de stock genérico de "gente en la oficina".
 - **Foto de perfil:**
   - El hero no lleva foto: el protagonista es el isotipo con textura.
-  - Sobre mí: el retrato de estudio completo, con esquinas `radius-lg`.
+  - Home (01 Quién soy): de pie, manos en los bolsillos. Sobre mí: de brazos cruzados. Las dos de estudio, con esquinas `radius-lg` y aire sobre la cabeza.
 - **Texturas:** las de `materiales/` son de Unsplash o Envato; verificá su licencia antes de publicar.
   - Como fondo: overlay a menos del 15% de opacidad sobre `bg`.
-  - Dentro del isotipo (`BrandArt`), a opacidad plena: `azul` (fluido), `naranja` (fluido), `foil` (iridiscente), `acrilico` (lavanda) y `oleo` (mar).
-  - Cada página alterna tres o cuatro texturas (los números son los archivos de `materiales/…/Texturas`) y tiene su color de luz: Trabajos 3, 14, 13 y 6 con luz naranja; Sobre mí 7, 8 y 1 con luz cálida y contorno menta; Contacto 5, 4 y 11 con luz verde y contorno verde. En los tres encabezados el isotipo va derecho, sin girar; Trabajos y Contacto lo ubican en el mismo lugar. El hero recorre las cuatro primeras.
+  - Dentro del isotipo (`BrandArt`), a opacidad plena. La tela verde (2) y la piedra noche (9) quedaron afuera por oscuras.
+  - Cada página alterna tres o cuatro texturas (los números son los archivos de `materiales/…/Texturas`) y tiene su color de luz: Trabajos 3, 14, 13 y 6 con luz naranja; Sobre mí 7, 8 y 1 con luz cálida y contorno menta; Contacto 5, 4 y 11 con luz verde y contorno verde. En los tres encabezados el isotipo va derecho, sin girar; Trabajos y Contacto lo ubican en el mismo lugar. El hero recorre 12 (azul), 10 (naranja), 14 (foil) y 11 (acrílico).
 
 ## Motion
 
@@ -149,7 +149,7 @@ Suave y sin apuro: los movimientos se desaceleran largo (expo out) y nada rebota
   - **Carga:** solo en la primera visita, con el isotipo que se dibuja y se llena. Sale en dos capas hacia arriba (navy y acento) y la página entra mientras salen.
   - **Entre páginas:** dos capas en `angle-soft`; la de acento toma el color del destino (naranja Trabajos, naranja claro Sobre mí, verde Contacto, azul Inicio). El nombre del destino entra entero con un fundido corto y una subida mínima (sin letras sueltas ni giros), y crece una línea naranja. Al llegar, el título y las capas salen a la vez (sin pantalla vacía), el acento sigue al navy pegado como un filo de color y los textos del encabezado se animan recién cuando quedan a la vista.
   - **Textos:** suben línea por línea dentro de una máscara. Los títulos de los encabezados entran palabra por palabra.
-  - **Isotipo con textura:** el logo nunca se desarma ni gira. Hero: cada 6s la textura nueva entra con un fundido suave (1,8s, zoom leve), las tres L juntas, y la luz de fondo cambia de color. Encabezados: cada 7s, barrido diagonal capa por capa.
+  - **Isotipo con textura:** el logo nunca se desarma ni gira. Hero: cada 6s la textura nueva entra con un fundido suave (1,8s, zoom leve), las tres L juntas, y la luz de fondo cambia de color. Trabajos y Sobre mí: cada 7s, barrido diagonal capa por capa. Contacto: cada 9s, fundido lento (3s) sin zoom, porque sus texturas contrastan mucho entre sí.
   - **Imágenes:** barrido diagonal con borde difuminado. Retratos (home, 01 Quién soy): además, un contorno `orange-300` desplazado 18 px que sale de detrás de la foto, y la imagen que se desplaza ±4% dentro de su marco con el scroll. Nada sigue al mouse.
   - **Stats:** cuentan hacia arriba una sola vez.
   - **Hero y encabezados:** el isotipo aparece con un barrido y después queda fijo: no sigue al mouse ni se desplaza con el scroll. Lo único que se mueve es su textura y el cambio de escena. Indicador de escena con guiones finos.

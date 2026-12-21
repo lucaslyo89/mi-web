@@ -1,0 +1,44 @@
+# Prueba la web en Firefox y en WebKit (motor de Safari) sobre macOS, en escritorio y con pantallas de iPhone.
+name: Prueba de navegadores
+
+on:
+  push:
+    branches: [web-astro]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Playwright solo se usa acá: no entra en las dependencias de la web.
+      - run: npm install --no-save playwright@1.66.1 && npx playwright install firefox webkit
+      - name: Probar
+        run: |
+          npx astro preview --port 4391 > /dev/null 2>&1 &
+          sleep 4
+          mkdir -p capturas
+          pids=""
+          for n in ff wk ip se; do node pruebas/navegadores.mjs http://localhost:4391/ $n capturas > $n.log 2>&1 & pids="$pids $!"; done
+          malo=0
+          for p in $pids; do wait $p || malo=1; done
+          cat ff.log wk.log ip.log se.log
+          exit $malo
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: capturas
+          path: capturas
+          retention-days: 7

@@ -90,10 +90,10 @@ Fuente de los textos de las pantallas. Todo sale del CV, del portfolio PDF y del
 ### Servicios
 - ES 01 Producto y UX/UI: De la investigación al hand-off: flujos, wireframes, prototipos y una UI lista para desarrollo.
 - ES 02 Game UX y game design: Interfaces, loops y sistemas de progresión, como trofeos, logros y recompensas, que hacen volver a jugar.
-- ES 03 Dirección de arte y motion: Identidades, sistemas visuales y animación que le dan carácter propio a un producto.
+- ES 03 Marca, dirección de arte y motion: Estrategia de marca, identidades, sistemas visuales y animación que le dan carácter propio a un producto.
 - EN 01 Product & UX/UI: From research to hand-off: flows, wireframes, prototypes and UI ready to build.
 - EN 02 Game UX & game design: Interfaces, loops and progression systems, like trophies, achievements and rewards, that bring players back.
-- EN 03 Art direction & motion: Identities, visual systems and animation that give a product its own character.
+- EN 03 Brand, art direction & motion: Brand strategy, identities, visual systems and animation that give a product its own character.
 
 ### Stats
 - ES: 7 años diseñando para videojuegos · +10 años de diseño y dirección de arte

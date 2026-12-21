@@ -1,12 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import Button from '../components/Button.astro';
 import PageHead from '../components/PageHead.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import { t, type Lang } from '../i18n/utils';
-import { site } from '../data/site';
 import { Image } from 'astro:assets';
-import portrait from '../assets/photos/lucas-sobre-mi.jpg';
+import portrait from '../assets/photos/lucas-estudio.jpg';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -23,19 +21,19 @@ const serviceTag = { 1: 'tag--ux', 2: 'tag--game', 3: 'tag--motion' } as const;
       <p class="muted">{t(lang, 'about.bioLong')}</p>
       <div class="about__stats">
         <div class="stat"><p class="stat__value" data-count="14" data-prefix="+">+14</p><p class="stat__label">{t(lang, 'home.stat1')}</p></div>
-        <div class="stat"><p class="stat__value" data-count="5">5</p><p class="stat__label">{t(lang, 'home.stat2')}</p></div>
+        <div class="stat"><p class="stat__value" data-count="6">6</p><p class="stat__label">{t(lang, 'home.stat2')}</p></div>
       </div>
     </div>
     <div data-wipe>
       <div class="about__photo">
-        <Image src={portrait} alt={t(lang, 'about.portraitAlt')} widths={[600, 900, 1200]} sizes="(max-width: 900px) 100vw, 40vw" />
+        <Image src={portrait} alt={t(lang, 'about.photoAlt')} widths={[600, 900, 1200]} sizes="(max-width: 900px) 100vw, 40vw" />
       </div>
     </div>
   </section>
   </div>
 
   <section class="container section">
-    <SectionHeader index="01" eyebrow={t(lang, 'about.servicesEyebrow')} title={t(lang, 'about.servicesTitle')} />
+    <SectionHeader eyebrow={t(lang, 'about.servicesEyebrow')} title={t(lang, 'about.servicesTitle')} />
     <ol class="services">
       {services.map((n) => (
         <li class="service">
@@ -48,16 +46,6 @@ const serviceTag = { 1: 'tag--ux', 2: 'tag--game', 3: 'tag--motion' } as const;
         </li>
       ))}
     </ol>
-  </section>
-
-  <section class="container section about__brands">
-    <SectionHeader index="02" eyebrow={t(lang, 'about.brandsTitle')} />
-    <ul class="brands">
-      {site.brands.map((b) => <li>{b}</li>)}
-    </ul>
-    {site.cvUrl
-      ? <Button href={site.cvUrl} variant="secondary" download>{t(lang, 'about.cv')}</Button>
-      : <span class="btn btn--secondary" aria-disabled="true">{t(lang, 'about.cv')} <span class="missing">{t(lang, 'about.cvMissing')}</span></span>}
   </section>
 </Base>
 
@@ -76,14 +64,6 @@ const serviceTag = { 1: 'tag--ux', 2: 'tag--game', 3: 'tag--motion' } as const;
   .service { display: grid; align-content: start; gap: var(--space-4); padding: var(--space-8); background: var(--surface); border-radius: var(--radius-lg); box-shadow: inset 0 3px 0 var(--action); }
   .service__top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); margin-bottom: var(--space-4); }
   .service__num { font-family: var(--font-num); font-weight: 400; font-size: 40px; line-height: 1.1; color: var(--surface-raised); -webkit-text-stroke: 1px var(--text-muted); }
-
-  .brands {
-    list-style: none; margin: var(--space-12) 0; padding: 0;
-    display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-8);
-    font-family: var(--font-heading); font-weight: 400; font-size: var(--fs-display-s); line-height: 1.1;
-  }
-  .brands li { color: var(--text-muted); transition: color var(--duration-fast) var(--ease-out); }
-  .brands li:hover { color: var(--text); }
 
   @media (max-width: 900px) {
     .about__bio { grid-template-columns: 1fr; }

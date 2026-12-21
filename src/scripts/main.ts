@@ -274,9 +274,11 @@ function swapTexture(ba: Element, next: number, duration = 1.3) {
     if (!to || to === from) return;
     if (ba.hasAttribute('data-swap-fade')) {
       // Fundido: las tres L cambian juntas, la textura nueva aparece encima con un zoom muy leve.
+      // "soft" (Contacto): más lento y sin zoom.
+      const soft = ba.getAttribute('data-swap-fade') === 'soft';
       to.classList.add('is-in');
-      gsap.fromTo(to, { opacity: 0, scale: 1.04 }, {
-        opacity: 1, scale: 1, duration: 1.8, ease: 'power2.inOut',
+      gsap.fromTo(to, { opacity: 0, scale: soft ? 1 : 1.04 }, {
+        opacity: 1, scale: 1, duration: soft ? 3 : 1.8, ease: soft ? 'sine.inOut' : 'power2.inOut',
         onComplete: () => {
           from?.classList.remove('is-on');
           to.classList.replace('is-in', 'is-on');
@@ -385,10 +387,13 @@ function initPageHead(delay = 0) {
     .from(bars, { xPercent: 140, opacity: 0, duration: 1.4, ease: EASE_OUT, stagger: 0.1 }, 0.3);
 
   if (ba && ba.querySelectorAll('.ba__l1 .ba__t').length > 1) {
+    // En Contacto las texturas se funden en lugar de entrar con el barrido.
+    const soft = head.classList.contains('head-art--contact');
+    if (soft) ba.setAttribute('data-swap-fade', 'soft');
     let i = 0;
     let visible = true;
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(head);
-    window.setInterval(() => { if (visible && !document.hidden) swapTexture(ba, ++i); }, 7000);
+    window.setInterval(() => { if (visible && !document.hidden) swapTexture(ba, ++i); }, soft ? 9000 : 7000);
   }
 }
 

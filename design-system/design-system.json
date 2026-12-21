@@ -45,5 +45,5 @@
   },
   "blobs": {},
   "docs": { "readme": "project/README.md", "sections": [] },
-  "lastChange": { "by": "Lucas Gastón Benítez", "at": "2026-12-11T20:10:00Z", "via": "Claude Code", "note": "Display: Abolition se elimina por licencia y se reemplaza por Big Shoulders Display (OFL, variable), peso 800." }
+  "lastChange": {"by":"Lucas Gastón Benítez","at":"2026-12-21T15:18:35.131Z","via":"Claude Code","note":"Sincronizado con la web v12: texturas por sección, fundido en Contacto, fotos, token font-num y NavBar."}
 }

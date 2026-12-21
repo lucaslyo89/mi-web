@@ -10,6 +10,25 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-21 (4) — Sobre mí más simple, estrategia de marca, seguridad y prueba de navegadores
+
+- **Hecho:**
+  - Contacto: las texturas del isotipo cambian con un fundido lento (3 s, cada 9 s) en lugar del barrido.
+  - Fotos: `121A7138` en la home y `121A7144` en Sobre mí.
+  - Sobre mí: se quitan el botón de CV, la sección de marcas y el "01" de Servicios.
+  - "Estrategia de marca" / "Brand strategy" se suma a las disciplinas del hero, al número (pasa de 5 a 6) y al servicio 03.
+  - Design system: sincronizado con su artifact.
+- **Seguridad:**
+  - Content-Security-Policy en cada página (`csp.mjs`): solo corren los scripts propios, por hash. El `security.csp` de Astro se descartó porque no incluye los scripts `is:inline`.
+  - `public/_headers` con HSTS, anti-iframe, nosniff, referrer y permisos, para Netlify o Cloudflare Pages. GitHub Pages no lo lee.
+  - Dependencias al día: Astro 7.5.2, Lenis 1.3.32 y `css-what` 8.1.0 por override. `npm audit`: 0 vulnerabilidades (había 4 moderadas).
+  - Workflow de deploy con permisos mínimos y acciones fijadas por commit.
+- **Pruebas:** `pruebas/navegadores.mjs` corre en cada push en una Mac de GitHub (`navegadores.yml`): Firefox, y WebKit en escritorio, iPhone 14 y iPhone SE. Es el motor de Safari, no un iPhone físico.
+- **Versión:** `v12-seguridad`. La anterior es `v11-textos-texturas`.
+- **Pendiente:** probar en un iPhone real; al elegir hosting, verificar los headers en securityheaders.com y SSL Labs. Decidir qué hacer con `planificacion/img/herramientas-internas.jpg` y con el teléfono que quedó en el historial de git (el repo es público).
+
+---
+
 ## 2026-12-21 (3) — Texturas por sección, foto nueva en Sobre mí y redes
 
 - **Hecho:**

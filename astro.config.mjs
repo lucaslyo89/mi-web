@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import csp from './csp.mjs';
 
 // Vista previa en GitHub Pages: el workflow define SITE y BASE
 // (https://lucaslyo89.github.io + /mi-web). Sin variables: dominio final.
@@ -12,7 +13,7 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'always',
-  integrations: [sitemap({ i18n: { defaultLocale: 'es', locales: { es: 'es-AR', en: 'en-US' } } })],
+  integrations: [sitemap({ i18n: { defaultLocale: 'es', locales: { es: 'es-AR', en: 'en-US' } } }), csp()],
   i18n: {
     locales: ['es', 'en'],
     defaultLocale: 'es',
