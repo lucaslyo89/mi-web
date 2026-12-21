@@ -192,6 +192,8 @@ const featured = projects.filter((p) => p.data.featured);
   }
   /* Celulares bajos: sin la intro, para que el texto no tape el isotipo */
   @media (max-width: 720px) and (max-height: 739px) { .hero__lead { display: none; } }
+  /* Muy bajos (iPhone SE): el texto queda sobre el isotipo, así que se atenúa para que se lea */
+  @media (max-width: 720px) and (max-height: 620px) { .hero__mark { opacity: 0.4; } }
   @media (prefers-reduced-motion: reduce) {
     .hero__scroll::after { animation: none; }
   }

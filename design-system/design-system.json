@@ -11,8 +11,9 @@
     "Logos": {
       "name": "Logos",
       "tile": "l",
-      "order": ["lucaslyo-horizontal.png", "lucaslyo-cuadrado.png", "isotipo-negativo-navy.png", "perfil-redes.jpg", "perfil-redes-naranja.jpg"],
+      "order": ["isotipo.svg", "lucaslyo-horizontal.png", "lucaslyo-cuadrado.png", "isotipo-negativo-navy.png", "perfil-redes.jpg", "perfil-redes-naranja.jpg"],
       "files": {
+        "isotipo.svg": { "name": "isotipo.svg", "blob": "b576f847d1998baab8d586d2b726f1a2", "size": 1331, "type": "image/svg+xml" },
         "lucaslyo-horizontal.png": { "name": "lucaslyo-horizontal.png", "blob": "791d10375ceee27ef3e08e20e6b05689", "size": 32681, "type": "image/png" },
         "lucaslyo-cuadrado.png": { "name": "lucaslyo-cuadrado.png", "blob": "5f0572b4fd527e418fea575b3cb5a366", "size": 149567, "type": "image/png" },
         "isotipo-negativo-navy.png": { "name": "isotipo-negativo-navy.png", "blob": "20e378cb3f78ca1adb0ed5904dcea405", "size": 59847, "type": "image/png" },

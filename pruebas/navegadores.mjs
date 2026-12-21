@@ -16,7 +16,7 @@ for(const p of P){errs=[];const r=await pg.goto(B+p,{waitUntil:'load'});await pg
 errs=[];await pg.goto(B+'es/');await pg.waitForTimeout(3000);
 const mob=only=='ip'||only=='se';
 if(mob){await pg.locator('button[aria-expanded]:visible').first().tap();await pg.waitForTimeout(1300);await pg.screenshot({path:`${O}/${only}-menu.png`});await pg.locator('.menu__links a[href*="contacto"]').tap()}else await pg.locator('header a[href*="contacto"]:visible').first().click();
-await pg.waitForURL('**/contacto/',{timeout:9000});await pg.waitForTimeout(2500);chk('navegación a Contacto',(await pg.locator('h1').innerText()).includes('próxima idea'));
+await pg.waitForURL('**/contacto/',{timeout:9000});await pg.waitForTimeout(2500);chk('navegación a Contacto',(await pg.locator('h1').innerText()).replace(/\s+/g,' ').includes('próxima idea'));
 await pg.locator('button[type=submit]').click();chk('formulario vacío avisa',await pg.locator('.form__error').isVisible());
 chk('sin errores al navegar',!errs.length,errs.join(' | '));
 // texturas: que cambien con fundido
