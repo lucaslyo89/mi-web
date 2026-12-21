@@ -10,6 +10,15 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-21 (5) — Estrategia de marca explicada en Sobre mí
+
+- **Hecho:** la bio ampliada suma una frase sobre estrategia de marca (ES/EN), la etiqueta del servicio 03 pasa a "Marca y motion" / "Brand & motion" y la descripción de Sobre mí para buscadores también la nombra.
+- **Decisiones:** el rol de la web queda en "Graphic, Product & Game Designer". La imagen de herramientas internas sigue en el repo por ahora.
+- **Pendiente:** antes de subir el caso de herramientas internas, tapar las caras de las personas en sus imágenes.
+- **Versión:** `v13-estrategia-marca`.
+
+---
+
 ## 2026-12-21 (4) — Sobre mí más simple, estrategia de marca, seguridad y prueba de navegadores
 
 - **Hecho:**

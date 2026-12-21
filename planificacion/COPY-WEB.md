@@ -55,8 +55,8 @@ Fuente de los textos de las pantallas. Todo sale del CV, del portfolio PDF y del
 - **EN:** I'm Lucas Benítez, a graphic designer from Buenos Aires. I started as an art director in advertising and today I design games and digital products.
 
 ### Bio ampliada
-- **ES:** En la industria de los videojuegos diseñé apps, juegos y herramientas internas junto a equipos de desarrollo y producto, abarcando investigación, wireframes, prototipos, dirección visual y pruebas con usuarios. Antes, en agencias, estuve a cargo de activaciones de lanzamiento y campañas integrales para grandes referentes de la industria del entretenimiento, la tecnología y el consumo masivo.
-- **EN:** In the video game industry, I designed apps, games, and internal tools alongside engineering and product teams—covering research, wireframes, prototypes, visual direction, and user testing. Earlier, in agencies, I led launch activations and integrated campaigns for major players across entertainment, technology, and consumer industries.
+- **ES:** En la industria de los videojuegos diseñé apps, juegos y herramientas internas junto a equipos de desarrollo y producto, abarcando investigación, wireframes, prototipos, dirección visual y pruebas con usuarios. Antes, en agencias, estuve a cargo de activaciones de lanzamiento y campañas integrales para grandes referentes de la industria del entretenimiento, la tecnología y el consumo masivo. A todo eso le sumo estrategia de marca, para que la identidad, el producto y el movimiento cuenten la misma historia.
+- **EN:** In the video game industry, I designed apps, games, and internal tools alongside engineering and product teams—covering research, wireframes, prototypes, visual direction, and user testing. Earlier, in agencies, I led launch activations and integrated campaigns for major players across entertainment, technology, and consumer industries. I bring brand strategy to all of it, so that identity, product, and motion tell the same story.
 
 ### Servicios: título
 - **ES:** En qué te puedo ayudar
