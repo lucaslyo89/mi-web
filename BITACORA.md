@@ -10,6 +10,14 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-21 (8) — Foto de la home centrada y ficha para los casos
+
+- **Hecho:** la foto de Quién soy queda centrada en su marco, con aire a los dos lados. Ficha única para cargar proyectos en `materiales/8- Casos para subir/` (fuera del repo).
+- **Versión:** `v15.1-foto-centrada`.
+- **Pendiente:** que Lucas complete una carpeta por proyecto.
+
+---
+
 ## 2026-12-21 (7) — Home: textos más genéricos y menos aire en Quién soy
 
 - **Hecho:** se quitó "que dejan huella" de la bajada del inicio y de la descripción para buscadores. En Quién soy, la descripción ya no nombra marcas ni juegos (se ven en los casos) y queda a 24 px del texto grande (antes 48).
