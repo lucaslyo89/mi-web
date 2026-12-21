@@ -131,7 +131,7 @@ Pedí siempre los colores por **rol**, no por valor crudo.
 - **Texturas:** las de `materiales/` son de Unsplash o Envato; verificá su licencia antes de publicar.
   - Como fondo: overlay a menos del 15% de opacidad sobre `bg`.
   - Dentro del isotipo (`BrandArt`), a opacidad plena: `azul` (fluido), `naranja` (fluido), `foil` (iridiscente), `acrilico` (lavanda) y `oleo` (mar).
-  - Cada página tiene su par de texturas y su color de luz: Trabajos foil + óleo con luz naranja, Sobre mí naranja + azul con luz cálida y contorno menta, Contacto acrílico + óleo con luz verde y contorno verde. En los tres encabezados el isotipo va derecho, sin girar; Trabajos y Contacto lo ubican en el mismo lugar. El hero recorre las cuatro primeras.
+  - Cada página alterna tres o cuatro texturas (los números son los archivos de `materiales/…/Texturas`) y tiene su color de luz: Trabajos 3, 14, 13 y 6 con luz naranja; Sobre mí 7, 8 y 1 con luz cálida y contorno menta; Contacto 5, 4 y 11 con luz verde y contorno verde. En los tres encabezados el isotipo va derecho, sin girar; Trabajos y Contacto lo ubican en el mismo lugar. El hero recorre las cuatro primeras.
 
 ## Motion
 
@@ -183,6 +183,6 @@ Todos los componentes usan el prefijo `ll-` y toman sus valores de los tokens:
 - TimelineItem
 - NavBar
 - FormField
-- DiagonalBand
+- DiagonalBand (en la home, la banda entre secciones no se muestra a 900 px o menos)
 
 Cada uno tiene sus reglas en su propia ficha.

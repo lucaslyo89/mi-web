@@ -2,9 +2,9 @@
 /**
  * Encabezado de página interna (Trabajos, Sobre mí, Contacto): título a la izquierda y el isotipo
  * con textura animada a la derecha, recortado contra el borde. Cada página tiene su tema:
- * - work: foil iridiscente y óleo, luz naranja, L abiertas en diagonal.
- * - about: fluido naranja y azul, luz cálida, contorno menta.
- * - contact: acrílico lavanda y óleo, luz verde y contorno verde; mismo lugar que en Trabajos.
+ * - work: curvas de acero, foil, cúpula blanca y atardecer; luz naranja, L abiertas en diagonal.
+ * - about: tinta naranja, piedra azul y pared ámbar; luz cálida, contorno menta.
+ * - contact: círculos lavanda, líneas doradas y acrílico; luz verde y contorno verde; mismo lugar que en Trabajos.
  * Las texturas se alternan con un barrido diagonal (scripts/main.ts, initHeadArt).
  */
 import BrandArt, { type Texture } from './BrandArt.astro';
@@ -19,9 +19,9 @@ interface Props {
 }
 const { theme, eyebrow, title, lead, class: cls } = Astro.props;
 const textures: Record<Props['theme'], Texture[]> = {
-  work: ['foil', 'oleo'],
-  about: ['naranja', 'azul'],
-  contact: ['acrilico', 'oleo'],
+  work: ['t3', 'foil', 't13', 't6'],
+  about: ['t7', 't8', 't1'],
+  contact: ['t5', 't4', 'acrilico'],
 };
 ---
 <section class:list={['page-head', 'head-art', `head-art--${theme}`, cls]} data-head-section>
@@ -82,6 +82,13 @@ const textures: Record<Props['theme'], Texture[]> = {
   .head-art--contact .head-art__bar--a { left: 52%; }
   .head-art--contact .head-art__bar--b { left: 54.5%; }
   .head-art--contact :global(.ba) { --ba-ghost: var(--green-500); }
+
+  /* En Trabajos y Contacto las barras pasan cerca del texto: título y bajada más angostos para no cruzarlas */
+  @media (min-width: 901px) {
+    .head-art__text :global(.sh__title) { font-size: clamp(3rem, 5.6vw, 5.5rem); }
+    .head-art--work .head-art__text :global(.sh__title), .head-art--contact .head-art__text :global(.sh__title) { max-width: 12ch; }
+    .head-art--contact .head-art__text :global(.sh__lead) { max-width: 24rem; }
+  }
 
   @media (max-width: 900px) {
     .head-art { min-height: 0; padding-top: calc(var(--nav-h) + var(--space-24)); }

@@ -6,7 +6,7 @@ import SectionHeader from '../components/SectionHeader.astro';
 import { t, type Lang } from '../i18n/utils';
 import { site } from '../data/site';
 import { Image } from 'astro:assets';
-import portrait from '../assets/photos/lucas-retrato.jpg';
+import portrait from '../assets/photos/lucas-sobre-mi.jpg';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -23,12 +23,12 @@ const serviceTag = { 1: 'tag--ux', 2: 'tag--game', 3: 'tag--motion' } as const;
       <p class="muted">{t(lang, 'about.bioLong')}</p>
       <div class="about__stats">
         <div class="stat"><p class="stat__value" data-count="14" data-prefix="+">+14</p><p class="stat__label">{t(lang, 'home.stat1')}</p></div>
-        <div class="stat"><p class="stat__value" data-count="4">4</p><p class="stat__label">{t(lang, 'home.stat2')}</p></div>
+        <div class="stat"><p class="stat__value" data-count="5">5</p><p class="stat__label">{t(lang, 'home.stat2')}</p></div>
       </div>
     </div>
     <div data-wipe>
       <div class="about__photo">
-        <Image src={portrait} alt={t(lang, 'about.photoAlt')} widths={[600, 900, 1200]} sizes="(max-width: 900px) 100vw, 40vw" />
+        <Image src={portrait} alt={t(lang, 'about.portraitAlt')} widths={[600, 900, 1200]} sizes="(max-width: 900px) 100vw, 40vw" />
       </div>
     </div>
   </section>

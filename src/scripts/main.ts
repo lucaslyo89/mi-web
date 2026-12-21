@@ -357,7 +357,7 @@ function initHero(delay = 0) {
 
 /* ---------- Encabezados de páginas internas ----------
    El título entra palabra por palabra (cada una sube desde su línea con un giro leve), el eyebrow
-   dibuja su línea y el isotipo entra con sus L escalonadas. Después alterna sus dos texturas. */
+   dibuja su línea y el isotipo entra con sus L escalonadas. Después alterna sus texturas cada 7 s. */
 function initPageHead(delay = 0) {
   const head = document.querySelector<HTMLElement>('[data-head-section]');
   if (!head) return;

@@ -15,15 +15,23 @@ import fluidoAzul from '../assets/textures/fluido-azul.jpg';
 import fluidoNaranja from '../assets/textures/fluido-naranja.jpg';
 import foil from '../assets/textures/foil-iridiscente.jpg';
 import acrilico from '../assets/textures/acrilico-lavanda.jpg';
-import oleo from '../assets/textures/oleo-mar.jpg';
+import t1 from '../assets/textures/01-pared-ambar.jpg';
+import t3 from '../assets/textures/03-curvas-acero.jpg';
+import t4 from '../assets/textures/04-lineas-doradas.jpg';
+import t5 from '../assets/textures/05-circulos-lavanda.jpg';
+import t6 from '../assets/textures/06-ciudad-atardecer.jpg';
+import t7 from '../assets/textures/07-tinta-naranja.jpg';
+import t8 from '../assets/textures/08-piedra-azul.jpg';
+import t13 from '../assets/textures/13-cupula-blanca.jpg';
 import { iso } from '../data/isotipo';
 
-const library = { azul: fluidoAzul, naranja: fluidoNaranja, foil, acrilico, oleo };
+/** Las t1…t13 llevan el número que les puso Lucas en materiales/…/Texturas (naranja = 10, acrilico = 11, azul = 12, foil = 14). */
+const library = { azul: fluidoAzul, naranja: fluidoNaranja, foil, acrilico, t1, t3, t4, t5, t6, t7, t8, t13 };
 export type Texture = keyof typeof library;
 
 interface Props { class?: string; ghost?: boolean; size?: number; textures?: Texture[] }
 const { class: cls, ghost = false, size = 1000, textures = ['azul'] } = Astro.props;
-const srcs = await Promise.all(textures.map(async (k) => (await getImage({ src: library[k], width: size, format: 'webp' })).src));
+const srcs = await Promise.all(textures.map(async (k) => (await getImage({ src: library[k], width: size, format: 'webp', quality: 65 })).src));
 const mask = (d: string) =>
   `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='${iso.viewBox}'><path d='${d}'/></svg>`)}")`;
 ---

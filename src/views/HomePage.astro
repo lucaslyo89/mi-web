@@ -69,14 +69,14 @@ const featured = projects.filter((p) => p.data.featured);
         <p class="muted" data-reveal>{t(lang, 'home.intro2')}</p>
         <div class="intro__stats">
           <div class="stat"><p class="stat__value" data-count="14" data-prefix="+">+14</p><p class="stat__label">{t(lang, 'home.stat1')}</p></div>
-          <div class="stat"><p class="stat__value" data-count="4">4</p><p class="stat__label">{t(lang, 'home.stat2')}</p></div>
+          <div class="stat"><p class="stat__value" data-count="5">5</p><p class="stat__label">{t(lang, 'home.stat2')}</p></div>
         </div>
       </div>
       </div>
     </div>
   </section>
 
-  <DiagonalBand bars={[{ left: '8%', width: '64px', color: 'var(--brand)' }, { left: '14%', width: '24px', color: 'var(--orange-300)' }]} lines={['30%', '72%', '78%']} height="64px" />
+  <DiagonalBand class="home__band" bars={[{ left: '8%', width: '64px', color: 'var(--brand)' }, { left: '14%', width: '24px', color: 'var(--orange-300)' }]} lines={['30%', '72%', '78%']} height="64px" />
 
   <section class="container section recent">
     <SectionHeader index="02" eyebrow={t(lang, 'home.recent')} title={t(lang, 'home.recentTitle')} />
@@ -123,10 +123,10 @@ const featured = projects.filter((p) => p.data.featured);
   .hero__line-mask { display: block; overflow: hidden; padding-block: 0.08em; margin-block: -0.08em; }
   .hero__word { display: block; width: fit-content; }
   .hero__word--outline { color: transparent; -webkit-text-stroke: 1.2px var(--text); }
-  /* Disciplinas: separadas por un punto naranja */
-  .hero__skills { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+  /* Disciplinas: separadas por un punto naranja; en dos líneas para no pisar el isotipo */
+  .hero__skills { max-width: 30rem; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
   .hero__skills li { display: inline-flex; align-items: center; gap: var(--space-4); }
-  .hero__skills li + li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--action); }
+  .hero__skills li:not(:last-child)::after { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--action); }
   .hero__lead { max-width: 30rem; color: var(--text-muted); margin-top: var(--space-2); }
   .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-2); }
 
@@ -166,6 +166,8 @@ const featured = projects.filter((p) => p.data.featured);
   @media (max-width: 900px) {
     .intro__grid { grid-template-columns: 1fr; gap: var(--space-12); }
     .intro__photo { width: min(100%, 420px); }
+    /* En pantallas chicas las barras quedan sueltas y no se leen como separador: alcanza con el aire entre secciones */
+    :global(.home__band) { display: none; }
     /* En mobile el isotipo ocupa la parte de arriba y el texto queda abajo */
     .hero { justify-content: flex-end; padding-bottom: var(--space-16); }
     .hero__mark { width: 100vw; right: -14vw; top: 30%; }
@@ -182,10 +184,14 @@ const featured = projects.filter((p) => p.data.featured);
     .hero__skills li { gap: var(--space-3); }
     .hero__actions { width: 100%; }
     .hero__actions :global(.btn) { flex: 1 1 auto; }
-    .hero__lead { display: none; }
+    .hero__lead { font-size: 17px; line-height: 25px; margin-top: 0; }
+    /* Isotipo más chico y arriba: deja lugar a la intro */
+    .hero__mark { width: 80vw; right: -8vw; top: 25%; }
     .hero__start { display: none; }
     .hero__dots { bottom: auto; top: calc(var(--nav-h) + var(--space-4)); }
   }
+  /* Celulares bajos: sin la intro, para que el texto no tape el isotipo */
+  @media (max-width: 720px) and (max-height: 739px) { .hero__lead { display: none; } }
   @media (prefers-reduced-motion: reduce) {
     .hero__scroll::after { animation: none; }
   }

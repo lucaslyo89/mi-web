@@ -10,6 +10,48 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-21 (3) — Texturas por sección, foto nueva en Sobre mí y redes
+
+- **Hecho:**
+  - Home en celular y tablet (900 px o menos): se quita la banda de barras entre "Quién soy" y "Trabajos recientes", que ahí no se entendía. En escritorio sigue igual.
+  - Encabezados internos: cada página alterna tres o cuatro texturas de las que numeró Lucas (carpeta `materiales/3- Imagenes Lucas Lyo/Texturas`). Trabajos: 3, 14, 13, 6. Sobre mí: 7, 8, 1. Contacto: 5, 4, 11. La home no cambia (12, 10, 14, 11).
+  - Sobre mí: foto nueva (`DSC00214.JPG`, recortada a 4:5), distinta de la de la home, con su texto alternativo.
+  - Links de Behance e Instagram en el footer y en Contacto.
+  - Se quitan `oleo-mar.jpg` y `lucas-retrato.jpg`, que ya no se usan. Texturas en WebP con calidad 65.
+- **Decisiones:** Lucas descartó la tela verde (2) y la piedra noche (9) por oscuras. La cúpula blanca (13) va en Trabajos y no en Contacto, porque en celular restaba contraste al texto.
+- **Versión:** `v11-textos-texturas`. La anterior, antes de los cambios del 21/12, es `v10-optimizada`.
+- **Pendiente:** verificar la licencia de las texturas antes de publicar.
+- **Archivos:** `src/assets/textures/`, `src/assets/photos/lucas-sobre-mi.jpg`, `src/components/BrandArt.astro`, `src/components/PageHead.astro`, `src/views/HomePage.astro`, `src/views/AboutPage.astro`, `src/data/site.ts`, `src/i18n/`, `design-system/README.md`.
+
+---
+
+## 2026-12-21 (2) — Ajustes después de los textos nuevos
+
+- **Hecho:**
+  - Footer: la línea de arriba pasa a "¿Tenés una idea en mente?" / "Got an idea in mind?", para no repetir "proyecto".
+  - Recorrido (ES): "lideré el diseño de experiencia" pasa a "di forma a la experiencia", igual que en inglés.
+  - Diseño gráfico se suma a las disciplinas del hero y al número de la home y Sobre mí, que pasa de 4 a 5.
+  - Hero en celular: se muestra la intro, con el isotipo más chico y arriba. En pantallas de menos de 740 px de alto la intro sigue oculta.
+  - Encabezados internos en escritorio: títulos algo más chicos, y más angostos en Trabajos y Contacto, para no cruzar las barras ni el isotipo.
+  - Disciplinas del hero en dos líneas, para no pisar el isotipo; el punto separador queda al final de la línea.
+- **Verificado:** build sin errores y capturas entre 360 y 1920 px, sin scroll horizontal.
+- **Archivos:** `src/i18n/`, `src/views/HomePage.astro`, `src/views/AboutPage.astro`, `src/components/PageHead.astro`, `planificacion/COPY-WEB.md`, `TEXTOS-WEB.txt` (Escritorio).
+
+---
+
+## 2026-12-21 — Ajuste de textos ES/EN
+
+- **Hecho:**
+  - Textos nuevos en ES y EN: rol e intro del hero, "01 Quién soy" y destacado de recorrido, títulos de Trabajos, Sobre mí y Contacto, bio corta y ampliada, y cierre del footer.
+  - Por coherencia con el rol y la intro nuevos, también cambian el título del sitio, las descripciones para buscadores (inicio y Sobre mí) y el rol en los datos de Contacto.
+  - El título del footer pasa de 12 a 18 caracteres de ancho máximo, para que la frase nueva ocupe tres líneas en escritorio.
+- **Decisiones:** el rol pasa de "Product & Game Designer" a **"Graphic, Product & Game Designer"**, igual en los dos idiomas (reemplaza lo decidido el 2026-12-11). La bio ampliada ya no nombra marcas ni Unity/Flutter.
+- **Verificado:** build sin errores; Home, Trabajos, Sobre mí y Contacto en ES/EN a 390 y 1440 px, sin scroll horizontal.
+- **Pendiente:** `BRIEF.md` y `planificacion/ESTRUCTURA-WEB.md` todavía citan el rol o el cierre anteriores.
+- **Archivos:** `src/i18n/es.json`, `src/i18n/en.json`, `src/pages/index.astro`, `src/components/Footer.astro`, `planificacion/COPY-WEB.md`; fuera del repo, `TEXTOS-WEB.txt` (Escritorio).
+
+---
+
 ## 2026-12-17 (7) — Optimización y compatibilidad entre navegadores y dispositivos
 
 - **Hecho:**

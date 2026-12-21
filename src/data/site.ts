@@ -8,9 +8,9 @@ export const site = {
   timeZoneLabel: 'ART',
   socials: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/lucasbenitez/' },
-    { label: 'Behance', href: null },
+    { label: 'Behance', href: 'https://www.behance.net/lucaslyo' },
     { label: 'Vimeo', href: 'https://vimeo.com/lucaslyo' },
-    { label: 'Instagram', href: null },
+    { label: 'Instagram', href: 'https://www.instagram.com/lucaslyodg/' },
   ],
   /** Sale del CV. Falta confirmar cuáles se pueden nombrar (COPY-WEB.md). */
   brands: ['Trivia Crack', 'PlayStation', 'Nintendo', 'Mercado Pago', 'Huawei', 'Allianz', 'Mercedes-Benz', 'Arcor', 'Huggies'],

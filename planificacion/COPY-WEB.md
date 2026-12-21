@@ -1,4 +1,4 @@
-# Textos de la web — ES / EN (v3, 14/12/2026)
+# Textos de la web — ES / EN (v4, 21/12/2026)
 
 Fuente de los textos de las pantallas. Todo sale del CV, del portfolio PDF y del doc de casos: no hay métricas inventadas.
 
@@ -23,36 +23,40 @@ Fuente de los textos de las pantallas. Todo sale del CV, del portfolio PDF y del
 - **EN:** Based in Buenos Aires, Argentina
 
 ### Hero: rol
-- **ES:** Product & Game Designer
-- **EN:** Product & Game Designer
+- **ES:** Graphic, Product & Game Designer
+- **EN:** Graphic, Product & Game Designer
 
-### Intro
-- **ES:** Diseño juegos y productos digitales que la gente entiende al instante y quiere volver a usar. Cinco años en etermax, el estudio de Trivia Crack, me enseñaron a diseñar para millones de jugadores.
-- **EN:** I design games and digital products people understand instantly and want to come back to. Five years at etermax, the studio behind Trivia Crack, taught me to design for millions of players.
+### Hero: intro
+- **ES:** De la idea al producto. Creatividad, diseño y visión para dar vida a juegos y experiencias digitales que dejan huella.
+- **EN:** From idea to product. Creativity, design, and vision to bring games and digital experiences to life.
 
-### Intro 2
-- **ES:** Pienso como jugador, trabajo como equipo de producto y cuido cada píxel como director de arte.
-- **EN:** I think like a player, work like a product team and care for every pixel like an art director.
+### Home: 01 Quién soy
+- **ES:** Comencé mi camino en el diseño gráfico y hoy me enfoco en el diseño de productos digitales, el Game Design y mi recorrido como artista visual.
+- **EN:** I started my journey in graphic design, and today I focus on digital product design, game design, and my work as a visual artist.
+
+### Home: destacado de recorrido
+- **ES:** Entre otros proyectos, me desempeñé como director de arte en agencias, diseñé lanzamientos en puntos de venta para títulos como God of War y Marvel's Spider-Man en PlayStation, y luego di forma a la experiencia de juegos como Trivia Crack y CrackMe.
+- **EN:** Among other projects, I worked as an art director at agencies, designed retail launch campaigns for PlayStation titles like God of War and Marvel's Spider-Man, and later shaped the player experience for games like Trivia Crack and CrackMe.
 
 ### Trabajos: título
-- **ES:** Juegos y productos que la gente disfruta usar
-- **EN:** Games and products people love to use
+- **ES:** Proyectos destacados y casos de éxito
+- **EN:** Selected work & case studies
 
 ### Trabajos: pie
 - **ES:** Muy pronto: proyectos propios de game design y lanzamientos para PlayStation.
 - **EN:** Coming soon: personal game design projects and PlayStation launch work.
 
 ### Sobre mí: título
-- **ES:** Pienso como jugador. Diseño como equipo de producto.
-- **EN:** I think like a player. I design like a product team.
+- **ES:** De la idea al diseño, en cada proyecto.
+- **EN:** From idea to design, in every project.
 
 ### Bio corta
-- **ES:** Soy Lucas Benítez, diseñador de Buenos Aires. Empecé como director de arte en publicidad y hoy diseño juegos y productos digitales.
-- **EN:** I'm Lucas Benítez, a designer from Buenos Aires. I started as an art director in advertising and now I design games and digital products.
+- **ES:** Soy Lucas Benítez, diseñador gráfico de Buenos Aires. Empecé como director de arte en publicidad y hoy diseño juegos y productos digitales.
+- **EN:** I'm Lucas Benítez, a graphic designer from Buenos Aires. I started as an art director in advertising and today I design games and digital products.
 
 ### Bio ampliada
-- **ES:** Trabajé cinco años en etermax diseñando apps, juegos y herramientas internas junto a desarrollo y producto: investigación, wireframes, prototipos, assets para Unity y Flutter y pruebas con usuarios. Antes, en agencias, diseñé las activaciones de lanzamiento de God of War y Marvel's Spider-Man para PlayStation y campañas para marcas como Huawei, Allianz y Arcor.
-- **EN:** I spent five years at etermax designing apps, games and internal tools alongside engineering and product: research, wireframes, prototypes, assets for Unity and Flutter, and user testing. Before that, at agencies, I designed launch activations for PlayStation's God of War and Marvel's Spider-Man, and campaigns for brands like Huawei, Allianz and Arcor.
+- **ES:** En la industria de los videojuegos diseñé apps, juegos y herramientas internas junto a equipos de desarrollo y producto, abarcando investigación, wireframes, prototipos, dirección visual y pruebas con usuarios. Antes, en agencias, estuve a cargo de activaciones de lanzamiento y campañas integrales para grandes referentes de la industria del entretenimiento, la tecnología y el consumo masivo.
+- **EN:** In the video game industry, I designed apps, games, and internal tools alongside engineering and product teams—covering research, wireframes, prototypes, visual direction, and user testing. Earlier, in agencies, I led launch activations and integrated campaigns for major players across entertainment, technology, and consumer industries.
 
 ### Servicios: título
 - **ES:** En qué te puedo ayudar
@@ -63,12 +67,12 @@ Fuente de los textos de las pantallas. Todo sale del CV, del portfolio PDF y del
 - **EN:** Brands and products I've worked on
 
 ### Footer
-- **ES:** Trabajemos juntos
-- **EN:** Let's work together
+- **ES:** Transformemos una idea en tu próximo proyecto
+- **EN:** Let's turn an idea into your next project
 
 ### Contacto: título
-- **ES:** Arranquemos un proyecto juntos
-- **EN:** Let's start a project together
+- **ES:** Demos forma a tu próxima idea
+- **EN:** Let's bring your next idea to life
 
 ### Casos (nombre · servicios · gancho)
 **ES**
