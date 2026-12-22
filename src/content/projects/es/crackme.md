@@ -1,53 +1,65 @@
 ---
-title: CrackMe
-client: etermax
-services: [Identidad, UI, Flujos]
-servicesLine: Identidad, UI y flujos
-tags: [Identidad, UI, Mobile]
-categories: [producto, game-design, direccion-de-arte]
+title: "CrackMe"
+client: "etermax"
+year: 2022
+services: ["Identidad","UI","Flujos"]
+servicesLine: "Identidad, UI y flujos"
+categories: ["producto","game-design","direccion-de-arte"]
 cover: ../../../assets/projects/crackme/cover.jpg
-coverAlt: Pantallas de la app CrackMe
-headerImages: [../../../assets/projects/crackme/cabecera-pantallas.jpg]
+coverAlt: "La app jugando y grabando una pregunta, sobre el naranja de la marca, con el logo a la izquierda"
+headerImages: ["../../../assets/projects/crackme/encabezado-2.jpg"]
 highlight: true
-tone: '#e8433c'
-summary: Trivia creada por creadores para su comunidad. Terminó siendo la feature principal del rediseño de Trivia Crack.
 featured: true
+tone: "#e8433c"
+summary: "Un juego de trivia donde la pregunta es un video: te grabás, la publicás y desafiás a otros. Diseñé el logo, la estética y la experiencia."
 order: 1
+videos: [{"image":"proceso-1","src":"videos/crackme/crear-y-grabar.mp4","label":"Crear una pregunta"},{"image":"proceso-3","src":"videos/crackme/ruleta.mp4","label":"Ruleta de categorías en Modo Clásico"},{"image":"resultado-1","src":"videos/crackme/logo.mp4","label":"Ícono de la app"}]
+draft: false
 ---
 
 ## Contexto
 
-CrackMe es una app mobile para que los creadores de contenido armen desafíos de trivia sobre sus temas y los jueguen con su comunidad. Nació dentro de etermax, junto al universo de Trivia Crack.
+CrackMe es un juego de trivia con video. En lugar de leer una pregunta, la ves: alguien se graba haciéndola y el resto responde. Nació dentro de etermax, junto al universo de Trivia Crack.
+
+![Recorrido de la app: inicio, crear, ruleta, grabar y perfil](../../../assets/projects/crackme/contexto-1.jpg)
 
 ## Problema
 
-Los creadores no tenían una forma simple de convertir lo que saben en un juego para sus seguidores, y las trivias genéricas no hablaban de sus temas. **[FALTA: confirmar el problema de negocio]**
+En una trivia tradicional, el usuario solo responde. En CrackMe también crea: escribe la pregunta, se filma y la comparte. El desafío era que grabar resultara tan simple como jugar, y que el video fuera siempre el protagonista.
 
 ## Mi rol
 
-Diseñé la identidad de CrackMe (logo, paleta y sistema visual), la interfaz y los flujos de la app. Trabajé junto al equipo de desarrollo durante todo el proceso.
+Diseñé el logo, la estética, las texturas y toda la UX/UI del juego. El logo une las dos ideas del producto: un globo de diálogo para la pregunta y dos piezas que encajan para la respuesta. Trabajé junto al equipo de desarrollo durante todo el proceso.
 
-![Pantalla de inicio de CrackMe con la invitación a desafiar al mundo](../../../assets/projects/crackme/movil-inicio.jpg)
-![Buscador de preguntas por categoría](../../../assets/projects/crackme/movil-buscar.jpg)
-![Ruleta de categorías lista para girar](../../../assets/projects/crackme/movil-ruleta.jpg)
-![Ruleta de categorías después de girar](../../../assets/projects/crackme/movil-ruleta-premio.jpg)
+![Identidad: logo, trama, ícono, logo horizontal y paleta](../../../assets/projects/crackme/rol-1.jpg)
 
 ## Proceso
 
 1. Investigué el mercado de trivias sociales y analicé apps similares para encontrar oportunidades.
 2. Definí con el equipo los objetivos y requisitos, cuidando que CrackMe tuviera identidad propia.
-3. Creé la identidad gráfica: logo, paleta y piezas del sistema (marcos, temas, íconos y trofeos).
+3. Creé la identidad gráfica: logo, paleta y texturas.
 4. Pasé de wireframes a mockups en Adobe XD, con la identidad integrada en cada pantalla.
-5. Diseñé los flujos clave: crear un desafío, compartirlo y jugarlo.
+5. Diseñé los flujos clave: crear una pregunta, grabarla, compartirla y jugarla.
 6. Iteré el diseño con el feedback de usuarios y pruebas junto a desarrollo.
+
+![Crear una pregunta](../../../assets/projects/crackme/proceso-1.jpg)
+![Grabar la pregunta en video](../../../assets/projects/crackme/proceso-2.jpg)
+![Ruleta de categorías en Modo Clásico](../../../assets/projects/crackme/proceso-3.jpg)
+![Perfil del creador](../../../assets/projects/crackme/proceso-4.jpg)
 
 ## Qué se mejoró
 
-**[FALTA: dos o tres decisiones de diseño concretas]**
+**Una estética oscura, pensada para video.** El fondo negro deja adelante a quien pregunta, y el naranja y el rosa marcan dónde tocar.
 
-![Pieza de lanzamiento: Sé la estrella de Preguntados](../../../assets/projects/crackme/pieza-estrella.jpg)
-![Pieza de lanzamiento: Divertite y creá](../../../assets/projects/crackme/pieza-divertite.jpg)
+**Texturas con identidad.** Los íconos de las categorías forman una trama que le da carácter a cada pantalla sin competir con el contenido.
+
+**Crear en dos pasos.** Primero se escriben la pregunta y las respuestas; después, se graba. Cada pantalla pide una sola cosa.
+
+![Elegir categoría, grabar la pregunta y girar la ruleta](../../../assets/projects/crackme/mejoras-1.jpg)
 
 ## Resultado
 
 CrackMe se convirtió en la feature principal del rediseño de Trivia Crack. La comunidad de creadores la recibió bien.
+
+![Ícono de la app](../../../assets/projects/crackme/resultado-1.jpg)
+![Pantallas de jugar y grabar](../../../assets/projects/crackme/resultado-2.jpg)

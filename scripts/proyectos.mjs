@@ -8,6 +8,8 @@
  *
  * Cada carpeta tiene un INFO.txt y las imágenes. El nombre del archivo dice dónde va cada una:
  *   portada, encabezado-2, encabezado-3 y <sección>-<número> (contexto-1, proceso-1, proceso-2…).
+ * Videos: los MP4 van en la subcarpeta animaciones/ y en el INFO, bajo === VIDEOS ===, se dice a qué imagen
+ *   reemplazan: "proceso-1: ruleta.mp4" (opcional: "| descripción"). La imagen queda de póster.
  * Los borradores (`draft: true`) se ven con `npm run dev`, pero no se publican.
  */
 import fs from 'node:fs';
@@ -38,7 +40,7 @@ const yes = (s) => plain(s ?? '').startsWith('si');
 
 /** INFO.txt: "CAMPO: valor", "# SECCIÓN" con texto debajo y "archivo: descripción". Las líneas con // son ayuda. */
 function readInfo(file) {
-  const fields = {}; const texts = {}; const alts = {};
+  const fields = {}; const texts = {}; const alts = {}; const videos = {};
   let zone = 'datos'; let section = '';
   for (const raw of fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/)) {
     const line = raw.trim();
@@ -52,10 +54,11 @@ function readInfo(file) {
     const m = line.match(/^([^:]+):\s*(.*)$/);
     if (!m) continue;
     if (zone === 'imagenes') alts[plain(m[1]).replace(/\.\w+$/, '')] = m[2].trim();
+    else if (zone === 'videos') { const [file, label] = m[2].split('|').map((v) => v.trim()); if (file) videos[plain(m[1]).replace(/\.\w+$/, '')] = { file, label }; }
     else fields[plain(m[1])] = m[2].trim();
   }
   for (const k in texts) texts[k] = texts[k].join('\n').trim();
-  return { fields, texts, alts };
+  return { fields, texts, alts, videos };
 }
 
 async function readProject(dir) {
@@ -90,7 +93,17 @@ async function readProject(dir) {
     else { warnings.push(`${name}: no reconozco el nombre, no se usa`); continue; }
     if (empty(img.alt) && key !== 'encabezado') warnings.push(`${name}: falta decir qué muestra`);
   }
-  if (fs.readdirSync(folder).some((n) => /\.(mp4|mov|webm|gif)$/i.test(n))) warnings.push('Hay videos o GIF: no los arma el comando, se suman a mano');
+  if (fs.readdirSync(folder).some((n) => /\.(mp4|mov|webm|gif)$/i.test(n))) warnings.push('Hay videos o GIF sueltos: los MP4 van en la subcarpeta animaciones/');
+  const videos = [];
+  const inSections = Object.values(images.sections).flat();
+  for (const [id, v] of Object.entries(info.videos)) {
+    const file = path.join(folder, 'animaciones', v.file);
+    const img = inSections.find((i) => i.id === id);
+    if (!/\.mp4$/i.test(v.file)) errors.push(`VIDEOS: ${v.file} tiene que ser MP4`);
+    else if (!fs.existsSync(file)) errors.push(`VIDEOS: no encuentro animaciones/${v.file}`);
+    else if (!img) errors.push(`VIDEOS: ${v.file} reemplaza a "${id}", que no es una imagen de las secciones`);
+    else videos.push({ image: id, file, name: v.file.toLowerCase(), label: v.label || img.alt });
+  }
 
   const size = (img, min) => { if (img.w < min) warnings.push(`${img.name}: mide ${img.w} px de ancho y conviene ${min} o más; se puede ver pixelada`); };
   if (!images.portada) errors.push('Falta la imagen "portada"');
@@ -114,7 +127,7 @@ async function readProject(dir) {
     phones.forEach((i) => size(i, 750));
     if (phones.length) rows[key].push(phones);
   }
-  return { dir, slug, info, cats, images, rows, errors, warnings, order: Number(dir.match(/^\d+/)?.[0] ?? 99) };
+  return { dir, slug, info, cats, images, rows, videos, errors, warnings, order: Number(dir.match(/^\d+/)?.[0] ?? 99) };
 }
 
 /** Color del panel de los celulares: el del INFO o el dominante de la portada. */
@@ -138,18 +151,27 @@ async function writeProject(p) {
   for (const img of p.images.header) header.push(await save(img, 2880));
   const paths = new Map();
   for (const row of Object.values(p.rows).flat()) for (const img of row) paths.set(img, await save(img, row.length > 2 ? 1000 : row.length === 2 ? 1600 : 2480));
+  // Los videos se sirven tal cual desde public/videos/<slug>/
+  const vOut = path.join(ROOT, 'public/videos', p.slug);
+  fs.rmSync(vOut, { recursive: true, force: true });
+  if (p.videos.length) fs.mkdirSync(vOut, { recursive: true });
+  for (const v of p.videos) fs.copyFileSync(v.file, path.join(vOut, v.name));
 
   const f = p.info.fields; const q = JSON.stringify; const tone = await toneOf(p);
   const services = f['que hice'].split(',').map((s) => s.trim()).filter(Boolean);
   const type = Object.entries(TYPES).find(([k]) => plain(f['tipo'] ?? '').includes(k))?.[1];
-  const line = (and) => (services.length > 1 ? `${services.slice(0, -1).join(', ')} ${and} ${services.at(-1)}` : services[0]);
+  // "Identidad, UI y flujos": en minúscula salvo las siglas (UI, UX/UI)
+  const low = (s, i) => (i && /^\p{Lu}\p{Ll}/u.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
+  const line = (and) => { const l = services.map(low); return l.length > 1 ? `${l.slice(0, -1).join(', ')} ${and} ${l.at(-1)}` : l[0]; };
   for (const lang of ['es', 'en']) {
     const body = Object.entries(SECTIONS).flatMap(([key, s]) => {
       const text = p.info.texts[plain(s.txt)];
       if (empty(text)) return [];
       const steps = text.split('\n').map((l) => l.replace(/^(\d+[.)-]|[-•*])\s*/, '').trim()).filter(Boolean);
       const imgs = (p.rows[key] ?? []).map((row) => row.map((i) => `![${i.alt.replace(/[[\]]/g, '')}](${paths.get(i)})`).join('\n'));
-      return [`## ${s[lang]}`, s.list ? steps.map((l, i) => `${i + 1}. ${l}`).join('\n') : text, ...imgs];
+      // Cada renglón es un párrafo; en "Qué se mejoró" la primera oración va resaltada
+      const paras = steps.map((l) => (key === 'mejoras' ? l.replace(/^([^.]+\.)\s+/, '**$1** ') : l));
+      return [`## ${s[lang]}`, s.list ? steps.map((l, i) => `${i + 1}. ${l}`).join('\n') : paras.join('\n\n'), ...imgs];
     });
     const front = [
       `title: ${q(f['nombre'])}`, `client: ${q(f['cliente'])}`, `year: ${f['ano']}`,
@@ -157,7 +179,9 @@ async function writeProject(p) {
       ...(type ? [`label: ${q(type[lang === 'es' ? 0 : 1])}`] : []),
       `cover: ${cover}`, `coverAlt: ${q(p.images.portada.alt)}`, `headerImages: ${q(header)}`,
       `highlight: ${yes(f['destacado en trabajos'])}`, `featured: ${yes(f['mostrar en la home'])}`, `tone: ${q(tone)}`,
-      `summary: ${q(f['resumen'])}`, `order: ${p.order}`, 'draft: true',
+      `summary: ${q(f['resumen'])}`, `order: ${p.order}`,
+      ...(p.videos.length ? [`videos: ${q(p.videos.map((v) => ({ image: v.image, src: `videos/${p.slug}/${v.name}`, label: v.label })))}`] : []),
+      'draft: true',
     ];
     const note = lang === 'en' ? '\n<!-- Borrador: texto en español, falta traducir -->\n' : '';
     fs.writeFileSync(path.join(ROOT, 'src/content/projects', lang, `${p.slug}.md`), `---\n${front.join('\n')}\n---\n${note}\n${body.join('\n\n')}\n`);

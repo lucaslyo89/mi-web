@@ -10,6 +10,19 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-22 — Los tres casos cargados, con videos
+
+- **Hecho:**
+  - CrackMe, Trivia Crack en YouTube y Gloud VR armados desde sus carpetas de `materiales/8- Casos para subir/`, con los textos nuevos, la traducción al inglés y publicados (`draft: false`).
+  - Videos en los casos: se anotan en el INFO bajo `=== VIDEOS ===` (`proceso-1: ruleta.mp4`), el comando los copia a `public/videos/<slug>/` y la página los muestra en lugar de la imagen, que queda de póster. Se reproducen solo en pantalla, tienen botón de pausa con teclado y con movimiento reducido queda la imagen.
+  - El comando ahora separa cada renglón en un párrafo, resalta la primera oración de cada mejora y escribe los servicios en minúscula salvo siglas.
+  - Trivia Crack: `encabezado-3.jpg` y `rol-1.png` (descartadas por Lucas) se movieron a `_descartadas/` dentro de su carpeta.
+- **Revisado:** Firefox de escritorio y iPhone (WebKit), en los dos idiomas: sin errores, sin desborde, videos andando y pausa funcionando.
+- **Versión:** `v20-tres-casos`.
+- **Pendiente:** borrar las imágenes viejas que ya no usa ningún caso (`movil-*`, `pieza-*`, `cabecera-pantallas`, `flujo-final`, `catalogo`, `ficha`, `inicio`, `paso-*`), cuando Lucas lo confirme.
+
+---
+
 ## 2026-12-21 (13) — Trabajos en celular: solo tarjetas
 
 - **Hecho:** en pantallas de hasta 720 px se oculta el selector Grilla/Lista y siempre se ven las tarjetas; si alguien estaba en Lista y achica la ventana, vuelve a Grilla. La prueba de navegadores lo revisa en iPhone.

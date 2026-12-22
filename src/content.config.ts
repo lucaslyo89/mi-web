@@ -33,6 +33,8 @@ const projects = defineCollection({
       summary: z.string(),
       featured: z.boolean().default(false),
       order: z.number().default(99),
+      /** Videos que reemplazan a una imagen del cuerpo (la imagen queda de póster). `src` es relativo a public/. */
+      videos: z.array(z.object({ image: z.string(), src: z.string(), label: z.string() })).default([]),
       draft: z.boolean().default(false),
     }),
 });

@@ -6,6 +6,8 @@
  * - Cuerpo: título de cada sección a la izquierda y texto a la derecha.
  * - Imágenes: se escriben en el Markdown, en un mismo párrafo. La cantidad define el formato:
  *     1 imagen = a lo ancho · 2 = a la par · 3 o más = pantallas de celular sobre el color del proyecto (`tone`).
+ * - Videos (`videos` en el Markdown): reemplazan a una imagen, que queda de póster. Se reproducen solo en pantalla,
+ *   tienen botón de pausa y con movimiento reducido no se cargan: queda la imagen.
  */
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
@@ -18,6 +20,8 @@ interface Props { lang: Lang; project: Project; next?: Project; otherSlugExists:
 const { lang, project, next, otherSlugExists } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const videos = d.videos.map((v) => ({ ...v, src: base + v.src }));
 const alternates = otherSlugExists
   ? { es: projectUrl('es', project.slug), en: projectUrl('en', project.slug) }
   : undefined;
@@ -51,7 +55,7 @@ const alternates = otherSlugExists
         <div><dt>{t(lang, 'case.year')}</dt><dd>{d.year ?? <span class="missing">[FALTA: año]</span>}</dd></div>
         <div><dt>{t(lang, 'case.services')}</dt><dd>{d.servicesLine}</dd></div>
       </dl>
-      <div class="case__body">
+      <div class="case__body" data-videos={videos.length ? JSON.stringify(videos) : undefined} data-pause={t(lang, 'case.pause')} data-play={t(lang, 'case.play')}>
         <Content />
       </div>
     </div>
@@ -71,8 +75,43 @@ const alternates = otherSlugExists
 </Base>
 
 <script>
+  // Videos: la imagen queda debajo de póster (con sus tamaños adaptables) y el video aparece al reproducirse.
+  const body = document.querySelector<HTMLElement>('.case__body');
+  const videos: { image: string; src: string; label: string }[] = JSON.parse(body?.dataset.videos ?? '[]');
+  if (body && videos.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const seen = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+      const v = target as HTMLVideoElement;
+      if (isIntersecting && !v.dataset.paused) v.play().catch(() => {});
+      else v.pause();
+    }), { threshold: 0.3 });
+    body.querySelectorAll<HTMLImageElement>(':scope > p > img').forEach((img) => {
+      const src = decodeURIComponent(img.getAttribute('src') ?? '');
+      const data = videos.find((v) => src.includes(`/${v.image}.`));
+      if (!data) return;
+      const wrap = document.createElement('span');
+      wrap.className = 'case-video';
+      const video = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'none', src: data.src, poster: img.currentSrc || img.src });
+      video.width = Number(img.getAttribute('width')) || img.naturalWidth; video.height = Number(img.getAttribute('height')) || img.naturalHeight;
+      video.setAttribute('aria-label', data.label);
+      const toggle = Object.assign(document.createElement('button'), { type: 'button', className: 'case-video__toggle' });
+      const sync = () => { toggle.setAttribute('aria-label', video.paused ? body.dataset.play! : body.dataset.pause!); toggle.dataset.state = video.paused ? 'paused' : 'playing'; };
+      video.addEventListener('playing', () => wrap.classList.add('is-started'));
+      video.addEventListener('play', sync);
+      video.addEventListener('pause', sync);
+      toggle.addEventListener('click', () => {
+        if (video.paused) { delete video.dataset.paused; video.play().catch(() => {}); }
+        else { video.dataset.paused = '1'; video.pause(); }
+      });
+      img.alt = '';
+      img.replaceWith(wrap);
+      wrap.append(img, video, toggle);
+      sync();
+      seen.observe(video);
+    });
+  }
+
   // La tira de pantallas se desliza de costado en el celular: con foco, también se recorre con el teclado.
-  document.querySelectorAll<HTMLElement>('.case__body > p:has(> img:nth-child(3))').forEach((strip) => {
+  document.querySelectorAll<HTMLElement>('.case__body > p:has(> :is(img, .case-video):nth-child(3))').forEach((strip) => {
     const sync = () => (strip.scrollWidth > strip.clientWidth ? strip.setAttribute('tabindex', '0') : strip.removeAttribute('tabindex'));
     new ResizeObserver(sync).observe(strip);
   });
@@ -135,16 +174,34 @@ const alternates = otherSlugExists
   .case__body > :global(ol > li)::before { content: counter(paso); font-family: var(--font-num); font-size: 15px; color: var(--accent-text); }
 
   /* Imágenes */
-  .case__body > :global(p:has(> img)) { grid-column: 2 / 4; max-width: none; margin-block: var(--space-16); }
-  .case__body > :global(p:has(> img) + p:has(> img)) { margin-top: calc(var(--space-8) - var(--space-16)); }
+  .case__body > :global(p:has(> :is(img, .case-video))) { grid-column: 2 / 4; max-width: none; margin-block: var(--space-16); }
+  .case__body > :global(p:has(> :is(img, .case-video)) + p:has(> :is(img, .case-video))) { margin-top: calc(var(--space-8) - var(--space-16)); }
   .case__body :global(img) { display: block; width: 100%; height: auto; border-radius: var(--radius-md); outline: 1px solid rgba(0, 26, 51, 0.08); outline-offset: -1px; }
-  .case__body > :global(p:has(> img:nth-child(2))) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); align-items: start; }
-  .case__body > :global(p:has(> img:nth-child(3))) {
+  .case__body > :global(p:has(> :is(img, .case-video):nth-child(2))) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); align-items: start; }
+  .case__body > :global(p:has(> :is(img, .case-video):nth-child(3))) {
     grid-column: 1 / -1; display: flex; justify-content: safe center; align-items: center; gap: clamp(20px, 2.6vw, 44px);
     padding: var(--space-24) var(--container-pad); background: var(--tone); overflow-x: auto; overscroll-behavior-x: contain;
   }
-  .case__body > :global(p:has(> img:nth-child(3)) > img) { flex: 0 1 250px; min-width: 170px; border-radius: var(--radius-lg); }
-  .case__body > :global(p:has(> img:nth-child(3)) > img:nth-child(even)) { translate: 0 var(--space-8); }
+  .case__body > :global(p:has(> :is(img, .case-video):nth-child(3)) > :is(img, .case-video)) { flex: 0 1 250px; min-width: 170px; border-radius: var(--radius-lg); }
+  .case__body > :global(p:has(> :is(img, .case-video):nth-child(3)) > :nth-child(even)) { translate: 0 var(--space-8); }
+
+  /* Videos: el póster define el tamaño; el video lo cubre al arrancar */
+  .case__body :global(.case-video) { position: relative; display: block; overflow: hidden; border-radius: var(--radius-md); }
+  .case__body > :global(p:has(> :is(img, .case-video):nth-child(3)) > .case-video) { border-radius: var(--radius-lg); }
+  .case__body :global(.case-video video) {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit;
+    opacity: 0; transition: opacity var(--duration-fast) var(--ease-out);
+  }
+  .case__body :global(.case-video.is-started video) { opacity: 1; }
+  .case__body :global(.case-video__toggle) {
+    position: absolute; right: var(--space-3); bottom: var(--space-3); display: grid; place-items: center;
+    width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+    background: rgba(0, 26, 51, 0.62); color: #fff; opacity: 0.75; transition: opacity var(--duration-fast) var(--ease-out);
+  }
+  .case__body :global(.case-video__toggle:hover), .case__body :global(.case-video__toggle:focus-visible) { opacity: 1; }
+  .case__body :global(.case-video__toggle:focus-visible) { outline: 2px solid #fff; outline-offset: 2px; }
+  .case__body :global(.case-video__toggle)::before { content: ''; width: 12px; height: 14px; box-sizing: border-box; border-inline: 4px solid currentColor; }
+  .case__body :global(.case-video__toggle[data-state='paused'])::before { border: 0; background: currentColor; clip-path: polygon(10% 0, 100% 50%, 10% 100%); }
 
   /* ---------- Siguiente proyecto: el mismo corte del encabezado ---------- */
   .case-next { --next-h: 380px; position: relative; display: flex; align-items: center; height: var(--next-h); overflow: hidden; isolation: isolate; background: var(--surface); }
@@ -167,16 +224,16 @@ const alternates = otherSlugExists
 
     .case__meta { gap: var(--space-6) var(--space-12); }
     .case__body { padding-block: var(--space-16); grid-template-columns: var(--container-pad) minmax(0, 1fr) var(--container-pad); }
-    .case__body > :global(*), .case__body > :global(h2), .case__body > :global(p:has(> img)) { grid-column: 2; }
+    .case__body > :global(*), .case__body > :global(h2), .case__body > :global(p:has(> :is(img, .case-video))) { grid-column: 2; }
     .case__body > :global(h2) { margin: 0 0 var(--space-3); }
     .case__body > :global(:not(h2) + h2) { margin-top: var(--space-8); }
     .case__body > :global(:not(h2) + h2 + *) { margin-top: 0; }
-    .case__body > :global(p:has(> img)) { margin-block: var(--space-8) var(--space-12); }
-    .case__body > :global(p:has(> img:nth-child(2))) { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
-    .case__body > :global(p:has(> img) + p:has(> img)) { margin-top: calc(var(--space-4) - var(--space-12)); }
+    .case__body > :global(p:has(> :is(img, .case-video))) { margin-block: var(--space-8) var(--space-12); }
+    .case__body > :global(p:has(> :is(img, .case-video):nth-child(2))) { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+    .case__body > :global(p:has(> :is(img, .case-video)) + p:has(> :is(img, .case-video))) { margin-top: calc(var(--space-4) - var(--space-12)); }
     /* Las pantallas se deslizan de costado */
-    .case__body > :global(p:has(> img:nth-child(3))) { grid-column: 1 / -1; justify-content: flex-start; padding-block: var(--space-12) var(--space-16); gap: var(--space-4); scroll-snap-type: x proximity; }
-    .case__body > :global(p:has(> img:nth-child(3)) > img) { flex: 0 0 58vw; max-width: 250px; scroll-snap-align: center; }
+    .case__body > :global(p:has(> :is(img, .case-video):nth-child(3))) { grid-column: 1 / -1; justify-content: flex-start; padding-block: var(--space-12) var(--space-16); gap: var(--space-4); scroll-snap-type: x proximity; }
+    .case__body > :global(p:has(> :is(img, .case-video):nth-child(3)) > :is(img, .case-video)) { flex: 0 0 58vw; max-width: 250px; scroll-snap-align: center; }
 
     .case-next { height: auto; display: block; padding-bottom: var(--space-12); }
     .case-next__media { position: relative; inset: auto; display: block; height: 62vw; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14vw), 0 100%); }
