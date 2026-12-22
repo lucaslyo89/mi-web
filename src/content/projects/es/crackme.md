@@ -13,7 +13,7 @@ featured: true
 tone: "#e8433c"
 summary: "Un juego de trivia donde la pregunta es un video: te grabás, la publicás y desafiás a otros. Diseñé el logo, la estética y la experiencia."
 order: 1
-videos: [{"image":"proceso-1","src":"videos/crackme/crear-y-grabar.mp4","label":"Crear una pregunta"},{"image":"proceso-3","src":"videos/crackme/ruleta.mp4","label":"Ruleta de categorías en Modo Clásico"},{"image":"resultado-1","src":"videos/crackme/logo.mp4","label":"Ícono de la app"}]
+videos: [{"image":"proceso-3","src":"videos/crackme/crear-y-grabar.mp4","label":"Crear una pregunta y grabarla"},{"image":"proceso-4","src":"videos/crackme/ruleta.mp4","label":"Ruleta de categorías en Modo Clásico"},{"image":"resultado-1","src":"videos/crackme/logo.mp4","label":"Ícono de la app"}]
 draft: false
 ---
 
@@ -42,10 +42,10 @@ Diseñé el logo, la estética, las texturas y toda la UX/UI del juego. El logo 
 5. Diseñé los flujos clave: crear una pregunta, grabarla, compartirla y jugarla.
 6. Iteré el diseño con el feedback de usuarios y pruebas junto a desarrollo.
 
-![Crear una pregunta](../../../assets/projects/crackme/proceso-1.jpg)
-![Grabar la pregunta en video](../../../assets/projects/crackme/proceso-2.jpg)
-![Ruleta de categorías en Modo Clásico](../../../assets/projects/crackme/proceso-3.jpg)
-![Perfil del creador](../../../assets/projects/crackme/proceso-4.jpg)
+![Inicio: desafiá al mundo con tus trivia-videos](../../../assets/projects/crackme/proceso-1.jpg)
+![Buscador de preguntas por categoría](../../../assets/projects/crackme/proceso-2.jpg)
+![Crear una pregunta y grabarla](../../../assets/projects/crackme/proceso-3.jpg)
+![Ruleta de categorías en Modo Clásico](../../../assets/projects/crackme/proceso-4.jpg)
 
 ## Qué se mejoró
 
@@ -62,4 +62,4 @@ Diseñé el logo, la estética, las texturas y toda la UX/UI del juego. El logo 
 CrackMe se convirtió en la feature principal del rediseño de Trivia Crack. La comunidad de creadores la recibió bien.
 
 ![Ícono de la app](../../../assets/projects/crackme/resultado-1.jpg)
-![Pantallas de jugar y grabar](../../../assets/projects/crackme/resultado-2.jpg)
+![Piezas de lanzamiento: "Sé la estrella de Preguntados" y "Divertite y creá"](../../../assets/projects/crackme/resultado-2.jpg)

@@ -10,6 +10,14 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-22 (2) — CrackMe con pantallas menos repetidas
+
+- **Hecho:** en Proceso, las pantallas de grabar y perfil (ya aparecían en Contexto, Qué se mejoró y el encabezado) se cambiaron por Inicio y Buscador; quedan las animaciones de crear y de la ruleta. En Resultado, las pantallas de jugar y grabar (repetían la portada) se cambiaron por las dos piezas de lanzamiento, a su tamaño original sobre el degradé de la marca.
+- **Material:** Inicio, Buscador y las piezas salen de la versión anterior del caso (el Buscador original mide 375 px de ancho y se amplió al doble). Las imágenes descartadas quedan en `01-crackme/_descartadas/`.
+- **Pendiente:** Buscador y piezas de lanzamiento en mejor resolución, si están.
+
+---
+
 ## 2026-12-22 — Los tres casos cargados, con videos
 
 - **Hecho:**

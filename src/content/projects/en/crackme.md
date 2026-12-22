@@ -13,7 +13,7 @@ featured: true
 tone: "#e8433c"
 summary: "A trivia game where every question is a video: record yourself, post it and challenge others. I designed the logo, the look and the experience."
 order: 1
-videos: [{"image":"proceso-1","src":"videos/crackme/crear-y-grabar.mp4","label":"Creating a question"},{"image":"proceso-3","src":"videos/crackme/ruleta.mp4","label":"Category wheel in Classic Mode"},{"image":"resultado-1","src":"videos/crackme/logo.mp4","label":"App icon"}]
+videos: [{"image":"proceso-3","src":"videos/crackme/crear-y-grabar.mp4","label":"Creating a question and recording it"},{"image":"proceso-4","src":"videos/crackme/ruleta.mp4","label":"Category wheel in Classic Mode"},{"image":"resultado-1","src":"videos/crackme/logo.mp4","label":"App icon"}]
 draft: false
 ---
 
@@ -42,10 +42,10 @@ I designed the logo, the look, the textures and all of the game's UX/UI. The log
 5. I designed the key flows: creating a question, recording it, sharing it and playing it.
 6. I iterated on the design with user feedback and testing alongside development.
 
-![Creating a question](../../../assets/projects/crackme/proceso-1.jpg)
-![Recording the question on video](../../../assets/projects/crackme/proceso-2.jpg)
-![Category wheel in Classic Mode](../../../assets/projects/crackme/proceso-3.jpg)
-![Creator profile](../../../assets/projects/crackme/proceso-4.jpg)
+![Home: challenge the world with your trivia videos](../../../assets/projects/crackme/proceso-1.jpg)
+![Question search by category](../../../assets/projects/crackme/proceso-2.jpg)
+![Creating a question and recording it](../../../assets/projects/crackme/proceso-3.jpg)
+![Category wheel in Classic Mode](../../../assets/projects/crackme/proceso-4.jpg)
 
 ## What improved
 
@@ -62,4 +62,4 @@ I designed the logo, the look, the textures and all of the game's UX/UI. The log
 CrackMe became the main feature of the Trivia Crack redesign. The creator community received it well.
 
 ![App icon](../../../assets/projects/crackme/resultado-1.jpg)
-![Play and record screens](../../../assets/projects/crackme/resultado-2.jpg)
+![Launch pieces, in Spanish: "Be the star of Trivia Crack" and "Have fun and create"](../../../assets/projects/crackme/resultado-2.jpg)
