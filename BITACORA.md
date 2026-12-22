@@ -10,6 +10,18 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-22 (4) — Visor con zoom, flecha fija, encabezado de Gloud y puntos de la Home
+
+- **Hecho:**
+  - Visor nuevo (`src/components/Viewer.astro` + `src/scripts/viewer.ts`): zoom con botones, rueda, doble clic o doble toque y pellizco; con zoom se arrastra la imagen. Pantalla completa real donde el navegador lo permite (en iPhone no existe para imágenes: el botón no aparece). Miniaturas abajo, flechas junto a la descripción, teclado (flechas, + − 0, F, Esc) y se adelantan la imagen anterior y la siguiente.
+  - "Siguiente proyecto": la flecha va siempre en el mismo lugar, sobre el corte en diagonal (en celular, a la derecha de "Siguiente proyecto"), sin depender del largo del título.
+  - Gloud VR: el encabezado arranca con el visor, sigue con la gráfica del jugador y suma el montaje del Planetario. El visor pasa a ser la portada.
+  - Home: la lista de disciplinas ya no deja puntos sueltos al final o al principio de una línea.
+- **Decisiones:** las flechas del visor no van sobre la imagen. En la prueba con iPhone no se dibujaban encima, y además así no tapan nada.
+- **Versión:** `v22-visor-zoom`.
+
+---
+
 ## 2026-12-22 (3) — Visor de imágenes, flecha en Siguiente proyecto y miniaturas
 
 - **Hecho:**

@@ -123,10 +123,15 @@ const featured = projects.filter((p) => p.data.featured);
   .hero__line-mask { display: block; overflow: hidden; padding-block: 0.08em; margin-block: -0.08em; }
   .hero__word { display: block; width: fit-content; }
   .hero__word--outline { color: transparent; -webkit-text-stroke: 1.2px var(--text); }
-  /* Disciplinas: separadas por un punto naranja; en dos líneas para no pisar el isotipo */
-  .hero__skills { max-width: 30rem; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
-  .hero__skills li { display: inline-flex; align-items: center; gap: var(--space-4); }
-  .hero__skills li:not(:last-child)::after { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--action); }
+  /* Disciplinas: separadas por un punto naranja; en dos líneas para no pisar el isotipo.
+     El punto va antes de cada ítem y la lista se corre a la izquierda con un recorte: el punto que cae al
+     principio de una línea queda afuera, así nunca hay un punto suelto al final ni al principio. */
+  .hero__skills {
+    --sep: var(--space-8);
+    max-width: calc(30rem + var(--sep)); display: flex; flex-wrap: wrap; gap: var(--space-2) 0; margin: 0 0 0 calc(-1 * var(--sep)); padding: 0;
+    clip-path: inset(-8px -8px -8px var(--sep)); list-style: none; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+  .hero__skills li { position: relative; padding-left: var(--sep); }
+  .hero__skills li::before { content: ''; position: absolute; left: calc(var(--sep) / 2 - 2px); top: 50%; translate: 0 -50%; width: 4px; height: 4px; border-radius: 50%; background: var(--action); }
   .hero__lead { max-width: 30rem; color: var(--text-muted); margin-top: var(--space-2); }
   .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-2); }
 
@@ -180,8 +185,7 @@ const featured = projects.filter((p) => p.data.featured);
     .hero__eyebrow { font-size: 12px; letter-spacing: 0.12em; }
     .hero__eyebrow .rule { width: 24px; }
     .hero__loc { display: none; }
-    .hero__skills { font-size: 13px; gap: var(--space-1) var(--space-3); }
-    .hero__skills li { gap: var(--space-3); }
+    .hero__skills { --sep: var(--space-6); font-size: 13px; row-gap: var(--space-1); }
     .hero__actions { width: 100%; }
     .hero__actions :global(.btn) { flex: 1 1 auto; }
     .hero__lead { font-size: 17px; line-height: 25px; margin-top: 0; }

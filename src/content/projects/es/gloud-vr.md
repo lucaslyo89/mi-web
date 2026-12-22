@@ -8,8 +8,8 @@ categories: ["producto","direccion-de-arte"]
 label: "Propuesta"
 cover: ../../../assets/projects/gloud-vr/cover.jpg
 card: ../../../assets/projects/gloud-vr/card.jpg
-coverAlt: "Gráfica de campaña: un jugador con el visor maneja un auto en el aire, sobre fondo violeta y celeste"
-headerImages: ["../../../assets/projects/gloud-vr/encabezado-2.jpg"]
+coverAlt: "El visor Gloud VR sobre el fondo de la marca"
+headerImages: ["../../../assets/projects/gloud-vr/encabezado-2.jpg","../../../assets/projects/gloud-vr/encabezado-3.jpg"]
 highlight: false
 featured: true
 tone: "#3a1a78"
