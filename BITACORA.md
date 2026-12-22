@@ -10,6 +10,16 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-22 (3) — Visor de imágenes, flecha en Siguiente proyecto y miniaturas
+
+- **Hecho:**
+  - Visor: toda imagen o video del caso se amplía a pantalla completa (clic, toque o Enter). Se pasa con flechas, teclado o deslizando, muestra la descripción y la posición (3 / 15) y se cierra con Esc, la X o tocando afuera. En el celular se puede pellizcar para acercar. Los videos tienen su propio botón de ampliar junto al de pausa.
+  - "Siguiente proyecto" suma un círculo naranja con flecha que se corre al pasar el mouse.
+  - Miniatura propia (`card`, en la carpeta `tarjeta.jpg`) para Trabajos y la Home: Trivia Crack con los celulares al centro y Gloud VR con el visor. El encabezado del caso sigue con la portada.
+- **Versión:** `v21-visor`.
+
+---
+
 ## 2026-12-22 (2) — CrackMe con pantallas menos repetidas
 
 - **Hecho:** en Proceso, las pantallas de grabar y perfil (ya aparecían en Contexto, Qué se mejoró y el encabezado) se cambiaron por Inicio y Buscador; quedan las animaciones de crear y de la ruleta. En Resultado, las pantallas de jugar y grabar (repetían la portada) se cambiaron por las dos piezas de lanzamiento, a su tamaño original sobre el degradé de la marca.

@@ -38,7 +38,7 @@ const { lang, projects, detailed = false } = Astro.props;
             ? <span class="row__year">{p.data.year ?? <span class="missing">[FALTA: año]</span>}</span>
             : <span class="row__arrow" aria-hidden="true">→</span>}
           <span class="row__thumb" aria-hidden="true">
-            <Image src={p.data.cover} alt="" widths={[480, 800]} sizes="100vw" />
+            <Image src={p.data.card ?? p.data.cover} alt="" widths={[480, 800]} sizes="100vw" />
           </span>
         </a>
       </li>
@@ -49,7 +49,7 @@ const { lang, projects, detailed = false } = Astro.props;
     <div class="hover-media__track">
       {projects.map((p) => (
         <div class="hover-media__slide">
-          <Image src={p.data.cover} alt="" widths={[420, 840]} sizes="420px" loading="lazy" />
+          <Image src={p.data.card ?? p.data.cover} alt="" widths={[420, 840]} sizes="420px" loading="lazy" />
         </div>
       ))}
     </div>

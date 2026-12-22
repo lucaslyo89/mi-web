@@ -6,6 +6,8 @@
  * - Cuerpo: título de cada sección a la izquierda y texto a la derecha.
  * - Imágenes: se escriben en el Markdown, en un mismo párrafo. La cantidad define el formato:
  *     1 imagen = a lo ancho · 2 = a la par · 3 o más = pantallas de celular sobre el color del proyecto (`tone`).
+ * - Visor: cada imagen o video del cuerpo se amplía a pantalla completa (clic, Enter o toque). Flechas, teclado y
+ *   deslizar para pasar; en el celular también se puede pellizcar para acercar.
  * - Videos (`videos` en el Markdown): reemplazan a una imagen, que queda de póster. Se reproducen solo en pantalla,
  *   tienen botón de pausa y con movimiento reducido no se cargan: queda la imagen.
  */
@@ -68,10 +70,25 @@ const alternates = otherSlugExists
       </span>
       <span class="container case-next__text">
         <span class="case-next__label">{t(lang, 'case.next')}</span>
-        <span class="display-l case-next__title">{next.data.title}</span>
+        <span class="case-next__row">
+          <span class="display-l case-next__title">{next.data.title}</span>
+          <span class="case-next__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </span>
       </span>
     </a>
   )}
+  <dialog class="viewer" aria-label={t(lang, 'case.viewer')} data-lenis-prevent data-zoom-label={t(lang, 'case.zoom')}>
+    <button class="viewer__btn viewer__close" type="button" aria-label={t(lang, 'case.close')}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button>
+    <figure class="viewer__figure">
+      <div class="viewer__media"></div>
+      <figcaption class="viewer__caption"></figcaption>
+    </figure>
+    <div class="viewer__bar">
+      <button class="viewer__btn viewer__prev" type="button" aria-label={t(lang, 'case.prevImage')}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M19 12H5m6-6l-6 6 6 6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="viewer__count" aria-live="polite"></p>
+      <button class="viewer__btn viewer__next" type="button" aria-label={t(lang, 'case.nextImage')}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </dialog>
 </Base>
 
 <script>
@@ -107,6 +124,85 @@ const alternates = otherSlugExists
       wrap.append(img, video, toggle);
       sync();
       seen.observe(video);
+    });
+  }
+
+  // Visor: imágenes y videos del cuerpo, en orden, a pantalla completa
+  const viewer = document.querySelector<HTMLDialogElement>('.viewer');
+  if (body && viewer) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const media = viewer.querySelector<HTMLElement>('.viewer__media')!;
+    const caption = viewer.querySelector<HTMLElement>('.viewer__caption')!;
+    const count = viewer.querySelector<HTMLElement>('.viewer__count')!;
+    // La versión más grande del srcset
+    const largest = (img: HTMLImageElement) => {
+      const set = (img.getAttribute('srcset') ?? '').split(',').map((c) => c.trim().split(/\s+/)).filter((c) => c[0]);
+      set.sort((a, b) => parseInt(b[1] ?? '0') - parseInt(a[1] ?? '0'));
+      return set[0]?.[0] ?? img.currentSrc ?? img.src;
+    };
+    const items = [...body.querySelectorAll<HTMLElement>(':scope > p > img, :scope > p > .case-video')].map((el) => {
+      const img = (el.matches('img') ? el : el.querySelector('img')) as HTMLImageElement;
+      const video = el.querySelector('video');
+      const alt = video?.getAttribute('aria-label') ?? img.alt;
+      el.dataset.zoom = '';
+      const label = `${viewer.dataset.zoomLabel}: ${alt}`;
+      if (video) {
+        // El video ya tiene su botón de pausa: para ampliarlo con teclado va un botón propio al lado
+        const zoom = Object.assign(document.createElement('button'), { type: 'button', className: 'case-video__toggle case-video__zoom' });
+        zoom.setAttribute('aria-label', label);
+        el.append(zoom);
+      } else {
+        el.tabIndex = 0;
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', label);
+      }
+      return { el, img, video, alt };
+    });
+    let current = 0;
+    const show = (i: number) => {
+      current = (i + items.length) % items.length;
+      const it = items[current];
+      media.replaceChildren();
+      if (it.video) {
+        const v = Object.assign(document.createElement('video'), { src: it.video.src, muted: true, loop: true, playsInline: true, controls: true, autoplay: !reduce, poster: largest(it.img) });
+        v.setAttribute('aria-label', it.alt);
+        media.append(v);
+      } else media.append(Object.assign(document.createElement('img'), { src: largest(it.img), alt: it.alt }));
+      caption.textContent = it.alt;
+      count.textContent = `${current + 1} / ${items.length}`;
+    };
+    const open = (i: number) => {
+      show(i);
+      viewer.showModal();
+      document.documentElement.classList.add('viewer-open');
+      window.dispatchEvent(new Event('lb:scroll-lock'));
+    };
+    viewer.addEventListener('close', () => {
+      media.replaceChildren();
+      document.documentElement.classList.remove('viewer-open');
+      window.dispatchEvent(new Event('lb:scroll-unlock'));
+    });
+    items.forEach((it, i) => {
+      it.el.addEventListener('click', (e) => { const b = (e.target as Element).closest('.case-video__toggle'); if (!b || b.matches('.case-video__zoom')) open(i); });
+      it.el.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === it.el) { e.preventDefault(); open(i); } });
+    });
+    viewer.querySelector('.viewer__close')!.addEventListener('click', () => viewer.close());
+    viewer.querySelector('.viewer__prev')!.addEventListener('click', () => show(current - 1));
+    viewer.querySelector('.viewer__next')!.addEventListener('click', () => show(current + 1));
+    viewer.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+    // Tocar fuera de la imagen cierra
+    viewer.addEventListener('click', (e) => { const t = e.target as Element; if (t === viewer || t.matches('.viewer__media, .viewer__figure')) viewer.close(); });
+    // Deslizar para pasar (no mientras se está pellizcando o con zoom)
+    let start: { x: number; y: number } | null = null;
+    viewer.addEventListener('touchstart', (e) => { start = e.touches.length === 1 && (visualViewport?.scale ?? 1) < 1.05 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+    viewer.addEventListener('touchend', (e) => {
+      if (!start) return;
+      const dx = e.changedTouches[0].clientX - start.x, dy = e.changedTouches[0].clientY - start.y;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1));
+      start = null;
     });
   }
 
@@ -201,7 +297,45 @@ const alternates = otherSlugExists
   .case__body :global(.case-video__toggle:hover), .case__body :global(.case-video__toggle:focus-visible) { opacity: 1; }
   .case__body :global(.case-video__toggle:focus-visible) { outline: 2px solid #fff; outline-offset: 2px; }
   .case__body :global(.case-video__toggle)::before { content: ''; width: 12px; height: 14px; box-sizing: border-box; border-inline: 4px solid currentColor; }
+  .case__body :global(.case-video__zoom) { right: calc(var(--space-3) + 52px); }
+  .case__body :global(.case-video__zoom)::before { width: 16px; height: 16px; border: 0; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M1.5 6V1.5H6M10 1.5h4.5V6M14.5 10v4.5H10M6 14.5H1.5V10'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M1.5 6V1.5H6M10 1.5h4.5V6M14.5 10v4.5H10M6 14.5H1.5V10'/%3E%3C/svg%3E") center / contain no-repeat; }
   .case__body :global(.case-video__toggle[data-state='paused'])::before { border: 0; background: currentColor; clip-path: polygon(10% 0, 100% 50%, 10% 100%); }
+
+  /* ---------- Visor ---------- */
+  .case__body :global([data-zoom]) { cursor: zoom-in; }
+  .case__body :global([data-zoom]:focus-visible) { outline: 2px solid var(--accent-text); outline-offset: 4px; }
+  :global(.viewer-open) { overflow: hidden; }
+  .viewer {
+    position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+    background: #00121f; color: #fff; overscroll-behavior: contain;
+  }
+  .viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  .viewer::backdrop { background: transparent; }
+  .viewer__figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--space-3); min-height: 0; margin: 0; padding: 72px var(--space-12) var(--space-3); }
+  .viewer__media { display: grid; place-items: center; min-height: 0; }
+  .viewer__media :global(img), .viewer__media :global(video) {
+    display: block; max-width: 100%; max-height: calc(100dvh - 200px); width: auto; height: auto; object-fit: contain; border-radius: var(--radius-md);
+  }
+  .viewer__caption { max-width: 60ch; margin: 0 auto; text-align: center; color: #cdd5dd; font-size: 16px; line-height: 24px; }
+  .viewer__bar { display: flex; justify-content: center; align-items: center; gap: var(--space-6); padding: 0 var(--space-6) var(--space-6); }
+  .viewer__count { min-width: 4.5em; margin: 0; text-align: center; font-family: var(--font-num); font-size: 15px; color: #cdd5dd; }
+  .viewer__btn {
+    display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border-radius: 50%; cursor: pointer;
+    background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+  }
+  .viewer__btn:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.6); }
+  .viewer__btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .viewer__close { position: absolute; top: var(--space-4); right: var(--space-4); z-index: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .viewer[open] { animation: viewer-in var(--duration-base) var(--ease-out); }
+    @keyframes viewer-in { from { opacity: 0; } }
+  }
+  @media (max-width: 900px) {
+    .viewer__figure { padding: 64px var(--space-3) var(--space-3); }
+    .viewer__media :global(img), .viewer__media :global(video) { max-height: calc(100dvh - 190px); border-radius: var(--radius-sm, 6px); }
+    .viewer__caption { font-size: 15px; line-height: 22px; padding-inline: var(--space-3); }
+  }
 
   /* ---------- Siguiente proyecto: el mismo corte del encabezado ---------- */
   .case-next { --next-h: 380px; position: relative; display: flex; align-items: center; height: var(--next-h); overflow: hidden; isolation: isolate; background: var(--surface); }
@@ -210,6 +344,16 @@ const alternates = otherSlugExists
   .case-next__text { display: grid; gap: var(--space-2); }
   .case-next__label { color: var(--text-muted); font-size: 18px; }
   .case-next__title { max-width: 9em; }
+  .case-next__row { display: flex; align-items: center; gap: var(--space-6); }
+  /* Flecha: deja claro que el bloque lleva al proyecto siguiente */
+  .case-next__arrow {
+    flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%;
+    background: var(--action-fill); color: var(--on-action);
+    transition: transform var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+  }
+  .case-next:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -4px; }
+  @media (hover: hover) { .case-next:hover .case-next__arrow { background: var(--action-hover); transform: translateX(6px); } }
+  @media (max-width: 900px) { .case-next__arrow { width: 52px; height: 52px; } }
   @media (hover: hover) { .case-next:hover .case-next__media :global(img) { transform: scale(1.04); } }
 
   @media (max-width: 1240px) { .case-hero__summary { max-width: 20rem; } }

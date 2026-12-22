@@ -24,6 +24,8 @@ const projects = defineCollection({
       label: z.string().optional(),
       cover: image(),
       coverAlt: z.string(),
+      /** Miniatura de Trabajos y la Home, si la portada no funciona chica. Sin ella se usa la portada. */
+      card: image().optional(),
       /** Imágenes que se alternan con la portada en el encabezado del caso. */
       headerImages: z.array(image()).default([]),
       /** Destacado en la grilla de Trabajos: ocupa el ancho completo. */

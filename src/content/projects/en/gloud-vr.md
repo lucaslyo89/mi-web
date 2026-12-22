@@ -7,6 +7,7 @@ servicesLine: "Identity, UX/UI and campaign"
 categories: ["producto","direccion-de-arte"]
 label: "Proposal"
 cover: ../../../assets/projects/gloud-vr/cover.jpg
+card: ../../../assets/projects/gloud-vr/card.jpg
 coverAlt: "Campaign artwork: a player wearing the headset drives a car through the air, over a violet and light blue background"
 headerImages: ["../../../assets/projects/gloud-vr/encabezado-2.jpg"]
 highlight: false

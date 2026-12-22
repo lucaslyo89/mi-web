@@ -8,6 +8,7 @@
  *
  * Cada carpeta tiene un INFO.txt y las imágenes. El nombre del archivo dice dónde va cada una:
  *   portada, encabezado-2, encabezado-3 y <sección>-<número> (contexto-1, proceso-1, proceso-2…).
+ *   Opcional: tarjeta, la miniatura de Trabajos y la Home cuando la portada no funciona recortada chica.
  * Videos: los MP4 van en la subcarpeta animaciones/ y en el INFO, bajo === VIDEOS ===, se dice a qué imagen
  *   reemplazan: "proceso-1: ruleta.mp4" (opcional: "| descripción"). La imagen queda de póster.
  * Los borradores (`draft: true`) se ven con `npm run dev`, pero no se publican.
@@ -80,7 +81,7 @@ async function readProject(dir) {
   }
 
   // Imágenes: el nombre dice el lugar; el tamaño y la forma, el formato.
-  const images = { portada: null, header: [], sections: {} };
+  const images = { portada: null, card: null, header: [], sections: {} };
   const files = fs.readdirSync(folder).filter((n) => /\.(jpe?g|png|webp|tiff?)$/i.test(n)).sort((a, b) => a.localeCompare(b, 'es', { numeric: true }));
   for (const name of files) {
     const id = plain(name.replace(/\.\w+$/, ''));
@@ -88,6 +89,7 @@ async function readProject(dir) {
     const img = { id, name, file: path.join(folder, name), w: meta.width, h: meta.height, alt: info.alts[id] ?? '' };
     const [, key] = id.match(/^([a-z]+)-\d+$/) ?? [];
     if (id === 'portada') images.portada = img;
+    else if (id === 'tarjeta') { images.card = img; continue; }
     else if (key === 'encabezado') images.header.push(img);
     else if (SECTIONS[key]) (images.sections[key] ??= []).push(img);
     else { warnings.push(`${name}: no reconozco el nombre, no se usa`); continue; }
@@ -147,6 +149,7 @@ async function writeProject(p) {
     return `../../../assets/projects/${p.slug}/${as}.jpg`;
   };
   const cover = await save(p.images.portada, 2880, 'cover');
+  const card = p.images.card ? await save(p.images.card, 2560, 'card') : null;
   const header = [];
   for (const img of p.images.header) header.push(await save(img, 2880));
   const paths = new Map();
@@ -177,7 +180,7 @@ async function writeProject(p) {
       `title: ${q(f['nombre'])}`, `client: ${q(f['cliente'])}`, `year: ${f['ano']}`,
       `services: ${q(services)}`, `servicesLine: ${q(line(lang === 'es' ? 'y' : 'and'))}`, `categories: ${q(p.cats)}`,
       ...(type ? [`label: ${q(type[lang === 'es' ? 0 : 1])}`] : []),
-      `cover: ${cover}`, `coverAlt: ${q(p.images.portada.alt)}`, `headerImages: ${q(header)}`,
+      `cover: ${cover}`, ...(card ? [`card: ${card}`] : []), `coverAlt: ${q(p.images.portada.alt)}`, `headerImages: ${q(header)}`,
       `highlight: ${yes(f['destacado en trabajos'])}`, `featured: ${yes(f['mostrar en la home'])}`, `tone: ${q(tone)}`,
       `summary: ${q(f['resumen'])}`, `order: ${p.order}`,
       ...(p.videos.length ? [`videos: ${q(p.videos.map((v) => ({ image: v.image, src: `videos/${p.slug}/${v.name}`, label: v.label })))}`] : []),

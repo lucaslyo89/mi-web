@@ -41,6 +41,9 @@ function initScroll() {
     gsap.ticker.add((time) => lenis?.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
   }
+  // El visor de imágenes de los casos frena el scroll de la página mientras está abierto
+  window.addEventListener('lb:scroll-lock', () => lenis?.stop());
+  window.addEventListener('lb:scroll-unlock', () => lenis?.start());
   // El botón circular aparece cuando la nav ya quedó arriba.
   const onScroll = () => root.classList.toggle('is-scrolled', window.scrollY > 160);
   window.addEventListener('scroll', onScroll, { passive: true });

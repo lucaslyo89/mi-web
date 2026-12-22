@@ -6,6 +6,7 @@ services: ["UX/UI","Flujos","Ilustración"]
 servicesLine: "UX/UI, flujos y ilustración"
 categories: ["producto","game-design"]
 cover: ../../../assets/projects/trivia-crack-youtube/cover.jpg
+card: ../../../assets/projects/trivia-crack-youtube/card.jpg
 coverAlt: "Pantalla de inicio y una pregunta respondida, sobre el azul de la campaña y la trama de categorías"
 headerImages: ["../../../assets/projects/trivia-crack-youtube/encabezado-2.jpg"]
 highlight: false

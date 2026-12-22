@@ -15,7 +15,7 @@ const client = p.data.label ? `${p.data.label}, ${p.data.client}` : p.data.clien
 ---
 <a class="card" href={projectUrl(lang, p.slug)} data-curtain={p.data.title}>
   <div class="card__media">
-    <Image src={p.data.cover} alt={p.data.coverAlt} widths={[600, 1000, 1400, 2000, 2560]} sizes={p.data.highlight ? '(max-width: 1300px) 100vw, 1240px' : '(max-width: 720px) 100vw, (max-width: 1300px) 50vw, 604px'} loading={eager ? 'eager' : 'lazy'} />
+    <Image src={p.data.card ?? p.data.cover} alt={p.data.card ? '' : p.data.coverAlt} widths={[600, 1000, 1400, 2000, 2560]} sizes={p.data.highlight ? '(max-width: 1300px) 100vw, 1240px' : '(max-width: 720px) 100vw, (max-width: 1300px) 50vw, 604px'} loading={eager ? 'eager' : 'lazy'} />
   </div>
   <div class="card__text">
     <h2 class="card__title"><span>{p.data.title}</span></h2>
