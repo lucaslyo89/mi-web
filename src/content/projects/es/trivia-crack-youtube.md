@@ -34,8 +34,8 @@ YouTube tiene otras capacidades y límites que una app mobile. Había que decidi
 
 Diseñé la interfaz y los flujos de la experiencia, en colaboración con desarrollo y otros diseñadores. También hice las ilustraciones de los personajes y los carteles de respuesta.
 
-![Cartel animado de respuesta correcta](../../../assets/projects/trivia-crack-youtube/rol-2.jpg)
-![Carteles de respuesta incorrecta y de tiempo agotado](../../../assets/projects/trivia-crack-youtube/rol-3.jpg)
+![Los personajes de las categorías, festejando y decepcionados](../../../assets/projects/trivia-crack-youtube/rol-2.jpg)
+![Los personajes festejando sobre la trama de íconos](../../../assets/projects/trivia-crack-youtube/rol-3.jpg)
 
 ## Proceso
 

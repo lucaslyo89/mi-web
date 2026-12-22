@@ -10,6 +10,15 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-22 (5) — Sin pantalla completa y otras ilustraciones en Trivia Crack
+
+- **Hecho:**
+  - Visor: se quita el botón de pantalla completa y la tecla F. Siguen el zoom, las miniaturas y las flechas.
+  - Trivia Crack en YouTube: en "Mi rol" salen los carteles Great, Wrong y Time's up. Entran los personajes festejando y decepcionados, y el grupo festejando sobre violeta (recortado a 16:10 para que las dos imágenes queden parejas). Los carteles quedan en `_descartadas/`.
+- **Decisiones:** la pantalla completa no sumaba frente a un visor que ya ocupa toda la ventana.
+
+---
+
 ## 2026-12-22 (4) — Visor con zoom, flecha fija, encabezado de Gloud y puntos de la Home
 
 - **Hecho:**

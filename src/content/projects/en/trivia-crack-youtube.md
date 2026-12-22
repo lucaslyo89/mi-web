@@ -34,8 +34,8 @@ YouTube has different capabilities and limits than a mobile app. We had to decid
 
 I designed the interface and the flows of the experience, working with development and other designers. I also illustrated the characters and the answer feedback.
 
-![Animated correct-answer banner](../../../assets/projects/trivia-crack-youtube/rol-2.jpg)
-![Wrong-answer and time's-up banners](../../../assets/projects/trivia-crack-youtube/rol-3.jpg)
+![The category characters, celebrating and disappointed](../../../assets/projects/trivia-crack-youtube/rol-2.jpg)
+![The characters celebrating over the icon pattern](../../../assets/projects/trivia-crack-youtube/rol-3.jpg)
 
 ## Process
 

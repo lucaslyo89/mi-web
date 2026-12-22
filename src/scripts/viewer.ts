@@ -19,8 +19,6 @@ export function initViewer(body: HTMLElement, viewer: HTMLDialogElement) {
   const $ = <T extends HTMLElement>(s: string) => viewer.querySelector<T>(s)!;
   const stage = $('.viewer__stage'), frame = $('.viewer__frame'), caption = $('.viewer__caption'), count = $('.viewer__count'), thumbs = $('.viewer__thumbs');
   const btn = (act: string) => $<HTMLButtonElement>(`[data-act="${act}"]`);
-  const fsBtn = btn('fullscreen');
-  if (!document.fullscreenEnabled) fsBtn.hidden = true; // iPhone no deja poner un elemento en pantalla completa
 
   // ---------- Elementos del caso ----------
   const items = [...body.querySelectorAll<HTMLElement>(':scope > p > img, :scope > p > .case-video')].map((el) => {
@@ -123,7 +121,6 @@ export function initViewer(body: HTMLElement, viewer: HTMLDialogElement) {
   const close = () => viewer.close();
   viewer.addEventListener('close', () => {
     frame.replaceChildren(); media = null;
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     document.documentElement.classList.remove('viewer-open');
     window.dispatchEvent(new Event('lb:scroll-unlock'));
   });
@@ -134,25 +131,14 @@ export function initViewer(body: HTMLElement, viewer: HTMLDialogElement) {
   });
 
   // ---------- Botones y teclado ----------
-  const toggleFullscreen = () => {
-    if (fsBtn.hidden) return;
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-    else viewer.requestFullscreen().catch(() => {});
-  };
-  document.addEventListener('fullscreenchange', () => {
-    const on = document.fullscreenElement === viewer;
-    viewer.classList.toggle('is-fullscreen', on);
-    fsBtn.setAttribute('aria-label', on ? viewer.dataset.fsExitLabel! : viewer.dataset.fsLabel!);
-    requestAnimationFrame(() => { bound(); apply(); });
-  });
   const actions: Record<string, () => void> = {
     prev: () => show(current - 1), next: () => show(current + 1), close,
-    'zoom-in': () => zoomTo(scale * 1.6), 'zoom-out': () => zoomTo(scale / 1.6), fullscreen: toggleFullscreen,
+    'zoom-in': () => zoomTo(scale * 1.6), 'zoom-out': () => zoomTo(scale / 1.6),
   };
   viewer.querySelectorAll<HTMLButtonElement>('[data-act]').forEach((b) => b.addEventListener('click', () => actions[b.dataset.act!]()));
   viewer.addEventListener('keydown', (e) => {
     if ((e.target as Element).closest('video')) return;
-    const k: Record<string, () => void> = { ArrowLeft: actions.prev, ArrowRight: actions.next, '+': actions['zoom-in'], '=': actions['zoom-in'], '-': actions['zoom-out'], '0': () => zoomTo(1), f: toggleFullscreen, F: toggleFullscreen };
+    const k: Record<string, () => void> = { ArrowLeft: actions.prev, ArrowRight: actions.next, '+': actions['zoom-in'], '=': actions['zoom-in'], '-': actions['zoom-out'], '0': () => zoomTo(1) };
     if (k[e.key]) { e.preventDefault(); k[e.key](); }
   });
 
