@@ -19,7 +19,7 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
   - Trivia Crack: `encabezado-3.jpg` y `rol-1.png` (descartadas por Lucas) se movieron a `_descartadas/` dentro de su carpeta.
 - **Revisado:** Firefox de escritorio y iPhone (WebKit), en los dos idiomas: sin errores, sin desborde, videos andando y pausa funcionando.
 - **Versión:** `v20-tres-casos`.
-- **Pendiente:** borrar las imágenes viejas que ya no usa ningún caso (`movil-*`, `pieza-*`, `cabecera-pantallas`, `flujo-final`, `catalogo`, `ficha`, `inicio`, `paso-*`), cuando Lucas lo confirme.
+- **Limpieza:** se borraron las 21 imágenes viejas que ya no usaba ningún caso.
 
 ---
 
