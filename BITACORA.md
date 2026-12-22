@@ -16,6 +16,7 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
   - Imagen para compartir: todas las páginas, casos incluidos, muestran el logo (`public/og/lucaslyo.jpg`). El logo va centrado para que también se lea cuando WhatsApp recorta la miniatura en cuadrado. Se borran `og/es.jpg` y `og/en.jpg`.
   - Jetpack Joyride en vertical: armado desde `05-jetpack-joyride` como **borrador**, en español y en inglés, con 4 animaciones. Los títulos de los pasos del proceso van destacados.
   - Lista de pasos: el número flota a la izquierda en lugar de usar una grilla, así un paso con negrita no rompe el texto.
+  - Miniaturas nítidas: la tarjeta que ocupa todo el ancho en Trabajos (Ruvanta) pedía la imagen de media columna. Ahora cada tarjeta pide la medida de su ancho real, también al filtrar. En la Home, en celular, la miniatura llega a 1200 px.
 - **Pendiente:** OK de Lucas a los textos de Jetpack Joyride para sacar `draft: true`.
 
 ---

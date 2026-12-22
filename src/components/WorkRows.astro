@@ -38,7 +38,7 @@ const { lang, projects, detailed = false } = Astro.props;
             ? <span class="row__year">{p.data.year ?? <span class="missing">[FALTA: año]</span>}</span>
             : <span class="row__arrow" aria-hidden="true">→</span>}
           <span class="row__thumb" aria-hidden="true">
-            <Image src={p.data.card ?? p.data.cover} alt="" widths={[480, 800]} sizes="100vw" />
+            <Image src={p.data.card ?? p.data.cover} alt="" widths={[480, 800, 1200]} sizes="100vw" />
           </span>
         </a>
       </li>

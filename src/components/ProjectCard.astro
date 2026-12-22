@@ -8,14 +8,17 @@ import Categories from './Categories.astro';
 import { projectUrl, type Lang } from '../i18n/utils';
 import type { Project } from '../data/projects';
 
-interface Props { lang: Lang; project: Project; eager?: boolean }
-const { lang, project: p, eager = false } = Astro.props;
+interface Props { lang: Lang; project: Project; eager?: boolean; wide?: boolean }
+const { lang, project: p, eager = false, wide = false } = Astro.props;
+// Medidas de la imagen según el ancho de la tarjeta. WorkPage las cambia al filtrar (data-sizes-*).
+const SIZES_WIDE = '(max-width: 1300px) 100vw, 1240px';
+const SIZES_HALF = '(max-width: 720px) 100vw, (max-width: 1300px) 50vw, 604px';
 // "Propuesta" se aclara junto al cliente: no fue un encargo.
 const client = p.data.label ? `${p.data.label}, ${p.data.client}` : p.data.client;
 ---
 <a class="card" href={projectUrl(lang, p.slug)} data-curtain={p.data.title}>
   <div class="card__media">
-    <Image src={p.data.card ?? p.data.cover} alt={p.data.card ? '' : p.data.coverAlt} widths={[600, 1000, 1400, 2000, 2560]} sizes={p.data.highlight ? '(max-width: 1300px) 100vw, 1240px' : '(max-width: 720px) 100vw, (max-width: 1300px) 50vw, 604px'} loading={eager ? 'eager' : 'lazy'} />
+    <Image src={p.data.card ?? p.data.cover} alt={p.data.card ? '' : p.data.coverAlt} widths={[600, 1000, 1400, 2000, 2560]} sizes={wide ? SIZES_WIDE : SIZES_HALF} data-sizes-wide={SIZES_WIDE} data-sizes-half={SIZES_HALF} loading={eager ? 'eager' : 'lazy'} />
   </div>
   <div class="card__text">
     <h2 class="card__title"><span>{p.data.title}</span></h2>

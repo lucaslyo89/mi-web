@@ -45,7 +45,7 @@ const usedCategories = categories.filter((c) => counts[c] > 0);
 
     <ul class="work__grid" data-view-panel="grid">
       {projects.map((p, i) => (
-        <li data-categories={p.data.categories.join(' ')} data-highlight={p.data.highlight ? '' : undefined} data-wide={wide[i] ? '' : undefined}><ProjectCard lang={lang} project={p} eager={i === 0} /></li>
+        <li data-categories={p.data.categories.join(' ')} data-highlight={p.data.highlight ? '' : undefined} data-wide={wide[i] ? '' : undefined}><ProjectCard lang={lang} project={p} eager={i === 0} wide={wide[i]} /></li>
       ))}
     </ul>
 
@@ -78,7 +78,12 @@ const usedCategories = categories.filter((c) => counts[c] > 0);
       // El ritmo de la grilla se arma de nuevo con los que quedaron a la vista.
       const shown = [...root.querySelectorAll<HTMLElement>('.work__grid > li:not([hidden])')];
       const flags = wideFlags(shown.map((el) => el.hasAttribute('data-highlight')));
-      shown.forEach((el, i) => el.toggleAttribute('data-wide', flags[i]));
+      shown.forEach((el, i) => {
+        el.toggleAttribute('data-wide', flags[i]);
+        // La imagen pide la medida que corresponde al nuevo ancho de la tarjeta.
+        const img = el.querySelector<HTMLImageElement>('img[data-sizes-wide]');
+        if (img) img.sizes = (flags[i] ? img.dataset.sizesWide : img.dataset.sizesHalf)!;
+      });
       window.dispatchEvent(new Event('resize'));
     }));
 
