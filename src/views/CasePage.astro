@@ -29,7 +29,7 @@ const alternates = otherSlugExists
   ? { es: projectUrl('es', project.slug), en: projectUrl('en', project.slug) }
   : undefined;
 ---
-<Base lang={lang} title={d.title} description={d.summary} alternates={alternates} curtainTitle={d.title} image={{ src: d.cover, alt: d.coverAlt }}>
+<Base lang={lang} title={d.title} description={d.summary} alternates={alternates} curtainTitle={d.title}>
   <article style={`--tone: ${d.tone}`}>
     <header class="case-hero">
       <div class="case-hero__media" data-wipe data-case-slides>
@@ -180,9 +180,9 @@ const alternates = otherSlugExists
 
   /* Pasos del proceso: son una secuencia, van numerados */
   .case__body > :global(ol) { list-style: none; padding: 0; counter-reset: paso; }
-  .case__body > :global(ol > li) { counter-increment: paso; display: grid; grid-template-columns: 3rem 1fr; padding-block: var(--space-4); border-top: var(--hairline) solid var(--border); }
+  .case__body > :global(ol > li) { counter-increment: paso; padding-left: 3rem; padding-block: var(--space-4); border-top: var(--hairline) solid var(--border); }
   .case__body > :global(ol > li:first-child) { border-top: 0; padding-top: 0; }
-  .case__body > :global(ol > li)::before { content: counter(paso); font-family: var(--font-num); font-size: 15px; color: var(--accent-text); }
+  .case__body > :global(ol > li)::before { content: counter(paso); float: left; width: 3rem; margin-left: -3rem; font-family: var(--font-num); font-size: 15px; color: var(--accent-text); }
 
   /* Imágenes */
   .case__body > :global(p:has(> :is(img, .case-video))) { grid-column: 2 / 4; max-width: none; margin-block: var(--space-16); }

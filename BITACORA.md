@@ -10,6 +10,16 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-22 (7) — Logo al compartir y borrador de Jetpack Joyride
+
+- **Hecho:**
+  - Imagen para compartir: todas las páginas, casos incluidos, muestran el logo (`public/og/lucaslyo.jpg`). El logo va centrado para que también se lea cuando WhatsApp recorta la miniatura en cuadrado. Se borran `og/es.jpg` y `og/en.jpg`.
+  - Jetpack Joyride en vertical: armado desde `05-jetpack-joyride` como **borrador**, en español y en inglés, con 4 animaciones. Los títulos de los pasos del proceso van destacados.
+  - Lista de pasos: el número flota a la izquierda en lugar de usar una grilla, así un paso con negrita no rompe el texto.
+- **Pendiente:** OK de Lucas a los textos de Jetpack Joyride para sacar `draft: true`.
+
+---
+
 ## 2026-12-22 (6) — Caso Ruvanta Insurance
 
 - **Hecho:** se carga Ruvanta Insurance desde `04-ruvanta-insurance` con `npm run proyectos:armar`. Tiene 4 animaciones (wireframe a diseño, mapa, recorrido y celular), tarjeta propia y la versión en inglés de la guía, incluidos los textos alternativos. Se revisó en español y en inglés, en escritorio y en celular, sin errores.
