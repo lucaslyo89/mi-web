@@ -10,6 +10,14 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-22 (6) — Caso Ruvanta Insurance
+
+- **Hecho:** se carga Ruvanta Insurance desde `04-ruvanta-insurance` con `npm run proyectos:armar`. Tiene 4 animaciones (wireframe a diseño, mapa, recorrido y celular), tarjeta propia y la versión en inglés de la guía, incluidos los textos alternativos. Se revisó en español y en inglés, en escritorio y en celular, sin errores.
+- **Decisiones:** se publica con marca ficticia: la real no se nombra en la web, el código ni los commits. El foco del caso es la arquitectura de información. Se publicó sin pasar por borrador porque Lucas pidió subirlo y hacer push.
+- **Versión:** `v23-ruvanta`.
+
+---
+
 ## 2026-12-22 (5) — Sin pantalla completa y otras ilustraciones en Trivia Crack
 
 - **Hecho:**
