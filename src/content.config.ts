@@ -19,7 +19,7 @@ const projects = defineCollection({
       /** Línea de servicios que se ve en las filas del Home. */
       servicesLine: z.string(),
       tags: z.array(z.string()).default([]),
-      categories: z.array(z.enum(['producto', 'game-design', 'direccion-de-arte'])),
+      categories: z.array(z.enum(['producto', 'game-design', 'direccion-de-arte', 'branding', 'diseno-grafico', 'marketing'])),
       /** Etiqueta visible, por ejemplo "Propuesta" o "Curso". */
       label: z.string().optional(),
       cover: image(),
@@ -28,13 +28,13 @@ const projects = defineCollection({
       card: image().optional(),
       /** Imágenes que se alternan con la portada en el encabezado del caso. */
       headerImages: z.array(image()).default([]),
-      /** Destacado en la grilla de Trabajos: ocupa el ancho completo. */
-      highlight: z.boolean().default(false),
       /** Color del proyecto: fondo del panel donde se apoyan las pantallas de celular. */
       tone: z.string().default('#002951'),
       summary: z.string(),
-      featured: z.boolean().default(false),
+      /** Lugar en la web: los 5 primeros van en la Home y en Trabajos van a lo ancho el 1, el 6, el 11… (data/grid.ts). */
       order: z.number().default(99),
+      /** Dónde ver el proyecto publicado, por ejemplo Google Play. */
+      link: z.object({ label: z.string(), href: z.url() }).optional(),
       /** Videos que reemplazan a una imagen del cuerpo (la imagen queda de póster). `src` es relativo a public/. */
       videos: z.array(z.object({ image: z.string(), src: z.string(), label: z.string() })).default([]),
       draft: z.boolean().default(false),

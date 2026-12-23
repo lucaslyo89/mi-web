@@ -14,11 +14,14 @@ const other = otherLang(lang);
 const otherHref = Astro.props.alternates?.[other] ?? url(other, page ?? 'home');
 const links: Page[] = ['work', 'about', 'contact'];
 ---
-<header class="nav">
-  <a class="nav__brand" href={url(lang, 'home')} aria-label={t(lang, 'nav.homeLabel')}>
+<header>
+  <!-- Logo fijo: al bajar queda solo el isotipo y toma el color según el fondo (initBrand en scripts/main.ts) -->
+  <a class="nav__brand" href={url(lang, 'home')} aria-label={t(lang, 'nav.homeLabel')} data-brand>
     <Isotipo class="nav__logo" />
     <span class="nav__wordmark" aria-hidden="true">Lucaslyo</span>
   </a>
+
+  <div class="nav">
 
   <nav class="nav__links" aria-label={t(lang, 'nav.main')}>
     {links.map((p) => (
@@ -28,7 +31,7 @@ const links: Page[] = ['work', 'about', 'contact'];
       {other.toUpperCase()}
     </a>
   </nav>
-
+  </div>
 </header>
 
 <!-- Botón circular fijo: en desktop aparece al bajar; en mobile está siempre. Abierto el menú, es la X para cerrarlo -->
@@ -56,16 +59,34 @@ const links: Page[] = ['work', 'about', 'contact'];
 <style>
   .nav {
     position: absolute; inset: 0 0 auto 0; z-index: 40; height: var(--nav-h);
-    display: flex; justify-content: space-between; align-items: center; gap: var(--space-6);
+    display: flex; justify-content: flex-end; align-items: center; gap: var(--space-6);
     padding-inline: var(--container-pad);
   }
 
-  .nav__brand { display: inline-flex; align-items: center; gap: var(--space-3); }
-  .nav__brand :global(.nav__logo) { width: 36px; height: auto; }
-  .nav__brand :global(.nav__logo .iso__l) { transition: transform var(--duration-base) var(--ease-out); }
+  /* Va fuera de .nav: la cortina mueve la barra, y un fijo dentro de un elemento transformado deja de ser fijo */
+  .nav__brand {
+    position: fixed; left: var(--container-pad); top: calc((var(--nav-h) - 44px) / 2); z-index: 45;
+    display: flex; align-items: center; height: 44px;
+  }
+  /* Apoyo translúcido donde el contenido pasa por debajo del logo; en pantallas anchas queda en el margen y no hace falta */
+  .nav__brand::before {
+    content: ''; position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; translate: -50% -50%; border-radius: 50%;
+    background: rgba(0, 26, 51, 0.78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    opacity: 0; transition: opacity var(--duration-base) var(--ease-out), background-color var(--duration-base) var(--ease-out);
+  }
+  .nav__brand.is-on-light::before { background: rgba(255, 255, 255, 0.86); }
+  @media (max-width: 1439px) { :global(.is-scrolled) .nav__brand::before { opacity: 1; } }
+  .nav__brand :global(.nav__logo) { position: relative; width: 36px; height: auto; }
+  .nav__brand.is-on-light :global(.nav__logo) { --iso-1: #00204b; --iso-2: #00305b; --iso-3: #004583; }
+  .nav__brand :global(.nav__logo .iso__l) { transition: transform var(--duration-base) var(--ease-out), fill var(--duration-base) var(--ease-out); }
   /* Al pasar el mouse las L se abren apenas en diagonal */
   .nav__brand:hover :global(.nav__logo .iso__l2) { transform: translate(14px, -14px); }
   .nav__brand:hover :global(.nav__logo .iso__l3) { transform: translate(28px, -28px); }
+  .nav__wordmark {
+    position: absolute; left: calc(100% + var(--space-3)); color: var(--text);
+    transition: opacity var(--duration-base) var(--ease-out), translate var(--duration-base) var(--ease-out), visibility var(--duration-base);
+  }
+  :global(.is-scrolled) .nav__wordmark { opacity: 0; translate: -10px 0; visibility: hidden; }
   .nav__wordmark { font-family: var(--font-name); font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; }
 
   .nav__links { display: flex; align-items: center; gap: var(--space-8); }

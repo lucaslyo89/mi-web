@@ -13,7 +13,8 @@ import photo from '../assets/photos/lucas-home.jpg';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const projects = await getProjects(lang);
-const featured = projects.filter((p) => p.data.featured);
+// Los cinco mejores: los primeros según `order`.
+const featured = projects.slice(0, 5);
 ---
 <Base lang={lang} page="home" curtainTitle="Lucaslyo">
   <section class="hero" data-hero>

@@ -13,7 +13,7 @@ const projects = await getProjects(lang);
 const counts = Object.fromEntries(
   categories.map((c) => [c, projects.filter((p) => p.data.categories.includes(c)).length]),
 );
-const wide = wideFlags(projects.map((p) => p.data.highlight));
+const wide = wideFlags(projects.length);
 const usedCategories = categories.filter((c) => counts[c] > 0);
 ---
 <Base lang={lang} page="work" title={t(lang, 'nav.work')} description={t(lang, 'work.metaDescription')}>
@@ -45,7 +45,7 @@ const usedCategories = categories.filter((c) => counts[c] > 0);
 
     <ul class="work__grid" data-view-panel="grid">
       {projects.map((p, i) => (
-        <li data-categories={p.data.categories.join(' ')} data-highlight={p.data.highlight ? '' : undefined} data-wide={wide[i] ? '' : undefined}><ProjectCard lang={lang} project={p} eager={i === 0} wide={wide[i]} /></li>
+        <li data-categories={p.data.categories.join(' ')} data-wide={wide[i] ? '' : undefined}><ProjectCard lang={lang} project={p} eager={i === 0} wide={wide[i]} /></li>
       ))}
     </ul>
 
@@ -77,7 +77,7 @@ const usedCategories = categories.filter((c) => counts[c] > 0);
       });
       // El ritmo de la grilla se arma de nuevo con los que quedaron a la vista.
       const shown = [...root.querySelectorAll<HTMLElement>('.work__grid > li:not([hidden])')];
-      const flags = wideFlags(shown.map((el) => el.hasAttribute('data-highlight')));
+      const flags = wideFlags(shown.length);
       shown.forEach((el, i) => {
         el.toggleAttribute('data-wide', flags[i]);
         // La imagen pide la medida que corresponde al nuevo ancho de la tarjeta.

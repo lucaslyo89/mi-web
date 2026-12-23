@@ -10,6 +10,21 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-23 — Los 11 proyectos publicados, orden nuevo y logo fijo
+
+- **Hecho:**
+  - Seis casos nuevos, en español y en inglés, con sus animaciones: Citizen, eterapp, Tixo Complex, Lanzamientos de videojuegos, Mercado Pago POS y Lumbra Detailing. Citizen suma el enlace a Google Play (campo `link`).
+  - Orden: Citizen, CrackMe, Trivia Crack en YouTube, eterapp, Tixo Complex, Lanzamientos, Gloud VR, Mercado Pago POS, Ruvanta, Jetpack Joyride y Lumbra. La Home muestra los cinco primeros, con el título "Juegos, productos y marcas".
+  - Trabajos: grupos de cinco, uno a lo ancho y cuatro de a dos. Al filtrar se arma igual.
+  - Categorías nuevas: Branding, Diseño gráfico y Marketing. Tixo es Branding y Diseño gráfico; Lanzamientos, Diseño gráfico y Marketing.
+  - Logo siempre fijo arriba a la izquierda: al bajar queda solo el isotipo y pasa a claro u oscuro según el fondo. Donde el contenido pasa por debajo, se apoya en un círculo translúcido.
+  - Prueba de navegadores: revisa el logo y dos casos nuevos, y ya no cuenta como rotas las miniaturas del visor sin abrir.
+- **Decisiones:** el lugar de cada proyecto sale solo de `order` (ORDEN en el INFO); se quitan `highlight` y `featured`. Los puestos 4 y 5 los eligió Claude entre los que Lucas había marcado como destacados. Se publicó sin pasar por borrador porque Lucas pidió subir todo y hacer push.
+- **Pendiente:** que Lucas confirme en Citizen el año (2024), que se puede nombrar a Global Origin y quién hizo el logo y las reacciones animadas.
+- **Versión:** `v25-once-proyectos`.
+
+---
+
 ## 2026-12-22 (7) — Logo al compartir y borrador de Jetpack Joyride
 
 - **Hecho:**

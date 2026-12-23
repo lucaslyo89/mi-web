@@ -9,11 +9,9 @@ cover: ../../../assets/projects/trivia-crack-youtube/cover.jpg
 card: ../../../assets/projects/trivia-crack-youtube/card.jpg
 coverAlt: "Home screen and an answered question, over the campaign blue and the category pattern"
 headerImages: ["../../../assets/projects/trivia-crack-youtube/encabezado-2.jpg"]
-highlight: false
-featured: true
 tone: "#2c6a8c"
 summary: "A mobile game turned into an interactive experience inside YouTube, without losing what makes it Trivia Crack."
-order: 2
+order: 3
 videos: [{"image":"proceso-1","src":"videos/trivia-crack-youtube/entrada-youtube.mp4","label":"The game inside the YouTube app"},{"image":"proceso-3","src":"videos/trivia-crack-youtube/partida.mp4","label":"Question with four options and a timer bar"},{"image":"resultado-1","src":"videos/trivia-crack-youtube/adaptacion.mp4","label":"The game on YouTube for desktop"}]
 draft: false
 ---

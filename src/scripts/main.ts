@@ -50,6 +50,47 @@ function initScroll() {
   onScroll();
 }
 
+/* ---------- Logo fijo ----------
+   Mira qué fondo tiene debajo y pasa a la versión clara u oscura. El fondo es el primer color opaco que
+   aparece bajo el logo; las fotos no cuentan, manda el color de la sección donde están. */
+function initBrand() {
+  const brand = document.querySelector<HTMLAnchorElement>('[data-brand]');
+  if (!brand) return;
+  const isLight = (color: string): boolean | null => {
+    const [r, g, b, a = 1] = (color.match(/[\d.]+/g) ?? []).map(Number);
+    if (!color.startsWith('rgb') || a < 0.6) return null;
+    const lin = [r, g, b].map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+    // Desde acá el azul de la marca contrasta más que el blanco.
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2] > 0.2;
+  };
+  const check = () => {
+    const r = brand.getBoundingClientRect();
+    for (const el of document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2)) {
+      if (brand.contains(el) || el.closest('.menu, .curtain, .loader')) continue;
+      const light = isLight(getComputedStyle(el).backgroundColor);
+      if (light === null) continue;
+      brand.classList.toggle('is-on-light', light);
+      return;
+    }
+  };
+  let queued = false;
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; check(); });
+  };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  window.addEventListener('load', queue);
+  check();
+  // En la misma página que enlaza, el logo sube al inicio en lugar de recargar.
+  brand.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || new URL(brand.href).pathname !== location.pathname) return;
+    e.preventDefault();
+    if (lenis) lenis.scrollTo(0); else window.scrollTo(0, 0);
+  });
+}
+
 /* ---------- Menú lateral ----------
    Un solo disparador: el botón redondo, que con el menú abierto se vuelve la X de cierre. */
 function initMenu() {
@@ -523,6 +564,7 @@ function initHoverList() {
 /* ---------- Arranque ---------- */
 initClock();
 initScroll();
+initBrand();
 initMenu();
 initCurtain();
 

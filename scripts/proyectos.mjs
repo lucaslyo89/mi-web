@@ -9,6 +9,7 @@
  * Cada carpeta tiene un INFO.txt y las imágenes. El nombre del archivo dice dónde va cada una:
  *   portada, encabezado-2, encabezado-3 y <sección>-<número> (contexto-1, proceso-1, proceso-2…).
  *   Opcional: tarjeta, la miniatura de Trabajos y la Home cuando la portada no funciona recortada chica.
+ * El campo ORDEN del INFO define el lugar en la web; sin él se usa el número de la carpeta.
  * Videos: los MP4 van en la subcarpeta animaciones/ y en el INFO, bajo === VIDEOS ===, se dice a qué imagen
  *   reemplazan: "proceso-1: ruleta.mp4" (opcional: "| descripción"). La imagen queda de póster.
  * Los borradores (`draft: true`) se ven con `npm run dev`, pero no se publican.
@@ -32,12 +33,11 @@ const SECTIONS = {
   mejoras: { txt: 'QUÉ SE MEJORÓ', es: 'Qué se mejoró', en: 'What improved' },
   resultado: { txt: 'RESULTADO', es: 'Resultado', en: 'Outcome' },
 };
-const CATS = { producto: 'producto', 'game design': 'game-design', 'direccion de arte': 'direccion-de-arte' };
+const CATS = { producto: 'producto', 'game design': 'game-design', 'direccion de arte': 'direccion-de-arte', branding: 'branding', 'diseno grafico': 'diseno-grafico', marketing: 'marketing' };
 const TYPES = { propuesta: ['Propuesta', 'Proposal'], propio: ['Proyecto propio', 'Personal project'], curso: ['Curso', 'Course'] };
 
 const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 const empty = (s) => !s || /^(no se|no va|-+)\.?$/.test(plain(s)) || /\[FALTA/i.test(s);
-const yes = (s) => plain(s ?? '').startsWith('si');
 
 /** INFO.txt: "CAMPO: valor", "# SECCIÓN" con texto debajo y "archivo: descripción". Las líneas con // son ayuda. */
 function readInfo(file) {
@@ -74,7 +74,7 @@ async function readProject(dir) {
   for (const k of ['nombre', 'cliente', 'que hice', 'resumen']) if (empty(f[k])) errors.push(`Falta completar ${k.toUpperCase()}`);
   if (!/^\d{4}$/.test(f['ano'] ?? '')) errors.push('Falta el AÑO (cuatro números)');
   const cats = (f['categoria'] ?? '').split(',').map((c) => CATS[plain(c)]).filter(Boolean);
-  if (!cats.length) errors.push('Falta la CATEGORÍA: Producto, Game design o Dirección de arte');
+  if (!cats.length) errors.push('Falta la CATEGORÍA: Producto, Game design, Dirección de arte, Branding, Diseño gráfico o Marketing');
   for (const s of Object.values(SECTIONS)) {
     if (/\[FALTA/i.test(info.texts[plain(s.txt)] ?? '')) errors.push(`${s.txt}: queda una parte marcada con [FALTA], completala o borrala`);
     else if (empty(info.texts[plain(s.txt)])) (s.must ? errors : warnings).push(`Falta el texto de ${s.txt}${s.must ? '' : ' (la sección no se muestra)'}`);
@@ -129,7 +129,7 @@ async function readProject(dir) {
     phones.forEach((i) => size(i, 750));
     if (phones.length) rows[key].push(phones);
   }
-  return { dir, slug, info, cats, images, rows, videos, errors, warnings, order: Number(dir.match(/^\d+/)?.[0] ?? 99) };
+  return { dir, slug, info, cats, images, rows, videos, errors, warnings, order: Number(f['orden'] || (dir.match(/^\d+/)?.[0] ?? 99)) };
 }
 
 /** Color del panel de los celulares: el del INFO o el dominante de la portada. */
@@ -162,6 +162,7 @@ async function writeProject(p) {
 
   const f = p.info.fields; const q = JSON.stringify; const tone = await toneOf(p);
   const services = f['que hice'].split(',').map((s) => s.trim()).filter(Boolean);
+  const link = empty(f['enlace']) ? null : f['enlace'].split('|').map((v) => v.trim());
   const type = Object.entries(TYPES).find(([k]) => plain(f['tipo'] ?? '').includes(k))?.[1];
   // "Identidad, UI y flujos": en minúscula salvo las siglas (UI, UX/UI)
   const low = (s, i) => (i && /^\p{Lu}\p{Ll}/u.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
@@ -181,8 +182,9 @@ async function writeProject(p) {
       `services: ${q(services)}`, `servicesLine: ${q(line(lang === 'es' ? 'y' : 'and'))}`, `categories: ${q(p.cats)}`,
       ...(type ? [`label: ${q(type[lang === 'es' ? 0 : 1])}`] : []),
       `cover: ${cover}`, ...(card ? [`card: ${card}`] : []), `coverAlt: ${q(p.images.portada.alt)}`, `headerImages: ${q(header)}`,
-      `highlight: ${yes(f['destacado en trabajos'])}`, `featured: ${yes(f['mostrar en la home'])}`, `tone: ${q(tone)}`,
+      `tone: ${q(tone)}`,
       `summary: ${q(f['resumen'])}`, `order: ${p.order}`,
+      ...(link ? [`link: ${q({ label: link[0], href: link[1] })}`] : []),
       ...(p.videos.length ? [`videos: ${q(p.videos.map((v) => ({ image: v.image, src: `videos/${p.slug}/${v.name}`, label: v.label })))}`] : []),
       'draft: true',
     ];

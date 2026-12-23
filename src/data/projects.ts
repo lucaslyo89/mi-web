@@ -13,4 +13,4 @@ export async function getProjects(lang: Lang): Promise<Project[]> {
     .sort((a, b) => a.data.order - b.data.order);
 }
 
-export const categories = ['producto', 'game-design', 'direccion-de-arte'] as const;
+export const categories = ['producto', 'game-design', 'direccion-de-arte', 'branding', 'diseno-grafico', 'marketing'] as const;

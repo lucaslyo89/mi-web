@@ -8,11 +8,9 @@ categories: ["producto","game-design","direccion-de-arte"]
 cover: ../../../assets/projects/crackme/cover.jpg
 coverAlt: "The app playing and recording a question, over the brand's orange, with the logo on the left"
 headerImages: ["../../../assets/projects/crackme/encabezado-2.jpg"]
-highlight: true
-featured: true
 tone: "#e8433c"
 summary: "A trivia game where every question is a video: record yourself, post it and challenge others. I designed the logo, the look and the experience."
-order: 1
+order: 2
 videos: [{"image":"proceso-3","src":"videos/crackme/crear-y-grabar.mp4","label":"Creating a question and recording it"},{"image":"proceso-4","src":"videos/crackme/ruleta.mp4","label":"Category wheel in Classic Mode"},{"image":"resultado-1","src":"videos/crackme/logo.mp4","label":"App icon"}]
 draft: false
 ---

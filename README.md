@@ -29,7 +29,7 @@ Para integrar tus animaciones o reels de motion graphics desde Vimeo (`vimeo.com
 <iframe src="[https://player.vimeo.com/video/TU_ID_DE_VIDEO](https://player.vimeo.com/video/TU_ID_DE_VIDEO)" width="100%" height="100%" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
 ## Cargar un proyecto
 
-1. Copiar la carpeta `_PLANTILLA` de `materiales/8- Casos para subir/` y nombrarla `04-nombre-del-proyecto` (el número es el orden).
+1. Copiar la carpeta `_PLANTILLA` de `materiales/8- Casos para subir/` y nombrarla `04-nombre-del-proyecto` (si el INFO no tiene ORDEN, el número define el lugar). Los 5 primeros van en la Home; en Trabajos van a lo ancho el 1, el 6, el 11…
 2. Completar `INFO.txt` y sumar las imágenes con los nombres de `GUIA-DE-IMAGENES.png`. Los videos (MP4) van en `animaciones/` y se anotan en `=== VIDEOS ===`, con la imagen que reemplazan. Opcional: `tarjeta.jpg` (16:9) para la miniatura, si la portada no funciona chica.
 3. `npm run proyectos` dice qué falta. `npm run proyectos:armar -- nombre-del-proyecto` crea el borrador en los dos idiomas.
 4. Verlo con `npm run dev`, corregir la redacción, traducir el inglés y sacar `draft: true` para publicarlo.
