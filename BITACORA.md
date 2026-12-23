@@ -21,6 +21,7 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
   - Prueba de navegadores: revisa el logo y dos casos nuevos, y ya no cuenta como rotas las miniaturas del visor sin abrir.
 - **Decisiones:** el lugar de cada proyecto sale solo de `order` (ORDEN en el INFO); se quitan `highlight` y `featured`. Los puestos 4 y 5 los eligió Claude entre los que Lucas había marcado como destacados. Se publicó sin pasar por borrador porque Lucas pidió subir todo y hacer push.
 - **Confirmado por Lucas:** Citizen es de 2024, se nombra a Global Origin, y el logo y las reacciones animadas son suyos (sumado en Mi rol). eterapp y Tixo quedan en los puestos 4 y 5.
+- **Carátula de Citizen:** la tarjeta de Trabajos y la Home suma el logo a la izquierda. La anterior queda en `_descartadas/`.
 - **Versión:** `v25-once-proyectos`.
 
 ---
