@@ -20,7 +20,7 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
   - Logo siempre fijo arriba a la izquierda: al bajar queda solo el isotipo y pasa a claro u oscuro según el fondo. Donde el contenido pasa por debajo, se apoya en un círculo translúcido.
   - Prueba de navegadores: revisa el logo y dos casos nuevos, y ya no cuenta como rotas las miniaturas del visor sin abrir.
 - **Decisiones:** el lugar de cada proyecto sale solo de `order` (ORDEN en el INFO); se quitan `highlight` y `featured`. Los puestos 4 y 5 los eligió Claude entre los que Lucas había marcado como destacados. Se publicó sin pasar por borrador porque Lucas pidió subir todo y hacer push.
-- **Pendiente:** que Lucas confirme en Citizen el año (2024), que se puede nombrar a Global Origin y quién hizo el logo y las reacciones animadas.
+- **Confirmado por Lucas:** Citizen es de 2024, se nombra a Global Origin, y el logo y las reacciones animadas son suyos (sumado en Mi rol). eterapp y Tixo quedan en los puestos 4 y 5.
 - **Versión:** `v25-once-proyectos`.
 
 ---

@@ -37,7 +37,7 @@ Una vida entera no entra en una pantalla de celular. El juego suma carrera, prop
 
 ## Mi rol
 
-Hice todo el diseño UX/UI: la organización del juego, los flujos, el sistema visual y las pantallas finales de cada área.
+Hice todo el diseño UX/UI: la organización del juego, los flujos, el sistema visual y las pantallas finales de cada área. También diseñé el logo y las reacciones animadas.
 
 ![Sistema de diseño: tipografía, colores, íconos, encabezados, listas, ruleta y botones](../../../assets/projects/citizen/rol-1.jpg)
 

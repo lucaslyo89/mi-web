@@ -37,7 +37,7 @@ A whole life does not fit on a phone screen. The game brings together career, pr
 
 ## My role
 
-I did all the UX/UI design: the structure of the game, the flows, the visual system and the final screens for every area.
+I did all the UX/UI design: the structure of the game, the flows, the visual system and the final screens for every area. I also designed the logo and the animated reactions.
 
 ![Design system: typography, colors, icons, headers, lists, wheel and buttons](../../../assets/projects/citizen/rol-1.jpg)
 
