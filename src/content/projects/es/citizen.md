@@ -2,8 +2,8 @@
 title: "Citizen"
 client: "Global Origin"
 year: 2024
-services: ["UX/UI","Arquitectura de información","Flujos","Sistema de diseño"]
-servicesLine: "UX/UI, arquitectura de información, flujos y sistema de diseño"
+services: ["UX/UI","Arquitectura de información","Flujos","Sistema de diseño","Logo","Animación"]
+servicesLine: "UX/UI, arquitectura de información, flujos, sistema de diseño, logo y animación"
 categories: ["producto","game-design"]
 cover: ../../../assets/projects/citizen/cover.jpg
 card: ../../../assets/projects/citizen/card.jpg
@@ -13,7 +13,7 @@ tone: "#415b80"
 summary: "Diseño UX/UI completo de un juego de simulación de vida para celular: estudiar, trabajar, tener citas y formar una familia, una decisión por vez."
 order: 1
 link: {"label":"Google Play","href":"https://play.google.com/store/apps/details?id=com.globalorigin.citizen"}
-videos: [{"image":"contexto-1","src":"videos/citizen/bienvenida.mp4","label":"El cielo pasa del día a la noche, se escribe el lema del juego y se dibuja el logo sobre las nubes"},{"image":"proceso-2","src":"videos/citizen/evolucion-home.mp4","label":"Las cinco versiones de la home pasan una por una hasta llegar a la final"},{"image":"proceso-4","src":"videos/citizen/cita.mp4","label":"Una cita completa: se elige el lugar, se acepta a Olivia, gira la ruleta, dice que sí y la charla suma cinco puntos"},{"image":"mejoras-1","src":"videos/citizen/home.mp4","label":"Desde la home se entra a carrera, propiedades, educación, romance y familia, y el fondo toma el color de cada área"},{"image":"mejoras-3","src":"videos/citizen/ruleta.mp4","label":"Se toca Spin, gira la ruleta y sale un préstamo del 50 % para estudiar"},{"image":"resultado-2","src":"videos/citizen/reacciones.mp4","label":"Seis reacciones animadas: hacerse el canchero, propuesta, premio mayor, tiro al blanco, despido y día de cobro"}]
+videos: [{"image":"contexto-1","src":"videos/citizen/bienvenida.mp4","label":"El cielo pasa del día a la noche, se escribe el lema del juego y se dibuja el logo sobre las nubes"},{"image":"contexto-3","src":"videos/citizen/logo.mp4","label":"La silueta de la ciudad se dibuja sobre el nombre Citizen y aparecen los íconos del juego para cinco países"},{"image":"proceso-2","src":"videos/citizen/evolucion-home.mp4","label":"Las cinco versiones de la home pasan una por una hasta llegar a la final"},{"image":"proceso-4","src":"videos/citizen/cita.mp4","label":"Una cita completa: se elige el lugar, se acepta a Olivia, gira la ruleta, dice que sí y la charla suma cinco puntos"},{"image":"mejoras-1","src":"videos/citizen/home.mp4","label":"Desde la home se entra a carrera, propiedades, educación, romance y familia, y el fondo toma el color de cada área"},{"image":"mejoras-3","src":"videos/citizen/ruleta.mp4","label":"Se toca Spin, gira la ruleta y sale un préstamo del 50 % para estudiar"},{"image":"resultado-2","src":"videos/citizen/reacciones.mp4","label":"Seis reacciones animadas: hacerse el canchero, propuesta, premio mayor, tiro al blanco, despido y día de cobro"}]
 draft: false
 ---
 
@@ -24,7 +24,7 @@ Citizen es un juego de simulación de vida para celular de Global Origin, public
 ![El logo de Citizen sobre las nubes](../../../assets/projects/citizen/contexto-1.jpg)
 
 ![Las seis áreas de la vida, cada una con su color y su ícono](../../../assets/projects/citizen/contexto-2.jpg)
-![Ícono del juego en las versiones de cinco países](../../../assets/projects/citizen/contexto-3.jpg)
+![Logo de Citizen en blanco sobre el azul del juego](../../../assets/projects/citizen/contexto-3.jpg)
 
 ## Problema
 
@@ -37,7 +37,7 @@ Una vida entera no entra en una pantalla de celular. El juego suma carrera, prop
 
 ## Mi rol
 
-Hice todo el diseño UX/UI: la organización del juego, los flujos, el sistema visual y las pantallas finales de cada área. También diseñé el logo y las reacciones animadas.
+Hice todo el diseño UX/UI: la organización del juego, los flujos, el sistema visual y las pantallas finales de cada área. También diseñé el logo y las animaciones, desde la ciudad que se dibuja al empezar hasta las reacciones de cada momento.
 
 ![Sistema de diseño: tipografía, colores, íconos, encabezados, listas, ruleta y botones](../../../assets/projects/citizen/rol-1.jpg)
 
@@ -69,7 +69,7 @@ Hice todo el diseño UX/UI: la organización del juego, los flujos, el sistema v
 
 **Decisiones grandes en pasos cortos.** Pagar una carrera, rendir una clase o responder una pregunta ocupa una pantalla, con una acción principal bien visible. Lo complejo queda atrás, en el sistema.
 
-**El azar se ve.** La ruleta muestra las chances antes de girar y el resultado llega a pantalla completa. Ganar se festeja y perder también tiene su momento, que es parte del chiste del juego.
+**El azar se ve.** La ruleta muestra las chances antes de girar y el resultado llega a pantalla completa. Las animaciones le ponen humor a cada momento: ganar se festeja y perder también tiene su gracia.
 
 ![La home y la sección Carrera, con el mismo verde](../../../assets/projects/citizen/mejoras-1.jpg)
 

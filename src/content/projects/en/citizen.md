@@ -2,8 +2,8 @@
 title: "Citizen"
 client: "Global Origin"
 year: 2024
-services: ["UX/UI","Information architecture","User flows","Design system"]
-servicesLine: "UX/UI, information architecture, user flows and design system"
+services: ["UX/UI","Information architecture","User flows","Design system","Logo","Animation"]
+servicesLine: "UX/UI, information architecture, user flows, design system, logo and animation"
 categories: ["producto","game-design"]
 cover: ../../../assets/projects/citizen/cover.jpg
 card: ../../../assets/projects/citizen/card.jpg
@@ -13,7 +13,7 @@ tone: "#415b80"
 summary: "Complete UX/UI design for a mobile life simulation game: study, work, date and start a family, one decision at a time."
 order: 1
 link: {"label":"Google Play","href":"https://play.google.com/store/apps/details?id=com.globalorigin.citizen"}
-videos: [{"image":"contexto-1","src":"videos/citizen/bienvenida.mp4","label":"The sky goes from day to night, the game's motto is typed and the logo is drawn over the clouds"},{"image":"proceso-2","src":"videos/citizen/evolucion-home.mp4","label":"The five versions of the home screen, one by one, up to the final one"},{"image":"proceso-4","src":"videos/citizen/cita.mp4","label":"A complete date: choose the place, accept Olivia, spin the wheel, she says yes and the chat adds five points"},{"image":"mejoras-1","src":"videos/citizen/home.mp4","label":"From the home screen into career, property, education, romance and family, as the background takes on the color of each area"},{"image":"mejoras-3","src":"videos/citizen/ruleta.mp4","label":"Tap Spin, the wheel turns and lands on a 50% loan for school"},{"image":"resultado-2","src":"videos/citizen/reacciones.mp4","label":"Six animated reactions: acting cool, proposal, jackpot, target shooting, getting fired and payday"}]
+videos: [{"image":"contexto-1","src":"videos/citizen/bienvenida.mp4","label":"The sky goes from day to night, the game's motto is typed and the logo is drawn over the clouds"},{"image":"contexto-3","src":"videos/citizen/logo.mp4","label":"The city skyline draws itself above the Citizen name, and the game icons for five countries appear"},{"image":"proceso-2","src":"videos/citizen/evolucion-home.mp4","label":"The five versions of the home screen, one by one, up to the final one"},{"image":"proceso-4","src":"videos/citizen/cita.mp4","label":"A complete date: choose the place, accept Olivia, spin the wheel, she says yes and the chat adds five points"},{"image":"mejoras-1","src":"videos/citizen/home.mp4","label":"From the home screen into career, property, education, romance and family, as the background takes on the color of each area"},{"image":"mejoras-3","src":"videos/citizen/ruleta.mp4","label":"Tap Spin, the wheel turns and lands on a 50% loan for school"},{"image":"resultado-2","src":"videos/citizen/reacciones.mp4","label":"Six animated reactions: acting cool, proposal, jackpot, target shooting, getting fired and payday"}]
 draft: false
 ---
 
@@ -24,7 +24,7 @@ Citizen is a mobile life simulation game by Global Origin, available on Google P
 ![The Citizen logo over the clouds](../../../assets/projects/citizen/contexto-1.jpg)
 
 ![The six areas of life, each with its color and icon](../../../assets/projects/citizen/contexto-2.jpg)
-![The game icon in its versions for five countries](../../../assets/projects/citizen/contexto-3.jpg)
+![White Citizen logo over the game's blue](../../../assets/projects/citizen/contexto-3.jpg)
 
 ## Problem
 
@@ -37,7 +37,7 @@ A whole life does not fit on a phone screen. The game brings together career, pr
 
 ## My role
 
-I did all the UX/UI design: the structure of the game, the flows, the visual system and the final screens for every area. I also designed the logo and the animated reactions.
+I did all the UX/UI design: the structure of the game, the flows, the visual system and the final screens for every area. I also designed the logo and the animations, from the city that draws itself at the start to the reactions for each moment.
 
 ![Design system: typography, colors, icons, headers, lists, wheel and buttons](../../../assets/projects/citizen/rol-1.jpg)
 
@@ -69,7 +69,7 @@ I did all the UX/UI design: the structure of the game, the flows, the visual sys
 
 **Big decisions in short steps.** Paying for college, taking a class or answering a question takes one screen, with a clear main action. The complexity stays behind the scenes.
 
-**You can see your luck.** The wheel shows the odds before it spins, and the result fills the screen. Winning is celebrated and losing gets its moment too, which is part of the game's humor.
+**You can see your luck.** The wheel shows the odds before it spins, and the result fills the screen. The animations add humor to every moment: winning is celebrated, and losing is fun too.
 
 ![The home screen and the Career section, in the same green](../../../assets/projects/citizen/mejoras-1.jpg)
 
