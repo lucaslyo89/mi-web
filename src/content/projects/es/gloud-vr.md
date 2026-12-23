@@ -12,7 +12,7 @@ coverAlt: "El visor Gloud VR sobre el fondo de la marca"
 headerImages: ["../../../assets/projects/gloud-vr/encabezado-2.jpg","../../../assets/projects/gloud-vr/encabezado-3.jpg"]
 tone: "#3a1a78"
 summary: "Propuesta para sumar realidad virtual a Gloud, la plataforma de juegos en la nube de Turner: marca, experiencia y campaña de lanzamiento."
-order: 7
+order: 8
 videos: [{"image":"rol-2","src":"videos/gloud-vr/logo.mp4","label":"El joystick del logo de Gloud se transforma en un visor y aparece VR"},{"image":"proceso-2","src":"videos/gloud-vr/recorrido.mp4","label":"Recorrido de la home de Gloud a la ficha de un juego en Gloud VR"},{"image":"mejoras-2","src":"videos/gloud-vr/tutorial.mp4","label":"Recorrido por los cinco pasos del tutorial de Gloud VR"}]
 draft: false
 ---

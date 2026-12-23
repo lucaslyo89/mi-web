@@ -12,7 +12,7 @@ coverAlt: "Six Tixo nail polishes in different colors over a brick wall painted 
 headerImages: ["../../../assets/projects/tixo-complex/encabezado-2.jpg","../../../assets/projects/tixo-complex/encabezado-3.jpg"]
 tone: "#B4007C"
 summary: "Brand image for a nail polish line: one phrase, a palette that isn't shy and a system that goes from the bottle to the kiosk."
-order: 5
+order: 6
 videos: [{"image":"contexto-1","src":"videos/tixo-complex/colores.mp4","label":"The stripes open one at a time and each nail polish comes to the front"},{"image":"proceso-1","src":"videos/tixo-complex/ruta-1.mp4","label":"The three pieces of the urban route, one at a time"},{"image":"proceso-2","src":"videos/tixo-complex/ruta-2.mp4","label":"The three pieces of the pop route, one at a time"},{"image":"mejoras-2","src":"videos/tixo-complex/corazon.mp4","label":"The logo's heart grows and becomes the top of the display"},{"image":"resultado-2","src":"videos/tixo-complex/kiosco.mp4","label":"The kiosk seen from the front and from both sides"}]
 draft: false
 ---

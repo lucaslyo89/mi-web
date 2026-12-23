@@ -12,7 +12,7 @@ coverAlt: "Seis esmaltes Tixo de distintos colores sobre una pared de ladrillo p
 headerImages: ["../../../assets/projects/tixo-complex/encabezado-2.jpg","../../../assets/projects/tixo-complex/encabezado-3.jpg"]
 tone: "#B4007C"
 summary: "Imagen de marca para una línea de esmaltes: una frase, una paleta sin timidez y un sistema que va del frasco al kiosco."
-order: 5
+order: 6
 videos: [{"image":"contexto-1","src":"videos/tixo-complex/colores.mp4","label":"Las franjas se abren de a una y cada esmalte pasa al frente"},{"image":"proceso-1","src":"videos/tixo-complex/ruta-1.mp4","label":"Las tres piezas de la ruta urbana pasan de a una"},{"image":"proceso-2","src":"videos/tixo-complex/ruta-2.mp4","label":"Las tres piezas de la ruta pop pasan de a una"},{"image":"mejoras-2","src":"videos/tixo-complex/corazon.mp4","label":"El corazón del logo crece y se convierte en el remate del exhibidor"},{"image":"resultado-2","src":"videos/tixo-complex/kiosco.mp4","label":"El kiosco visto de frente y desde los dos costados"}]
 draft: false
 ---

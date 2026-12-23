@@ -12,7 +12,7 @@ coverAlt: "Un celular con la app, una tarjeta y el lector celeste de Mercado Pag
 headerImages: ["../../../assets/projects/mercado-pago-pos/encabezado-2.jpg","../../../assets/projects/mercado-pago-pos/encabezado-3.jpg"]
 tone: "#009EE3"
 summary: "Una app para cobrar con tarjeta desde el celular: del monto al comprobante en cuatro pasos, con su landing de lanzamiento y las especificaciones para desarrollo."
-order: 8
+order: 9
 videos: [{"image":"proceso-2","src":"videos/mercado-pago-pos/wireframe-a-diseno.mp4","label":"Los tres wireframes de la consigna pasan, uno por uno, a la pantalla final"},{"image":"mejoras-1","src":"videos/mercado-pago-pos/cobro.mp4","label":"Un cobro de punta a punta: se carga el monto, se acerca la tarjeta, se eligen las cuotas y se envía el comprobante"},{"image":"mejoras-2","src":"videos/mercado-pago-pos/saldo.mp4","label":"El saldo se oculta y se muestra con un toque, y se abren los informes de venta"},{"image":"resultado-1","src":"videos/mercado-pago-pos/landing.mp4","label":"Recorrido por la landing, de la presentación al pie"}]
 draft: false
 ---

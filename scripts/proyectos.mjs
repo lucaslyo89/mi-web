@@ -180,7 +180,7 @@ async function writeProject(p) {
     const front = [
       `title: ${q(f['nombre'])}`, `client: ${q(f['cliente'])}`, `year: ${f['ano']}`,
       `services: ${q(services)}`, `servicesLine: ${q(line(lang === 'es' ? 'y' : 'and'))}`, `categories: ${q(p.cats)}`,
-      ...(type ? [`label: ${q(type[lang === 'es' ? 0 : 1])}`] : []),
+      ...(type && plain(type[0]) !== plain(f['cliente']) ? [`label: ${q(type[lang === 'es' ? 0 : 1])}`] : []),
       `cover: ${cover}`, ...(card ? [`card: ${card}`] : []), `coverAlt: ${q(p.images.portada.alt)}`, `headerImages: ${q(header)}`,
       `tone: ${q(tone)}`,
       `summary: ${q(f['resumen'])}`, `order: ${p.order}`,

@@ -12,7 +12,7 @@ coverAlt: "The redesigned home page on a laptop and a phone, over the brand red"
 headerImages: ["../../../assets/projects/ruvanta-insurance/encabezado-2.jpg","../../../assets/projects/ruvanta-insurance/encabezado-3.jpg"]
 tone: "#e00052"
 summary: "Information architecture and redesign of a sports and entertainment insurer's website: from three competing menus to one clear path to a quote."
-order: 9
+order: 10
 videos: [{"image":"proceso-2","src":"videos/ruvanta-insurance/boceto-a-diseno.mp4","label":"The home page goes from wireframe to final design"},{"image":"mejoras-1","src":"videos/ruvanta-insurance/mapa.mp4","label":"The original sitemap is reorganized into a single menu"},{"image":"mejoras-2","src":"videos/ruvanta-insurance/recorrido.mp4","label":"A walk through the menu and home page, up to quoting martial arts insurance"},{"image":"mejoras-3","src":"videos/ruvanta-insurance/celular.mp4","label":"On mobile, from the menu to the first step of the quote"}]
 draft: false
 ---

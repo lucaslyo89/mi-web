@@ -12,7 +12,7 @@ coverAlt: "The portrait menu on two phones, with Barry flying in front"
 headerImages: ["../../../assets/projects/jetpack-joyride/encabezado-2.jpg","../../../assets/projects/jetpack-joyride/encabezado-3.jpg"]
 tone: "#001DEF"
 summary: "A redesign of the Jetpack Joyride interface for portrait play: menu, gameplay, pause and equipment rethought for an upright phone."
-order: 10
+order: 11
 videos: [{"image":"proceso-1","src":"videos/jetpack-joyride/formato.mp4","label":"The original menu splits into six blocks, the phone turns and each block takes its place in portrait"},{"image":"mejoras-1","src":"videos/jetpack-joyride/partida.mp4","label":"A portrait run: Barry flies, collects coins and dodges obstacles"},{"image":"mejoras-2","src":"videos/jetpack-joyride/menu.mp4","label":"Switching between game modes and tapping Play to start"},{"image":"mejoras-3","src":"videos/jetpack-joyride/equipar.mp4","label":"Jetpacks are picked from the inventory and move onto the character"}]
 draft: false
 ---

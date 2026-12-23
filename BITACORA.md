@@ -10,6 +10,19 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-23 (2) — Alespacio y ¡Picadito!
+
+- **Hecho:**
+  - Dos casos nuevos, en español y en inglés, con cuatro animaciones cada uno: Alespacio (app imaginaria de viajes al espacio) y ¡Picadito! (juego de cartas físico). Son 13 proyectos.
+  - Orden: ¡Picadito! entra en el puesto 5 y pasa a la Home; Tixo Complex baja al 6 y los demás corren un lugar. Alespacio queda en el 13. En Trabajos van a lo ancho Citizen, Tixo Complex y Jetpack Joyride.
+  - `npm run proyectos:armar` no repite el tipo cuando es igual al cliente ("Proyecto propio").
+  - La prueba de navegadores suma el caso de ¡Picadito!.
+- **Decisiones:** ¡Picadito! en el top 5 en lugar de Tixo, a pedido de Lucas. En Alespacio, las imágenes de Proceso van en dos bloques de tres, armados a mano: `--reemplazar` los pisaría.
+- **Pendiente:** que Lucas confirme si ¡Picadito! es propio o de un curso y si el año es 2026.
+- **Versión:** `v26-trece-proyectos`.
+
+---
+
 ## 2026-12-23 — Los 11 proyectos publicados, orden nuevo y logo fijo
 
 - **Hecho:**

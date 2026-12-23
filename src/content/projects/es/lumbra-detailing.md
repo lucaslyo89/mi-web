@@ -11,7 +11,7 @@ coverAlt: "La home rediseñada en una notebook y, adelante, un deportivo negro r
 headerImages: ["../../../assets/projects/lumbra-detailing/encabezado-2.jpg","../../../assets/projects/lumbra-detailing/encabezado-3.jpg"]
 tone: "#dc2613"
 summary: "Rediseño del sitio de un estudio de estética vehicular: del fondo negro a un sitio claro, con cada servicio en su página y el trabajo del taller como protagonista."
-order: 11
+order: 12
 videos: [{"image":"proceso-4","src":"videos/lumbra-detailing/versiones.mp4","label":"La home pasa de la primera a la segunda versión"},{"image":"mejoras-1","src":"videos/lumbra-detailing/recorrido.mp4","label":"Recorrido por la home y el menú, hasta la página de protección de pintura"},{"image":"mejoras-2","src":"videos/lumbra-detailing/servicios.mp4","label":"Las cinco páginas de servicio, con la misma estructura"},{"image":"mejoras-3","src":"videos/lumbra-detailing/preguntas.mp4","label":"Las preguntas frecuentes se abren y se cierran"}]
 draft: false
 ---

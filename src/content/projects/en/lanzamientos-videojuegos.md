@@ -11,7 +11,7 @@ coverAlt: "Three die-cut standees, one per game, over orange, blue and burgundy 
 headerImages: ["../../../assets/projects/lanzamientos-videojuegos/encabezado-2.jpg","../../../assets/projects/lanzamientos-videojuegos/encabezado-3.jpg"]
 tone: "#F36C21"
 summary: "Three video games, one launch plan: from the web banner to the store shelf, and from the shelf to a football pitch inside the store."
-order: 6
+order: 7
 videos: [{"image":"proceso-3","src":"videos/lanzamientos-videojuegos/plano-a-volumen.mp4","label":"The standee goes from die line to graphics, and from graphics to the assembled piece"},{"image":"mejoras-1","src":"videos/lanzamientos-videojuegos/gondola.mp4","label":"The same shelf changes from Black Ops 4 to PES 2019 and to Red Dead Redemption 2"},{"image":"resultado-1","src":"videos/lanzamientos-videojuegos/ambientaciones.mp4","label":"A tour of the Black Ops 4 staircase, the PES 2019 tournament and the Red Dead Redemption 2 space"},{"image":"resultado-2","src":"videos/lanzamientos-videojuegos/ascensores.mp4","label":"The doors open and the Black Ops 4 shield reveals the soldier at the back"},{"image":"resultado-3","src":"videos/lanzamientos-videojuegos/pendon.mp4","label":"The mall banner changes from Red Dead Redemption 2 to Black Ops 4"}]
 draft: false
 ---

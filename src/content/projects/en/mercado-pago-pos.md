@@ -12,7 +12,7 @@ coverAlt: "A phone with the app, a card and the light blue Mercado Pago POS read
 headerImages: ["../../../assets/projects/mercado-pago-pos/encabezado-2.jpg","../../../assets/projects/mercado-pago-pos/encabezado-3.jpg"]
 tone: "#009EE3"
 summary: "An app for taking card payments on a phone: from amount to receipt in four steps, with its launch landing page and the specs for development."
-order: 8
+order: 9
 videos: [{"image":"proceso-2","src":"videos/mercado-pago-pos/wireframe-a-diseno.mp4","label":"The three wireframes from the brief turn, one by one, into the final screen"},{"image":"mejoras-1","src":"videos/mercado-pago-pos/cobro.mp4","label":"A payment from start to finish: the amount is entered, the card is tapped, installments are chosen and the receipt is sent"},{"image":"mejoras-2","src":"videos/mercado-pago-pos/saldo.mp4","label":"The balance is hidden and shown with a tap, and the sales reports open"},{"image":"resultado-1","src":"videos/mercado-pago-pos/landing.mp4","label":"A walk through the landing page, from the intro to the footer"}]
 draft: false
 ---

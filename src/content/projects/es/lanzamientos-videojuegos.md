@@ -11,7 +11,7 @@ coverAlt: "Tres standees troquelados, uno por juego, sobre franjas naranja, azul
 headerImages: ["../../../assets/projects/lanzamientos-videojuegos/encabezado-2.jpg","../../../assets/projects/lanzamientos-videojuegos/encabezado-3.jpg"]
 tone: "#F36C21"
 summary: "Tres videojuegos, un mismo plan de lanzamiento: del banner web a la góndola, y de la góndola a una cancha dentro de la tienda."
-order: 6
+order: 7
 videos: [{"image":"proceso-3","src":"videos/lanzamientos-videojuegos/plano-a-volumen.mp4","label":"El standee pasa de la línea de troquel a la gráfica y de la gráfica a la pieza armada"},{"image":"mejoras-1","src":"videos/lanzamientos-videojuegos/gondola.mp4","label":"La misma góndola cambia de Black Ops 4 a PES 2019 y a Red Dead Redemption 2"},{"image":"resultado-1","src":"videos/lanzamientos-videojuegos/ambientaciones.mp4","label":"Recorrido por la escalera de Black Ops 4, el torneo de PES 2019 y el espacio de Red Dead Redemption 2"},{"image":"resultado-2","src":"videos/lanzamientos-videojuegos/ascensores.mp4","label":"Las puertas se abren y el escudo de Black Ops 4 deja ver al soldado del fondo"},{"image":"resultado-3","src":"videos/lanzamientos-videojuegos/pendon.mp4","label":"El pendón del shopping cambia de Red Dead Redemption 2 a Black Ops 4"}]
 draft: false
 ---

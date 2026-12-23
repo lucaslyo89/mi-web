@@ -11,7 +11,7 @@ coverAlt: "The redesigned home page on a laptop and, in front, a freshly finishe
 headerImages: ["../../../assets/projects/lumbra-detailing/encabezado-2.jpg","../../../assets/projects/lumbra-detailing/encabezado-3.jpg"]
 tone: "#dc2613"
 summary: "Website redesign for a car detailing studio: from a black background to a bright site, with a page for each service and the workshop's work in the spotlight."
-order: 11
+order: 12
 videos: [{"image":"proceso-4","src":"videos/lumbra-detailing/versiones.mp4","label":"The home page goes from the first to the second version"},{"image":"mejoras-1","src":"videos/lumbra-detailing/recorrido.mp4","label":"A walk through the home page and the menu, up to the paint protection page"},{"image":"mejoras-2","src":"videos/lumbra-detailing/servicios.mp4","label":"The five service pages, with the same structure"},{"image":"mejoras-3","src":"videos/lumbra-detailing/preguntas.mp4","label":"The FAQ items open and close"}]
 draft: false
 ---

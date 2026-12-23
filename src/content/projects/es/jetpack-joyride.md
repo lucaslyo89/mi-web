@@ -12,7 +12,7 @@ coverAlt: "El menú vertical en dos celulares, con Barry volando por delante"
 headerImages: ["../../../assets/projects/jetpack-joyride/encabezado-2.jpg","../../../assets/projects/jetpack-joyride/encabezado-3.jpg"]
 tone: "#001DEF"
 summary: "Rediseño de la interfaz de Jetpack Joyride para jugarlo en vertical: menú, partida, pausa y equipamiento pensados de nuevo para la pantalla de un celular parado."
-order: 10
+order: 11
 videos: [{"image":"proceso-1","src":"videos/jetpack-joyride/formato.mp4","label":"El menú original se separa en seis bloques, el celular gira y cada bloque toma su lugar en vertical"},{"image":"mejoras-1","src":"videos/jetpack-joyride/partida.mp4","label":"Una partida en vertical: Barry vuela, junta monedas y esquiva obstáculos"},{"image":"mejoras-2","src":"videos/jetpack-joyride/menu.mp4","label":"Se pasa de un modo de juego a otro y se toca Play para empezar"},{"image":"mejoras-3","src":"videos/jetpack-joyride/equipar.mp4","label":"Se eligen jetpacks del inventario y pasan al personaje"}]
 draft: false
 ---

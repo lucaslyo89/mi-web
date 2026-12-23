@@ -12,7 +12,7 @@ coverAlt: "La home rediseñada en una notebook y en un celular, sobre el rojo de
 headerImages: ["../../../assets/projects/ruvanta-insurance/encabezado-2.jpg","../../../assets/projects/ruvanta-insurance/encabezado-3.jpg"]
 tone: "#e00052"
 summary: "Arquitectura de información y rediseño del sitio de una aseguradora de deportes y entretenimiento: de tres menús que competían a un recorrido claro hasta la cotización."
-order: 9
+order: 10
 videos: [{"image":"proceso-2","src":"videos/ruvanta-insurance/boceto-a-diseno.mp4","label":"La home pasa del wireframe al diseño final"},{"image":"mejoras-1","src":"videos/ruvanta-insurance/mapa.mp4","label":"El mapa del sitio original se reordena en un solo menú"},{"image":"mejoras-2","src":"videos/ruvanta-insurance/recorrido.mp4","label":"Recorrido por el menú y la home, hasta cotizar un seguro de artes marciales"},{"image":"mejoras-3","src":"videos/ruvanta-insurance/celular.mp4","label":"En el celular, del menú al primer paso de la cotización"}]
 draft: false
 ---

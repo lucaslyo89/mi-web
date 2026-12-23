@@ -12,7 +12,7 @@ coverAlt: "The Gloud VR headset over the brand background"
 headerImages: ["../../../assets/projects/gloud-vr/encabezado-2.jpg","../../../assets/projects/gloud-vr/encabezado-3.jpg"]
 tone: "#3a1a78"
 summary: "A proposal to bring virtual reality to Gloud, Turner's cloud gaming platform: brand, experience and launch campaign."
-order: 7
+order: 8
 videos: [{"image":"rol-2","src":"videos/gloud-vr/logo.mp4","label":"The gamepad in the Gloud logo turns into a headset and VR appears"},{"image":"proceso-2","src":"videos/gloud-vr/recorrido.mp4","label":"Journey from the Gloud home to a game page in Gloud VR"},{"image":"mejoras-2","src":"videos/gloud-vr/tutorial.mp4","label":"A walk through the five steps of the Gloud VR tutorial"}]
 draft: false
 ---
