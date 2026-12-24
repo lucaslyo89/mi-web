@@ -2,7 +2,7 @@
 // Uso: node pruebas/navegadores.mjs <url> <ff|wk|ip|se> <carpeta de capturas>. Corre sola en .github/workflows/navegadores.yml.
 import {firefox,webkit,devices} from 'playwright';
 const B=process.argv[2],only=process.argv[3],O=process.argv[4];
-const P=['es/','en/','es/trabajos/','es/sobre-mi/','es/contacto/','en/work/','en/about/','en/contact/','es/trabajos/crackme/','es/trabajos/citizen/','en/work/tixo-complex/','es/trabajos/picadito/','no-existe/'];
+const P=['es/','en/','es/trabajos/','es/sobre-mi/','es/contacto/','en/work/','en/about/','en/contact/','es/trabajos/crackme/','es/trabajos/citizen/','en/work/tixo-complex/','es/trabajos/picadito/','es/trabajos/trivia-deluxe/','en/work/the-bike-gallery/','es/trabajos/isola/','en/work/laboratorio-victoria/','no-existe/'];
 const cfg={ff:[firefox,{viewport:{width:1440,height:900}}],wk:[webkit,{viewport:{width:1440,height:900}}],ip:[webkit,{...devices['iPhone 14']}],se:[webkit,{...devices['iPhone SE']}]}[only];
 const br=await cfg[0].launch();const ctx=await br.newContext(cfg[1]);const pg=await ctx.newPage();let errs=[];
 pg.on('console',m=>{if(m.type()=='error')errs.push(m.text().slice(0,220))});pg.on('pageerror',e=>errs.push('EXC '+e.message.slice(0,200)));

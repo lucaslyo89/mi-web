@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Trivia Deluxe: el caso, jugable</title>
+<style>
+@font-face{font-family:Baloo;src:url(assets/baloo-2-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Outfit;src:url(assets/outfit-400.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#150837;color:#fff;font:400 17px/1.55 Outfit,system-ui,sans-serif;overflow:hidden}
+button,a.b{font:800 18px/1 Baloo,system-ui,sans-serif;color:inherit;border:0;background:none;cursor:pointer;text-decoration:none}
+:focus-visible{outline:3px solid #3df3ff;outline-offset:4px}
+[hidden]{display:none!important}
+#g{position:relative;height:100%;min-height:480px;overflow:hidden}
+#v{position:absolute;inset:0;overflow:hidden;background:#150837}
+#w{position:absolute;left:0;top:0;width:1125px;height:6010px;transform-origin:0 0;will-change:transform}
+#w>img.t{display:block;width:1125px;height:6010px}
+#w:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:420px;background:linear-gradient(transparent,#150837)}
+.card:focus{outline:0}
+#pw{position:absolute;height:270px;width:auto;filter:drop-shadow(0 12px 8px rgba(0,0,0,.5))}
+#v:before,#v:after{content:"";position:absolute;top:0;bottom:0;width:14%;z-index:2;pointer-events:none}
+#v:before{left:var(--bx,0);background:linear-gradient(90deg,#150837,transparent)}
+#v:after{right:var(--bx,0);background:linear-gradient(-90deg,#150837,transparent)}
+.big{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:4px 30px 0;border-radius:14px;background:linear-gradient(#ffc04a,#ff8a00 48%,#f56a00 52%,#ff9a1f);box-shadow:0 0 0 3px #ffb52b,0 8px 20px rgba(0,0,0,.4);color:#2a0b00;font-size:22px}
+.big:hover{filter:brightness(1.08)}.big:active{transform:translateY(2px)}
+.alt{background:linear-gradient(#8a45e0,#5a1cae);box-shadow:0 0 0 3px #b57bff;color:#fff}
+/* trofeos */
+#tr{position:absolute;z-index:5;left:50%;top:16px;transform:translateX(-50%);display:flex;gap:6px;padding:8px;border-radius:20px;background:rgba(27,9,70,.86);box-shadow:0 0 0 3px #7a3cc9;list-style:none}
+#tr button{width:60px;height:60px;border-radius:13px;background:#2a1064;display:grid;place-items:center}
+#tr button:hover{background:#43199a}
+#tr img{width:50px;height:50px;object-fit:contain;filter:grayscale(1) brightness(.75);opacity:.5;transition:.35s}
+#tr .ok img{filter:none;opacity:1}
+#tr button[aria-current=true]{box-shadow:inset 0 0 0 3px #ffb52b}
+/* dado */
+#dado{position:absolute;z-index:5;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:20px}
+.pl{position:relative;width:170px;height:118px}
+.pl:before{content:"";position:absolute;left:0;right:0;bottom:-8px;height:58px;border-radius:50%;background:radial-gradient(#e33bff,#6a14b0 62%,#3a0c78);border:4px solid #f1a6ff;box-shadow:0 0 34px #c02bff}
+.dw{position:absolute;left:39px;top:6px;perspective:480px}
+.die{position:relative;width:92px;height:92px;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(-28deg)}
+.fa{position:absolute;inset:0;border-radius:16px;background:radial-gradient(circle at 40% 30%,#fff 40%,#d5cfe6);box-shadow:inset 0 0 11px #a79cc9}
+.fa i{position:absolute;width:19%;height:19%;margin:-9.5%;border-radius:50%;background:#1a1328}
+#tirar[disabled]{opacity:.55;cursor:default;filter:none}
+#en{position:absolute;z-index:9;right:16px;top:16px;min-width:48px;min-height:44px;border-radius:12px;background:rgba(27,9,70,.86);box-shadow:0 0 0 3px #7a3cc9;padding-top:3px}
+/* tarjeta */
+.velo{position:absolute;inset:0;z-index:10;display:grid;place-items:center;padding:18px;background:rgba(12,3,34,.72)}
+.card{position:relative;width:min(1080px,100%);max-height:100%;overflow:auto;border-radius:26px;background:linear-gradient(#3b1186,#210a57);box-shadow:0 0 0 4px #ffb52b,0 0 50px rgba(255,157,28,.4)}
+.cap{display:grid;grid-template-columns:1.05fr 1fr}
+.cap>.im{position:relative;min-height:300px;background:#1b0946}
+.cap>.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.tx{padding:34px 36px 36px}
+.tx .n{display:flex;align-items:center;gap:12px;color:#ffc94d;font:800 18px/1 Baloo,sans-serif}
+.tx .n img{width:58px;height:58px}
+h1,h2{font:800 38px/1.05 Baloo,system-ui,sans-serif;color:#ffc94d;text-wrap:balance}
+.tx h2{margin:10px 0 12px}
+.tx p{max-width:62ch}
+.tx dl{display:grid;gap:12px}
+.tx dt{font:800 18px/1.2 Baloo,sans-serif;color:#7df0ff}
+.tx .big{margin-top:24px}
+.cap.largo{grid-template-columns:.8fr 1.2fr}
+.cap.largo dl{grid-template-columns:1fr 1fr;gap:16px 24px;font-size:15.5px;line-height:1.45}
+/* inicio y final */
+.ini{width:min(760px,100%);padding:30px 34px 36px;text-align:center}
+.ini>img{width:min(360px,62%);height:auto}
+.ini p{margin:8px auto 20px;max-width:46ch;font-size:19px}
+.ini h2{font-size:24px;margin-bottom:12px}
+.pe{display:grid;grid-template-columns:repeat(2,minmax(0,190px));justify-content:center;gap:14px;border:0;padding:0;margin-bottom:26px}
+.pe label{position:relative;display:grid;place-items:center;height:156px;border-radius:16px;background:#2a1064;cursor:pointer}
+.pe label:hover{background:#43199a}
+.pe input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.pe img{max-width:78%;height:132px;object-fit:contain}
+.pe label:has(:checked){background:#5a1cae;box-shadow:0 0 0 4px #ffb52b}
+.pe label:has(:focus-visible){outline:3px solid #3df3ff;outline-offset:5px}
+.fila{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+@media(max-width:760px){
+ #tr{top:10px;gap:3px;padding:5px;left:10px;transform:none}#tr button{width:44px;height:44px}#tr img{width:38px;height:38px}
+ #en{right:10px;top:13px}
+ .cap,.cap.largo{grid-template-columns:1fr}.cap>.im{aspect-ratio:16/10;min-height:0}.cap.largo dl{grid-template-columns:1fr}
+ .tx{padding:22px 22px 26px}h1,h2{font-size:30px}
+ .pe label{height:104px}.pe img{height:84px}.ini{padding:22px 18px 26px}
+}
+@media(max-height:620px){.pl{transform:scale(.8);margin-bottom:-14px}.pe label{height:92px}.pe img{height:74px}.ini>img{width:min(240px,44%)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="g">
+ <div id="v" role="img"><div id="w"><img class="t" src="assets/tablero.webp" alt=""><img id="pw" src="assets/peon-AncientEgypt.webp" alt=""></div></div>
+ <ol id="tr"></ol>
+ <button id="en" type="button"></button>
+ <div id="dado"><div class="pl" aria-hidden="true"><div class="dw"><div class="die" id="die"></div></div></div><button class="big" id="tirar" type="button"></button></div>
+ <div id="velo" class="velo"></div>
+ <p id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+</main>
+<script>
+const D={"path": [[478, 5781], [570, 5730], [662.5, 5679.6], [755, 5630], [848, 5579], [755.5, 5528.6], [662, 5478], [570, 5530], [478, 5478], [385.5, 5427.6], [292, 5378], [200, 5328], [292.5, 5277.6], [385, 5226], [292, 5176], [200, 5126], [292.5, 5075.6], [385, 5025.3], [480, 4974], [570, 4924], [662.5, 4974.4], [755, 4924], [848, 4874], [755.5, 4823.6], [662, 4773], [570, 4722], [477.5, 4671.6], [385, 4622], [478, 4571], [570, 4521], [662.5, 4470.6], [755, 4420], [847, 4370], [754.5, 4319.6], [662, 4269], [568, 4218.6], [475, 4168], [567.5, 4117.6], [662, 4068], [755, 4017], [847.5, 3966.6000000000004], [755, 3916], [662, 3866], [569.5, 3916.3999999999996], [478, 3866], [385.5, 3815.6000000000004], [292, 3765], [200, 3714], [292, 3664], [384.5, 3613.7], [292, 3564], [385, 3513], [477.5, 3462.7], [570, 3412.3], [666, 3362], [570, 3312], [477.5, 3261.7], [385, 3210], [292, 3160], [384.5, 3109.7], [478, 3060], [570, 3110], [662.5, 3160.3], [755, 3110], [847.5, 3059.7], [755, 3009], [847.5, 2958.7], [940, 2908], [848, 2858], [755.5, 2807.7], [662, 2758], [568, 2707.7], [666, 2656], [755, 2606], [848, 2556], [940.5, 2505.7], [847, 2455], [755, 2404], [662.5, 2353.7], [570, 2404], [478, 2354], [385.5, 2404.3], [292, 2354], [200, 2304], [292, 2253], [384.5, 2202.7], [292, 2152], [385, 2102], [477.5, 2051.7], [570, 2001.3000000000002], [474, 1952], [385, 1900], [292.5, 1849.6999999999998], [200, 1800], [292, 1749], [384.5, 1698.7], [478, 1749], [570, 1699], [662.5, 1749.3000000000002], [755, 1699], [848, 1648], [755.5, 1597.7], [847, 1548], [755, 1497], [847.5, 1446.7], [940, 1396], [848, 1346], [754, 1295.7], [661.5, 1245.3], [570, 1196], [477.5, 1145.7]], "stops": [20, 36, 54, 71, 89, 110], "pawns": [["AncientEgypt", "Anubis", "Anubis"], ["Friends", "Marco dorado", "Golden frame"]], "caps": {"es": [{"t": "Contexto", "p": ["Trivia Deluxe es un juego de preguntas de etermax para celular, lanzado en 2021 y ambientado en un programa de televisión. Dos personas compiten: tiran el dado, avanzan por el tablero, responden preguntas y juntan seis trofeos para llegar primero al podio."]}, {"t": "Problema", "p": ["Cada pantalla tenía que sentirse como parte de un show, con luces, telón y premios, y entenderse de un vistazo en un celular. Además, algunas funciones ya existían en otros juegos de etermax, como la racha de premios y las ofertas por pasos, y había que llevarlas a este mundo sin que parecieran prestadas."]}, {"t": "Mi rol", "p": ["Fui parte del equipo de trabajo de etermax que hizo el juego, y las pantallas son un trabajo en conjunto. Dentro del equipo ilustré los seis trofeos, el tema de Egipto completo (ícono, peón y marco de perfil), el ícono de deportistas, el peón con forma de marco dorado y el marco de perfil base."]}, {"t": "Proceso", "l": [["Seis trofeos, una escalera", "Partí de una copa simple y la fui enriqueciendo. El cobre, la plata, el oro y el diamante cuentan cuánto falta para el podio sin leer un número."], ["Del objeto a la copa", "En el tablero anterior, cada zona tenía una figura distinta, como un globo terráqueo. Al pasar todas a copas, se reconocen al instante como algo para ganar."], ["Primero el movimiento", "La pantalla de versus se probó animada y en gris: cómo entran los paneles, cuánto dura la búsqueda y cuándo aparece el rival. Con el ritmo resuelto, llegaron el color y las luces."], ["Elegir un tema", "La lista de botones pasó a tres tarjetas, primero violetas y después celestes. Con el ícono grande y el marco de luces, elegir también es parte del show."], ["Probar en su lugar", "El peón y el marco de Egipto se miraron dentro del juego: uno parado en el tablero, el otro alrededor de la foto de perfil. Tenían que reconocerse también en tamaño chico."], ["La oferta sube al escenario", "La oferta por pasos ya funcionaba en otro juego. Se mantuvo la mecánica y cambió el mundo: telón, neón y un premio final que se ve desde el primer paso."]]}, {"t": "Qué se mejoró", "l": [["Siempre se ve lo que falta", "Trofeos, fases, pasos y ligas muestran el avance de la misma manera: lo ganado se enciende y lo que sigue queda a la vista."], ["El premio se anticipa", "Las cartas pasan del violeta al dorado a medida que avanza la racha. Se entiende que lo que viene vale más antes de dar vuelta la primera."], ["Premios para mostrar", "Los peones y los marcos se ganan y se usan en la partida. Se presentan sobre un escenario, con luz propia, como el gran premio de un programa."]]}, {"t": "Resultado", "p": ["Trivia Deluxe salió para iOS y Android en noviembre de 2021. De la búsqueda de rival a la pantalla de victoria, todo habla el mismo idioma: neón, volumen y brillo de estudio de televisión."]}], "en": [{"t": "Context", "p": ["Trivia Deluxe is a mobile trivia game by etermax, launched in 2021 and set in a TV show. Two people compete: they roll the dice, move along the board, answer questions and collect six trophies to reach the podium first."]}, {"t": "Problem", "p": ["Every screen had to feel like part of a show, with lights, curtains and prizes, and still be clear at a glance on a phone. Some features also existed in other etermax games, such as the prize streak and the step-by-step offers, and had to fit this world without looking borrowed."]}, {"t": "My role", "p": ["I was part of the etermax team that made the game, and the screens are a joint effort. Within the team, I illustrated the six trophies, the full Egypt topic (icon, pawn and profile frame), the athletes icon, the golden frame pawn and the base profile frame."]}, {"t": "Process", "l": [["Six trophies, one ladder", "I started with a simple cup and made it richer step by step. Copper, silver, gold and diamond show how close the podium is without reading a number."], ["From object to cup", "On the earlier board, each area had a different figure, such as a globe. Turning them all into cups makes them instantly read as something to win."], ["Motion first", "The versus screen was tested in motion and in gray: how the panels come in, how long the search lasts and when the opponent appears. Once the rhythm worked, color and lights came in."], ["Choosing a topic", "The list of buttons became three cards, first purple and then light blue. With a large icon and a frame of lights, choosing is part of the show too."], ["Testing in place", "The Egypt pawn and frame were checked inside the game: one standing on the board, the other around the profile picture. They had to be recognizable at a small size too."], ["The offer takes the stage", "The step-by-step offer already worked in another game. The mechanics stayed and the world changed: curtains, neon and a final prize you can see from the first step."]]}, {"t": "What improved", "l": [["You always see what is left", "Trophies, stages, steps and leagues show progress the same way: what you have won lights up and what comes next stays in sight."], ["The prize builds up", "Cards go from purple to gold as the streak advances. You can tell the next one is worth more before flipping the first."], ["Prizes worth showing", "Pawns and frames are won and then used in the match. They are presented on a stage with their own spotlight, like the grand prize on a show."]]}, {"t": "Outcome", "p": ["Trivia Deluxe launched on iOS and Android in November 2021. From the search for an opponent to the victory screen, everything speaks the same language: neon, volume and TV studio shine."]}]}, "ui": {"es": {"elegi": "Elegí tu peón", "empezar": "Empezar", "tirar": "Tirar el dado", "seguir": "Volver al tablero", "fin": "Ver el podio", "otra": "Jugar de nuevo", "caso": "Ver el caso completo", "gano": "¡Llegaste al podio!", "ganot": "Juntaste los seis trofeos y recorriste todo el proyecto.", "intro": "Tirá el dado y recorré el proyecto. Cada trofeo abre una parte.", "trofeo": "Trofeo", "falta": "sin ganar", "cerrar": "Cerrar", "tablero": "Tablero de Trivia Deluxe"}, "en": {"elegi": "Choose your pawn", "empezar": "Start", "tirar": "Roll the dice", "seguir": "Back to the board", "fin": "Go to the podium", "otra": "Play again", "caso": "See the full case", "gano": "You reached the podium!", "ganot": "You collected all six trophies and walked through the whole project.", "intro": "Roll the dice and walk through the project. Each trophy opens a part.", "trofeo": "Trophy", "falta": "not won yet", "cerrar": "Close", "tablero": "Trivia Deluxe board"}}};
+const $=s=>document.querySelector(s),P=D.path,S=D.stops,N=P.length;
+const q=new URLSearchParams(location.search);
+let lang=q.get('lang')==='en'?'en':'es',pawn='AncientEgypt',pos=0,won=new Set(),next=0,busy=false,view=null;
+const casoURL=q.get('caso');// ?caso=/trabajos/trivia-deluxe#caso
+const U=()=>D.ui[lang],calm=matchMedia('(prefers-reduced-motion:reduce)');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const btn=(c,x,f)=>{const b=el('button',c,x);b.type='button';b.onclick=f;return b};
+/* dado */
+const PIP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]},FT={1:'',6:'rotateY(180deg)',2:'rotateY(90deg)',5:'rotateY(-90deg)',3:'rotateX(90deg)',4:'rotateX(-90deg)'},R={1:[0,0],6:[0,180],2:[0,-90],5:[0,90],3:[-90,0],4:[90,0]};
+for(const n in FT){const f=el('div','fa');f.style.transform=FT[n]+' translateZ(45px)';for(const k of PIP[n]){const i=el('i');i.style.left=[24,50,76][k%3]+'%';i.style.top=[24,50,76][Math.floor(k/3)]+'%';f.append(i)}$('#die').append(f)}
+let rx=0,ry=0;const die=(x,y,z=0)=>$('#die').style.transform=`translateY(${z}px) rotateX(-24deg) rotateY(-28deg) rotateX(${x}deg) rotateY(${y}deg)`;
+/* cámara */
+let camY=null;
+const at=i=>{i=Math.max(0,Math.min(N-1,i));const a=Math.floor(i),b=Math.min(a+1,N-1),f=i-a,e=f*f*(3-2*f);return[P[a][0]+(P[b][0]-P[a][0])*e,P[a][1]+(P[b][1]-P[a][1])*e-Math.sin(f*Math.PI)*34]};
+const avg=i=>{let s=0;for(let k=-3;k<=3;k++)s+=at(i+k)[1];return s/7};
+function draw(){const W=$('#v').clientWidth,H=$('#v').clientHeight,sc=Math.min(1,Math.max(W/1125,.42),W>1125?1:W/1125);const s=Math.max(sc,Math.min(1,H/1500)),bw=1125*s,x=(W-bw)/2;
+ const [px,py]=at(pos);camY=avg(pos);const lo=pos>S[5]-6?0:-40;const Y=Math.max(lo,Math.min(6010*s-H+ (H*.12),camY*s-H*.5));
+ $('#w').style.transform=`translate(${x}px,${-Y}px) scale(${s})`;$('#v').style.setProperty('--bx',Math.max(0,x)+'px');
+ const w=$('#pw');w.style.left=px-(w.offsetWidth||146)/2+'px';w.style.top=py+26-270+'px'}
+const anim=(ms,f)=>new Promise(r=>{if(calm.matches||document.hidden){f(1);return r()}const t0=performance.now();const k=t=>{const v=Math.min(1,(t-t0)/ms);f(v);v<1?requestAnimationFrame(k):r()};requestAnimationFrame(k)});
+const io=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+/* jugada */
+async function go(to){const from=pos;await anim(Math.min(3200,500+Math.abs(to-from)*110),v=>{pos=from+(to-from)*io(v);draw()});pos=to;draw()}
+async function roll(){if(busy)return;busy=true;$('#tirar').disabled=true;
+ if(next>5){await go(N-1);busy=false;return podium()}
+ const n=next+1,[bx,by]=R[n],ax=rx,ay=ry,tx=bx+720,ty=by+360;
+ await anim(900,v=>{const e=1-Math.pow(1-v,3);die(ax+(tx-ax)*e,ay+(ty-ay)*e,-46*Math.sin(Math.PI*v))});rx=bx;ry=by;die(rx,ry);
+ await go(S[next]);busy=false;chapter(next)}
+async function jump(i){if(busy||view)return;busy=true;$('#tirar').disabled=true;await go(S[i]);busy=false;chapter(i)}
+/* pantallas */
+let opener=null;
+function show(card,label){const v=$('#velo');v.replaceChildren(card);v.hidden=false;card.setAttribute('role','dialog');card.setAttribute('aria-modal','true');card.setAttribute('aria-label',label);for(const s of ['#tr','#en','#dado'])$(s).inert=s!=='#en'||view!=='ini';card.tabIndex=-1;card.focus({preventScroll:true})}
+function close(){view=null;$('#velo').hidden=true;for(const s of ['#tr','#en','#dado'])$(s).inert=false;hud();$('#tirar').disabled=false;$('#tirar').focus({preventScroll:true})}
+function chapter(i){view='c'+i;const nuevo=!won.has(i);won.add(i);while(won.has(next))next++;hud(i);const c=D.caps[lang][i],k=el('section','card'),g=el('div','cap'+(c.l&&c.l.length>3?' largo':''));
+ const im=el('div','im'),pic=el('img');pic.src=`assets/capitulo-${i+1}.webp`;pic.alt='';im.append(pic);
+ const x=el('div','tx'),n=el('div','n'),t=el('img');t.src=`assets/trofeo-${i+1}.webp`;t.alt='';n.append(t,`${U().trofeo} ${i+1} / 6`);x.append(n,el('h2','',c.t));
+ if(c.p)for(const p of c.p)x.append(el('p','',p));if(c.l){const d=el('dl');for(const [a,b] of c.l){const w=el('div');w.append(el('dt','',a),el('dd','',b));d.append(w)}x.append(d)}
+ x.append(btn('big',next>5?U().fin:U().seguir,()=>{close();if(next>5&&won.size===6&&nuevo)roll()}));g.append(im,x);k.append(g);show(k,c.t);$('#live').textContent=`${U().trofeo} ${i+1} / 6. ${c.t}`}
+function start(){view='ini';const k=el('section','card ini'),l=el('img');l.src='assets/logo.webp';l.alt='Trivia Deluxe';l.width=1100;l.height=679;
+ const f=el('fieldset','pe');for(const [id,es,en] of D.pawns){const a=el('label'),r=el('input');r.type='radio';r.name='peon';r.checked=id===pawn;r.setAttribute('aria-label',lang==='es'?es:en);r.onchange=()=>{pawn=id;$('#pw').src=`assets/peon-${id}.webp`};const m=el('img');m.src=`assets/peon-${id}.webp`;m.alt='';a.append(r,m);f.append(a)}f.setAttribute('aria-label',U().elegi);
+ k.append(l,el('p','',U().intro),el('h2','',U().elegi),f,btn('big',U().empezar,close));show(k,'Trivia Deluxe')}
+function podium(){view='fin';const k=el('section','card ini'),l=el('img');l.src='assets/logo.webp';l.alt='';l.width=1100;l.height=679;const r=el('div','fila');
+ r.append(btn('big',U().otra,()=>{won.clear();next=0;pos=0;rx=ry=0;die(0,0);draw();start();hud()}));
+ const b=btn('big alt',U().caso,()=>{if(window.parent!==window)parent.postMessage({tipo:'trivia-deluxe:ver-caso'},location.origin);else if(casoURL&&casoURL.startsWith('/')&&!casoURL.startsWith('//'))location.href=casoURL});
+ if(window.parent!==window||casoURL)r.append(b);k.append(l,el('h1','',U().gano),el('p','',U().ganot),r);show(k,U().gano);$('#live').textContent=U().gano}
+function hud(cur){document.documentElement.lang=lang;const o=$('#tr');o.replaceChildren();for(let i=0;i<6;i++){const c=D.caps[lang][i].t,b=btn(won.has(i)?'ok':'','',()=>jump(i));b.title=c;b.setAttribute('aria-label',`${c}. ${U().trofeo} ${i+1}${won.has(i)?'':', '+U().falta}`);if(i===cur)b.setAttribute('aria-current','true');const m=el('img');m.src=`assets/trofeo-${i+1}.webp`;m.alt='';b.append(m);const l=el('li');l.append(b);o.append(l)}
+ $('#tirar').textContent=next>5?U().fin:U().tirar;$('#en').textContent=lang==='es'?'EN':'ES';$('#en').setAttribute('aria-label',lang==='es'?'Switch to English':'Cambiar a español');$('#v').setAttribute('aria-label',U().tablero)}
+$('#tirar').onclick=roll;$('.pl').onclick=()=>$('#tirar').click();
+$('#en').onclick=()=>{lang=lang==='es'?'en':'es';hud();if(view==='ini')start()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&view&&view[0]==='c')close()});
+addEventListener('resize',draw);$('#pw').onload=draw;
+hud();draw();start();
+</script>
+</body>
+</html>

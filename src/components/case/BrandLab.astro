@@ -1,0 +1,113 @@
+---
+/** Be+: laboratorio de marca. Se elige un nombre, se lo ve en uso, se prueba un color y aparece la fórmula final. */
+import agua from '../../assets/projects/laboratorio-victoria/interactivo/agua-azul.webp?url';
+import type { Lang } from '../../i18n/utils';
+const files = import.meta.glob<string>('../../assets/projects/laboratorio-victoria/interactivo/*.webp', { query: '?url', import: 'default', eager: true });
+const img = (name: string) => files[`../../assets/projects/laboratorio-victoria/interactivo/${name}.webp`];
+const { lang } = Astro.props as { lang: Lang };
+const T = {
+  es: { label: 'Laboratorio de marca', t1: 'Cinco nombres, una sola marca', p1: 'Son las cinco propuestas originales. Tocá una muestra para verla en uso.', pick: 'Elegir esta', other: 'Ver otra',
+    t2: 'Ahora, el color', p2: 'Be+ pasó por tres ensayos de azul. ¿Con cuál te quedás?', t3: 'La fórmula final', again: 'Probar de nuevo', test: 'Ensayo',
+    yes: 'Elegiste el mismo nombre que el laboratorio: Be+.', no: 'Vos elegiste {n}. El laboratorio eligió Be+.', end: 'El color definitivo salió de los ensayos: agua, azul profundo y celeste.',
+    names: { piur: ['Piur', 'Naturalmente vos', 'Minúsculas redondas y tonos naturales.'], be: ['Be+', 'Viví libre de todo', 'Dos letras y un signo. El más corto de los cinco.'], must: ['Must', 'Hacer bien te hace bien', 'Mayúsculas firmes y color plano.'], think: ['Think', 'Sos parte de todo', 'Una firma manuscrita, más cercana.'], faith: ['Faith', 'El cuidado comienza en vos', 'Letra con remates, la más clásica.'] } },
+  en: { label: 'Brand lab', t1: 'Five names, one brand', p1: 'These are the five original proposals. Tap a sample to see it in use.', pick: 'Choose this one', other: 'See another',
+    t2: 'Now, the color', p2: 'Be+ went through three blue tests. Which one do you pick?', t3: 'The final formula', again: 'Try again', test: 'Test',
+    yes: 'You chose the same name as the lab: Be+.', no: 'You chose {n}. The lab chose Be+.', end: 'The final color came out of the tests: water, deep blue and light blue.',
+    names: { piur: ['Piur', '“Naturally you”', 'Round lowercase letters and natural tones.'], be: ['Be+', '“Live free of everything”', 'Two letters and a sign. The shortest of the five.'], must: ['Must', '“Doing good does you good”', 'Solid capitals and flat color.'], think: ['Think', '“You are part of everything”', 'A handwritten signature, closer to people.'], faith: ['Faith', '“Care begins with you”', 'Serif lettering, the most classic one.'] } },
+}[lang];
+---
+<section class="case-extra lab" data-before="mejoras-1" hidden aria-label={T.label} style={`--agua:url("${agua}")`} data-yes={T.yes} data-no={T.no} data-end={T.end}>
+  <div data-step="name">
+    <h3 tabindex="-1">{T.t1}</h3><p>{T.p1}</p>
+    <ul class="lab-mesa">
+      {Object.entries(T.names).map(([k, [name, phrase, idea]]) => (
+        <li><button class="lab-plato" type="button" data-name={name} data-phrase={phrase} data-idea={idea} data-sheet={img(`lamina-${k}`)}><img src={img(`plato-${k}`)} alt="" width="560" height="576" loading="lazy" /><span>{name}</span></button></li>
+      ))}
+    </ul>
+  </div>
+  <div data-step="sheet" class="lab-ficha" hidden>
+    <img class="lab-lamina" alt="" width="1600" height="900" />
+    <div><h3 tabindex="-1" data-f="name"></h3><p data-f="phrase"></p><p data-f="idea"></p>
+      <div class="lab-acc"><button class="lab-b" type="button" data-go="color">{T.pick}</button><button class="lab-b sec" type="button" data-go="name">{T.other}</button></div></div>
+  </div>
+  <div data-step="color" hidden>
+    <h3 tabindex="-1">{T.t2}</h3><p>{T.p2}</p>
+    <ul class="lab-mesa">
+      {[1, 2, 3].map((n) => <li><button class="lab-plato" type="button" data-color><img src={img(`color-${n}`)} alt="" width="560" height="576" loading="lazy" /><span>{T.test} {n}</span></button></li>)}
+    </ul>
+  </div>
+  <div data-step="final" class="lab-final" hidden>
+    <svg viewBox="770 374 387 260" aria-hidden="true"><path d="M 932.566406 516.035156 C 936.511719 526.128906 938.507812 537.148438 938.507812 548.765625 C 938.507812 560.398438 936.511719 571.4375 932.566406 581.554688 C 928.597656 591.710938 922.984375 600.632812 915.914062 608.054688 C 908.757812 615.515625 900.0625 621.476562 890.050781 625.753906 C 879.996094 630.050781 868.667969 632.230469 856.355469 632.230469 C 844.863281 632.230469 833.515625 629.597656 822.660156 624.398438 C 815.054688 620.777344 808.394531 615.886719 802.738281 609.78125 L 802.738281 624.234375 C 802.738281 626.492188 800.890625 628.34375 798.628906 628.34375 L 776.691406 628.34375 C 774.433594 628.34375 772.582031 626.492188 772.582031 624.234375 L 772.582031 380.433594 C 772.582031 378.171875 774.433594 376.320312 776.691406 376.320312 L 798.628906 376.320312 C 800.890625 376.320312 802.738281 378.171875 802.738281 380.433594 L 802.738281 488.21875 C 808.371094 482.050781 815.035156 477.054688 822.621094 473.335938 C 833.453125 468.03125 844.804688 465.339844 856.355469 465.339844 C 868.691406 465.339844 880.039062 467.515625 890.050781 471.792969 C 900 476.027344 908.71875 481.992188 915.914062 489.515625 C 923.007812 496.894531 928.597656 505.816406 932.566406 516.035156 "/><path d="M 1100.363281 513.710938 C 1103.589844 523.148438 1105.214844 533.324219 1105.214844 543.953125 L 1105.214844 548.742188 C 1105.214844 550.882812 1105.089844 552.855469 1104.84375 554.746094 C 1104.578125 556.78125 1102.851562 558.324219 1100.773438 558.324219 L 980.628906 558.324219 C 981.1875 563.792969 982.5 568.972656 984.535156 573.804688 C 987.066406 579.890625 990.644531 585.273438 995.207031 589.839844 C 999.707031 594.363281 1005.117188 598 1011.261719 600.671875 C 1017.328125 603.324219 1024.007812 604.683594 1031.144531 604.683594 C 1041.625 604.683594 1050.753906 602.257812 1058.277344 597.445312 C 1065.90625 592.636719 1071.808594 586.960938 1075.816406 580.585938 C 1076.433594 579.601562 1077.441406 578.941406 1078.589844 578.738281 C 1079.722656 578.554688 1080.914062 578.839844 1081.820312 579.539062 L 1098.203125 592.367188 C 1099.066406 593.046875 1099.621094 594.054688 1099.765625 595.121094 C 1099.890625 596.210938 1099.582031 597.320312 1098.902344 598.164062 C 1089.507812 610.007812 1079.003906 618.621094 1067.652344 623.738281 C 1056.304688 628.898438 1044.011719 631.511719 1031.144531 631.511719 C 1019.546875 631.511719 1008.589844 629.394531 998.578125 625.238281 C 988.609375 621.085938 979.890625 615.207031 972.652344 607.765625 C 965.457031 600.34375 959.703125 591.484375 955.589844 581.453125 C 951.480469 571.398438 949.382812 560.296875 949.382812 548.414062 C 949.382812 536.613281 951.417969 525.53125 955.40625 515.480469 C 959.496094 505.34375 965.171875 496.464844 972.324219 489.101562 C 979.5625 481.660156 988.113281 475.78125 997.734375 471.648438 C 1007.316406 467.496094 1017.921875 465.378906 1029.230469 465.378906 C 1041.566406 465.378906 1052.605469 467.496094 1062 471.671875 C 1071.476562 475.824219 1079.515625 481.578125 1085.890625 488.753906 C 1092.179688 495.785156 1097.050781 504.191406 1100.363281 513.691406 Z M 1100.363281 513.710938 "/><path d="M 1154.511719 428.804688 L 1154.511719 442.109375 C 1154.511719 444.371094 1152.664062 446.21875 1150.402344 446.21875 L 1128.425781 446.21875 L 1128.425781 468.195312 C 1128.425781 470.457031 1126.574219 472.308594 1124.3125 472.308594 L 1111.011719 472.308594 C 1108.75 472.308594 1106.898438 470.457031 1106.898438 468.195312 L 1106.898438 446.21875 L 1084.921875 446.21875 C 1082.660156 446.21875 1080.8125 444.371094 1080.8125 442.109375 L 1080.8125 428.804688 C 1080.8125 426.542969 1082.660156 424.695312 1084.921875 424.695312 L 1106.898438 424.695312 L 1106.898438 402.71875 C 1106.898438 400.457031 1108.75 398.605469 1111.011719 398.605469 L 1124.3125 398.605469 C 1126.574219 398.605469 1128.425781 400.457031 1128.425781 402.71875 L 1128.425781 424.695312 L 1150.402344 424.695312 C 1152.664062 424.695312 1154.511719 426.542969 1154.511719 428.804688 "/></svg>
+    <h3 tabindex="-1">{T.t3}</h3><p data-f="verdict"></p>
+    <div class="lab-acc"><button class="lab-b" type="button" data-go="name">{T.again}</button></div>
+  </div>
+</section>
+<script>
+  const lab = document.querySelector<HTMLElement>('.lab');
+  if (lab) {
+    const $ = <T extends HTMLElement = HTMLElement>(s: string) => lab.querySelector<T>(s)!;
+    const steps = [...lab.querySelectorAll<HTMLElement>('[data-step]')];
+    let chosen = 'Be+';
+    const go = (step: string) => {
+      steps.forEach((s) => { s.hidden = s.dataset.step !== step; s.classList.remove('entra'); });
+      const now = steps.find((s) => s.dataset.step === step)!;
+      void now.offsetWidth; now.classList.add('entra');
+      lab.classList.toggle('es-final', step === 'final');
+      window.dispatchEvent(new Event('scroll')); // el logo fijo vuelve a mirar qué fondo tiene debajo
+      now.querySelector('h3')!.focus({ preventScroll: true });
+      // En el celular los pasos cambian de alto: se vuelve al principio del bloque si quedó arriba
+      if (lab.getBoundingClientRect().top < 0) lab.scrollIntoView();
+    };
+    lab.querySelectorAll<HTMLElement>('[data-sheet]').forEach((b) => b.addEventListener('click', () => {
+      const d = b.dataset, sheet = $<HTMLImageElement>('.lab-lamina');
+      chosen = d.name!;
+      sheet.src = d.sheet!; sheet.alt = `${d.name}. ${d.phrase}`;
+      for (const k of ['name', 'phrase', 'idea']) $(`[data-f="${k}"]`).textContent = d[k]!;
+      go('sheet');
+    }));
+    lab.querySelectorAll('[data-color]').forEach((b) => b.addEventListener('click', () => {
+      $('[data-f="verdict"]').textContent = `${chosen === 'Be+' ? lab.dataset.yes : lab.dataset.no!.replace('{n}', chosen)} ${lab.dataset.end}`;
+      go('final');
+    }));
+    lab.querySelectorAll<HTMLElement>('[data-go]').forEach((b) => b.addEventListener('click', () => go(b.dataset.go!)));
+  }
+</script>
+<style>
+  .lab{--azul:#084583;--celeste:#9ACEF7;--fondo:#E6EFF7;--tinta:#0B2B4C;position:relative;background:var(--fondo);color:var(--tinta);overflow:hidden;padding:clamp(40px,6vw,96px) clamp(20px,5vw,80px);min-height:min(100svh,900px);box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
+  .lab *{box-sizing:border-box}
+  .lab h3{margin:0;font-size:clamp(30px,4.2vw,60px);line-height:1.05;font-weight:500;color:var(--azul);text-wrap:balance;letter-spacing:-.01em}
+  .lab h3:focus{outline:none}
+  .lab p{margin:12px 0 0;font-size:clamp(17px,1.5vw,22px);line-height:1.4;max-width:46ch}
+  .lab [hidden]{display:none!important}
+  .lab-mesa{list-style:none;margin:clamp(24px,4vw,56px) 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,1.6vw,28px)}
+  .lab-mesa li{width:clamp(130px,15vw,260px)}
+  .lab-plato{appearance:none;border:0;background:none;padding:0;width:100%;font:inherit;color:inherit;cursor:pointer;display:block;text-align:center;border-radius:20px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .lab-plato img{border:0;display:block;width:100%;height:auto}
+  .lab-plato span{display:block;font-size:clamp(16px,1.3vw,20px);line-height:1.25;color:var(--azul)}
+  @media (hover:hover){.lab-plato:hover{transform:translateY(-10px) rotate(-3deg)}}
+  .lab-plato:active{transform:scale(.96)}
+  .lab :focus-visible{outline:3px solid var(--azul);outline-offset:4px}
+  .lab-ficha{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+  .lab-lamina{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:6px}
+  .lab-ficha.entra .lab-lamina{animation:lab-gota .9s cubic-bezier(.3,.7,.2,1) both}
+  @keyframes lab-gota{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
+  .lab-acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .lab-b{appearance:none;border:2px solid var(--azul);background:var(--azul);color:#fff;font:inherit;font-weight:600;font-size:18px;min-height:48px;padding:8px 24px;border-radius:99px;cursor:pointer}
+  .lab-b.sec{background:none;color:var(--azul)}
+  .lab-final{position:relative;color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .lab.es-final{background:var(--azul) var(--agua) center/cover}
+  .lab.es-final::before{content:"";position:absolute;inset:0;background:rgba(5,28,92,.28)}
+  .lab-final svg{width:clamp(180px,24vw,360px);fill:var(--celeste);overflow:visible;margin-bottom:28px}
+  .lab-final h3{color:#fff}
+  .lab-final .lab-acc{justify-content:center}
+  .lab-final .lab-b{background:#fff;border-color:#fff;color:var(--azul)}
+  .lab-final :focus-visible{outline-color:#fff}
+  .lab-final.entra path{animation:lab-letra .8s cubic-bezier(.2,1.3,.4,1) both;transform-box:fill-box;transform-origin:center}
+  .lab-final.entra path:nth-child(2){animation-delay:.15s}
+  .lab-final.entra path:nth-child(3){animation-name:lab-mas;animation-delay:.4s}
+  @keyframes lab-letra{from{opacity:0;transform:translateY(40px)}}
+  @keyframes lab-mas{from{opacity:0;transform:rotate(180deg) scale(.2)}}
+  @media (max-width:760px){.lab-ficha{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){.lab *{animation:none!important;transition:none!important}.lab-plato:hover{transform:none}}
+  .lab[hidden] { display: none; }
+</style>

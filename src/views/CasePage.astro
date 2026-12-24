@@ -10,11 +10,17 @@
  *   deslizar para pasar; en el celular también se puede pellizcar para acercar.
  * - Videos (`videos` en el Markdown): reemplazan a una imagen, que queda de póster. Se reproducen solo en pantalla,
  *   tienen botón de pausa y con movimiento reducido no se cargan: queda la imagen.
+ * - Pieza interactiva (`extra` en el Markdown): un componente propio del caso, de src/components/case/. Va al principio
+ *   del cuerpo, en el lugar de una imagen (data-replace) o antes de la sección de una imagen (data-before).
  */
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Categories from '../components/Categories.astro';
 import Viewer from '../components/Viewer.astro';
+import TriviaGame from '../components/case/TriviaGame.astro';
+import BikeRide from '../components/case/BikeRide.astro';
+import IsolaMagazine from '../components/case/IsolaMagazine.astro';
+import BrandLab from '../components/case/BrandLab.astro';
 import Base from '../layouts/Base.astro';
 import { t, url, projectUrl, type Lang } from '../i18n/utils';
 import type { Project } from '../data/projects';
@@ -60,7 +66,11 @@ const alternates = otherSlugExists
         {d.link && <div><dt>{t(lang, 'case.link')}</dt><dd><a class="case__link" href={d.link.href} target="_blank" rel="noopener">{d.link.label} <span aria-hidden="true">↗</span></a></dd></div>}
       </dl>
       <div class="case__body" data-videos={videos.length ? JSON.stringify(videos) : undefined} data-pause={t(lang, 'case.pause')} data-play={t(lang, 'case.play')}>
+        {d.extra === 'trivia' && <TriviaGame lang={lang} />}
         <Content />
+        {d.extra === 'bici' && <BikeRide lang={lang} />}
+        {d.extra === 'revista' && <IsolaMagazine lang={lang} />}
+        {d.extra === 'laboratorio' && <BrandLab lang={lang} />}
       </div>
     </div>
   </article>
@@ -83,8 +93,30 @@ const alternates = otherSlugExists
 <script>
   import { initViewer } from '../scripts/viewer';
 
-  // Videos: la imagen queda debajo de póster (con sus tamaños adaptables) y el video aparece al reproducirse.
   const body = document.querySelector<HTMLElement>('.case__body');
+  const imageOf = (name: string) => [...(body?.querySelectorAll<HTMLImageElement>(':scope > p > img') ?? [])].find((i) => decodeURIComponent(i.getAttribute('src') ?? '').includes(`/${name}.`));
+
+  // Pieza interactiva: toma su lugar en el cuerpo. Sin JavaScript queda oculta y se ve la imagen.
+  body?.querySelectorAll<HTMLElement>('.case-extra[hidden]').forEach((extra) => {
+    const target = imageOf(extra.dataset.replace ?? extra.dataset.before ?? '')?.parentElement;
+    if (!target) return;
+    if (extra.dataset.replace) target.replaceWith(extra);
+    else {
+      let start: Element = target;
+      while (start.tagName !== 'H2' && start.previousElementSibling) start = start.previousElementSibling;
+      start.before(extra);
+    }
+    extra.hidden = false;
+    extra.querySelector('.rec')?.dispatchEvent(new Event('case:placed'));
+  });
+
+  // Dos imágenes de distinta proporción a la par: el ancho se reparte para que queden de la misma altura.
+  body?.querySelectorAll<HTMLElement>(':scope > p:has(> img:nth-child(2):last-child)').forEach((p) => {
+    const [a, b] = [...p.querySelectorAll('img')].map((i) => Number(i.getAttribute('width')) / Number(i.getAttribute('height')));
+    if (Math.abs(a - b) > 0.05) p.style.setProperty('--pair', `minmax(0, ${a}fr) minmax(0, ${b}fr)`);
+  });
+
+  // Videos: la imagen queda debajo de póster (con sus tamaños adaptables) y el video aparece al reproducirse.
   const videos: { image: string; src: string; label: string }[] = JSON.parse(body?.dataset.videos ?? '[]');
   if (body && videos.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const seen = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
@@ -191,14 +223,18 @@ const alternates = otherSlugExists
   /* Imágenes */
   .case__body > :global(p:has(> :is(img, .case-video))) { grid-column: 2 / 4; max-width: none; margin-block: var(--space-16); }
   .case__body > :global(p:has(> :is(img, .case-video)) + p:has(> :is(img, .case-video))) { margin-top: calc(var(--space-8) - var(--space-16)); }
-  .case__body :global(img) { display: block; width: 100%; height: auto; border-radius: var(--radius-md); outline: 1px solid rgba(0, 26, 51, 0.08); outline-offset: -1px; }
-  .case__body > :global(p:has(> :is(img, .case-video):nth-child(2))) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); align-items: start; }
+  .case__body > :global(p img) { display: block; width: 100%; height: auto; border-radius: var(--radius-md); outline: 1px solid rgba(0, 26, 51, 0.08); outline-offset: -1px; }
+  .case__body > :global(p:has(> :is(img, .case-video):nth-child(2))) { display: grid; grid-template-columns: var(--pair, repeat(2, minmax(0, 1fr))); gap: var(--space-8); align-items: start; }
   .case__body > :global(p:has(> :is(img, .case-video):nth-child(3))) {
     grid-column: 1 / -1; display: flex; justify-content: safe center; align-items: center; gap: clamp(20px, 2.6vw, 44px);
     padding: var(--space-24) var(--container-pad); background: var(--tone); overflow-x: auto; overscroll-behavior-x: contain;
   }
   .case__body > :global(p:has(> :is(img, .case-video):nth-child(3)) > :is(img, .case-video)) { flex: 0 1 250px; min-width: 170px; border-radius: var(--radius-lg); }
   .case__body > :global(p:has(> :is(img, .case-video):nth-child(3)) > :nth-child(even)) { translate: 0 var(--space-8); }
+
+  /* Pieza interactiva: a todo el ancho de la ventana */
+  .case__body > :global(.case-extra) { grid-column: 1 / -1; max-width: none; margin-block: var(--space-16); }
+  .case__body > :global(.case-extra:first-child) { margin-top: 0; }
 
   /* Videos: el póster define el tamaño; el video lo cubre al arrancar */
   .case__body :global(.case-video) { position: relative; display: block; overflow: hidden; border-radius: var(--radius-md); }
@@ -257,6 +293,7 @@ const alternates = otherSlugExists
     .case__body > :global(h2) { margin: 0 0 var(--space-3); }
     .case__body > :global(:not(h2) + h2) { margin-top: var(--space-8); }
     .case__body > :global(:not(h2) + h2 + *) { margin-top: 0; }
+    .case__body > :global(.case-extra) { grid-column: 1 / -1; margin-block: var(--space-8) var(--space-12); }
     .case__body > :global(p:has(> :is(img, .case-video))) { margin-block: var(--space-8) var(--space-12); }
     .case__body > :global(p:has(> :is(img, .case-video):nth-child(2))) { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
     .case__body > :global(p:has(> :is(img, .case-video)) + p:has(> :is(img, .case-video))) { margin-top: calc(var(--space-4) - var(--space-12)); }

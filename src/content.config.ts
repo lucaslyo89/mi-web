@@ -37,6 +37,8 @@ const projects = defineCollection({
       link: z.object({ label: z.string(), href: z.url() }).optional(),
       /** Videos que reemplazan a una imagen del cuerpo (la imagen queda de póster). `src` es relativo a public/. */
       videos: z.array(z.object({ image: z.string(), src: z.string(), label: z.string() })).default([]),
+      /** Pieza interactiva propia del caso (src/components/case/). */
+      extra: z.enum(['trivia', 'bici', 'revista', 'laboratorio']).optional(),
       draft: z.boolean().default(false),
     }),
 });

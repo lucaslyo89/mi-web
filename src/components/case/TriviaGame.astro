@@ -1,0 +1,51 @@
+---
+/** Trivia Deluxe: el caso, jugable (public/juegos/trivia-deluxe). El juego se descarga recién al tocar el botón. */
+import { Image } from 'astro:assets';
+import fondo from '../../assets/projects/trivia-deluxe/encabezado-2.jpg';
+import { withBase, type Lang } from '../../i18n/utils';
+const { lang } = Astro.props as { lang: Lang };
+const T = {
+  es: { title: 'Este caso también se juega', text: 'Tirá el dado, avanzá por el tablero y ganá los seis trofeos. Cada uno abre una parte del proyecto.', play: 'Jugar el caso', frame: 'Trivia Deluxe, el caso jugable' },
+  en: { title: 'This case is also a game', text: 'Roll the dice, move along the board and win all six trophies. Each one opens a part of the project.', play: 'Play the case', frame: 'Trivia Deluxe, the playable case' },
+}[lang];
+---
+<section class="case-extra tdx" data-game={`${withBase('/juegos/trivia-deluxe/index.html')}?lang=${lang}`} data-frame={T.frame} aria-label={T.frame}>
+  <Image src={fondo} alt="" widths={[800, 1400, 2000, 2880]} sizes="100vw" />
+  <div class="tdx__text container">
+    <p class="tdx__title">{T.title}</p>
+    <p>{T.text}</p>
+    <button class="btn btn--primary" type="button">{T.play}</button>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('.tdx').forEach((box) => {
+    box.querySelector('button')!.addEventListener('click', () => {
+      const frame = Object.assign(document.createElement('iframe'), { src: box.dataset.game!, title: box.dataset.frame! });
+      frame.addEventListener('load', () => frame.focus(), { once: true });
+      box.classList.add('is-playing');
+      box.replaceChildren(frame);
+      box.scrollIntoView({ block: 'center' });
+    });
+    // "Ver el caso completo", al terminar la partida
+    window.addEventListener('message', (e) => {
+      if (e.origin !== location.origin || e.data?.tipo !== 'trivia-deluxe:ver-caso') return;
+      const h2 = document.querySelector<HTMLElement>('.case__body > h2');
+      if (!h2) return;
+      h2.tabIndex = -1;
+      h2.focus({ preventScroll: true });
+      window.scrollTo({ top: h2.getBoundingClientRect().top + scrollY - 96 });
+    });
+  });
+</script>
+<style>
+  .tdx { position: relative; isolation: isolate; display: grid; align-items: center; min-height: min(70vh, 620px); overflow: hidden; background: #150837; color: #fff; }
+  .tdx > :global(img) { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+  .tdx::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(21, 8, 55, 0.94) 25%, rgba(21, 8, 55, 0.1) 85%); }
+  .tdx__text { width: 100%; padding-block: var(--space-16); }
+  .tdx__text p { max-width: 24rem; margin: 0 0 var(--space-6); }
+  .tdx__text .tdx__title { margin-bottom: var(--space-3); font-size: var(--fs-display-m); line-height: 1.05; }
+  .tdx.is-playing { display: block; min-height: 0; }
+  .tdx.is-playing::before { content: none; }
+  .tdx :global(iframe) { display: block; width: 100%; height: 860px; height: min(86vh, 860px); height: min(86svh, 860px); min-height: 480px; border: 0; }
+  @media (max-width: 720px) { .tdx::before { background: linear-gradient(0deg, rgba(21, 8, 55, 0.96) 45%, rgba(21, 8, 55, 0.25)); } .tdx { align-items: end; min-height: 540px; } .tdx > :global(img) { height: 60%; } .tdx__text { padding-block: var(--space-8); } }
+</style>

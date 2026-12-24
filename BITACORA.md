@@ -10,6 +10,23 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 
 ---
 
+## 2026-12-24 — Trivia Deluxe, The Bike Gallery, Isola y Be+
+
+- **Hecho:**
+  - Cuatro casos nuevos en español y en inglés: Trivia Deluxe (14), The Bike Gallery (15), Isola (16) y Be+ de Laboratorio Victoria (17).
+  - Cada uno suma una pieza interactiva (campo `extra`, componentes en `src/components/case/`): el caso jugable, el recorrido en bici con el scroll, la revista para hojear y el laboratorio de marca. Las de Bike e Isola reemplazan a `recorrido.mp4` y `revista.mp4`, que no se suben.
+  - `npm run proyectos:armar` ubica las imágenes por su medida (a lo ancho o de a dos) cuando la carpeta las mezcla.
+  - Dos imágenes de distinta proporción a la par quedan de la misma altura.
+  - `BORRADORES=1` incluye los borradores en un build de prueba.
+  - `public/_headers`: se permite el iframe del mismo sitio, que usa el juego de Trivia Deluxe.
+- **Decisiones:** Be+ suma la categoría Branding, que no estaba en el INFO. Los enlaces dicen "Softonic" e "Instagram" para leerse con "Disponible en".
+- **Confirmado por Lucas:** Be+ es de 2020 y ninguno de los cuatro entra en la Home; el top 5 no cambia.
+- **Pruebas:** Chrome, Firefox y WebKit (escritorio, iPhone 14 y iPhone SE), sin errores.
+- **Publicado:** con el OK de Lucas. Son 17 proyectos.
+- **Versión:** `v27-diecisiete-proyectos`.
+
+---
+
 ## 2026-12-23 (2) — Alespacio y ¡Picadito!
 
 - **Hecho:**

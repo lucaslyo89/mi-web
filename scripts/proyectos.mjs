@@ -122,6 +122,14 @@ async function readProject(dir) {
     const phones = list.filter((i) => i.w / i.h < 0.65);
     const rest = list.filter((i) => i.w / i.h >= 0.65);
     rows[key] = [];
+    // Si las medidas ya dicen el formato (16:10 de 2480 o más = a lo ancho; el resto, de a dos), se respeta el orden
+    const byShape = [];
+    for (const i of rest) {
+      if (i.w >= 2480 && i.w / i.h > 1.45) byShape.push([i]);
+      else if (byShape.at(-1)?.open) { byShape.at(-1).push(i); byShape.at(-1).open = false; }
+      else byShape.push(Object.assign([i], { open: true }));
+    }
+    if (byShape.some((r) => r.length === 2) && !byShape.some((r) => r.open)) { byShape.flat().forEach((i) => size(i, 1400)); rows[key].push(...byShape); rest.length = 0; }
     if (rest.length % 2) { size(rest[0], 2480); rows[key].push([rest.shift()]); }
     while (rest.length) { const pair = rest.splice(0, 2); pair.forEach((i) => size(i, 1400)); rows[key].push(pair); }
     if (phones.length && phones.length < 3) errors.push(`${key}: hay ${phones.length} pantalla(s) de celular; tienen que ser 3 o más, o un mockup horizontal`);

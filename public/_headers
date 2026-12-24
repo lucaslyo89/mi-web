@@ -1,9 +1,10 @@
 # Headers de seguridad para el hosting final (Netlify o Cloudflare Pages leen este archivo).
 # GitHub Pages lo ignora. La CSP de scripts va en el <meta> de cada página (csp.mjs).
+# 'self' y SAMEORIGIN: el caso de Trivia Deluxe muestra su juego en un iframe del mismo sitio.
 /*
   Strict-Transport-Security: max-age=31536000
-  Content-Security-Policy: frame-ancestors 'none'; upgrade-insecure-requests
-  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'self'; upgrade-insecure-requests
+  X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
