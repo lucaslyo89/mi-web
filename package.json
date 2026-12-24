@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "proyectos": "node scripts/proyectos.mjs",
-    "proyectos:armar": "node scripts/proyectos.mjs --armar"
+    "proyectos:armar": "node scripts/proyectos.mjs --armar",
+    "videos": "node scripts/videos.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

@@ -13,6 +13,8 @@
  * - Pieza interactiva (`extra` en el Markdown): un componente propio del caso, de src/components/case/. Va al principio
  *   del cuerpo, en el lugar de una imagen (data-replace) o antes de la sección de una imagen (data-before).
  */
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Categories from '../components/Categories.astro';
@@ -30,7 +32,14 @@ const { lang, project, next, otherSlugExists } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const videos = d.videos.map((v) => ({ ...v, src: base + v.src }));
+// Versiones livianas de cada video (npm run videos), si existen: AV1 para escritorio y una chica para celular
+const videos = d.videos.map((v) => {
+  const version = (kind: string) => {
+    const file = v.src.replace(/\.mp4$/, `.${kind}.mp4`);
+    return existsSync(join(process.cwd(), 'public', file)) ? base + file : undefined;
+  };
+  return { ...v, src: base + v.src, av1: version('av1'), small: version('movil') };
+});
 const alternates = otherSlugExists
   ? { es: projectUrl('es', project.slug), en: projectUrl('en', project.slug) }
   : undefined;
@@ -39,16 +48,21 @@ const alternates = otherSlugExists
   <article style={`--tone: ${d.tone}`}>
     <header class="case-hero">
       <div class="case-hero__media" data-wipe data-case-slides>
-        {[d.cover, ...d.headerImages].map((src, i) => (
-          <div class="case-hero__slide">
-            <Image src={src} alt={i === 0 ? d.coverAlt : ''} widths={[800, 1400, 2000, 2880]} sizes="100vw" loading="eager" fetchpriority={i === 0 ? 'high' : 'low'} />
-          </div>
-        ))}
+        <div class="case-hero__slide">
+          <Image src={d.cover} alt={d.coverAlt} widths={[800, 1080, 1400, 2000, 2880]} sizes="100vw" loading="eager" fetchpriority="high" />
+        </div>
+        {/* Las demás esperan a que la página termine de cargar (initCaseHero en main.ts) */}
+        <template data-case-more>
+          {d.headerImages.map((src) => (
+            <div class="case-hero__slide"><Image src={src} alt="" widths={[800, 1080, 1400, 2000, 2880]} sizes="100vw" loading="eager" fetchpriority="low" /></div>
+          ))}
+        </template>
       </div>
       <div class="case-hero__filter" aria-hidden="true">
-        {[d.cover, ...d.headerImages].map((src) => (
-          <div class="case-hero__slide"><Image src={src} alt="" width={96} loading="eager" /></div>
-        ))}
+        <div class="case-hero__slide"><Image src={d.cover} alt="" width={96} loading="eager" /></div>
+        <template data-case-more>
+          {d.headerImages.map((src) => <div class="case-hero__slide"><Image src={src} alt="" width={96} loading="eager" /></div>)}
+        </template>
       </div>
       <div class="container case-hero__text">
         <a class="case-hero__back" href={url(lang, 'work')}><span aria-hidden="true">← </span>{t(lang, 'case.back')}</a>
@@ -117,8 +131,10 @@ const alternates = otherSlugExists
   });
 
   // Videos: la imagen queda debajo de póster (con sus tamaños adaptables) y el video aparece al reproducirse.
-  const videos: { image: string; src: string; label: string }[] = JSON.parse(body?.dataset.videos ?? '[]');
+  const videos: { image: string; src: string; av1?: string; small?: string; label: string }[] = JSON.parse(body?.dataset.videos ?? '[]');
   if (body && videos.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const small = matchMedia('(max-width: 900px)').matches;
+    const av1 = document.createElement('video').canPlayType('video/mp4; codecs="av01.0.12M.08"') === 'probably';
     const seen = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
       const v = target as HTMLVideoElement;
       if (isIntersecting && !v.dataset.paused) v.play().catch(() => {});
@@ -130,11 +146,13 @@ const alternates = otherSlugExists
       if (!data) return;
       const wrap = document.createElement('span');
       wrap.className = 'case-video';
-      const video = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'none', src: data.src, poster: img.currentSrc || img.src });
+      const video = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'none', src: (small && data.small) || (av1 && data.av1) || data.src, poster: img.currentSrc || img.src });
       video.width = Number(img.getAttribute('width')) || img.naturalWidth; video.height = Number(img.getAttribute('height')) || img.naturalHeight;
       video.setAttribute('aria-label', data.label);
       const toggle = Object.assign(document.createElement('button'), { type: 'button', className: 'case-video__toggle' });
       const sync = () => { toggle.setAttribute('aria-label', video.paused ? body.dataset.play! : body.dataset.pause!); toggle.dataset.state = video.paused ? 'paused' : 'playing'; };
+      // Si la versión liviana falla, sigue con el original
+      video.addEventListener('error', () => { if (!video.src.endsWith(data.src)) { video.src = data.src; if (!video.dataset.paused) video.play().catch(() => {}); } });
       video.addEventListener('playing', () => wrap.classList.add('is-started'));
       video.addEventListener('play', sync);
       video.addEventListener('pause', sync);

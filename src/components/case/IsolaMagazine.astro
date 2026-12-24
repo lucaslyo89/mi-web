@@ -25,7 +25,8 @@ const pages = [p1, p2, p3, p4, p5, p6, p7, p8];
       <div class="mag__leaf">
         {[i, i + 1].map((k) => (
           <figure class:list={['mag__face', { 'mag__face--back': k % 2 }]}>
-            <Image src={pages[k]} alt={T.alt[k]} widths={[400, 700, 1200]} sizes="(max-width: 1400px) 44vw, 620px" draggable="false" />
+            {/* Las páginas se bajan recién cuando la revista está por aparecer */}
+            <template><Image src={pages[k]} alt={T.alt[k]} widths={[400, 500, 700, 1200]} sizes="(max-width: 1400px) 44vw, 620px" loading="eager" draggable="false" /></template>
           </figure>
         ))}
       </div>
@@ -43,6 +44,12 @@ const pages = [p1, p2, p3, p4, p5, p6, p7, p8];
     const book = mag.querySelector<HTMLElement>('.mag__book')!, state = mag.querySelector('.mag__state')!;
     const leaves = [...mag.querySelectorAll<HTMLElement>('.mag__leaf')];
     const buttons = [...mag.querySelectorAll<HTMLButtonElement>('[data-go]')];
+    const watch = () => new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      mag.querySelectorAll('template').forEach((t) => t.replaceWith(t.content.cloneNode(true)));
+    }, { rootMargin: '400px 0px' }).observe(mag);
+    if (document.readyState === 'complete') watch(); else window.addEventListener('load', watch, { once: true });
     let n = 0; // hojas ya pasadas
     const stack = (l: HTMLElement, i: number) => { l.style.zIndex = String(i < n ? i + 1 : leaves.length - i); };
     const paint = (active = -1) => {
@@ -103,7 +110,7 @@ const pages = [p1, p2, p3, p4, p5, p6, p7, p8];
   .mag__book[data-pos='end'] { transform: translateX(25%); }
   .mag__leaf { position: absolute; left: 50%; top: 0; width: 50%; height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; transition: transform 0.9s var(--ease-in-out); }
   .mag__leaf.is-dragging { transition: none; }
-  .mag__face { position: absolute; inset: 0; margin: 0; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; box-shadow: 0 10px 30px rgba(20, 30, 20, 0.22); }
+  .mag__face { position: absolute; inset: 0; margin: 0; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; background: #e9e4d6; box-shadow: 0 10px 30px rgba(20, 30, 20, 0.22); }
   .mag__face :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
   /* Safari no siempre oculta el dorso con backface-visibility: la cara que no va se esconde a mitad del giro */
   .mag__face { transition: visibility 0s 0.45s; }

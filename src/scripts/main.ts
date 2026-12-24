@@ -446,11 +446,21 @@ function initPageHead(delay = 0) {
 function initCaseHero() {
   const box = document.querySelector<HTMLElement>('[data-case-slides]');
   if (!box) return;
+  const zoom = (el: HTMLElement) => gsap.fromTo(el, { scale: 1 }, { scale: 1.06, duration: 9, ease: 'sine.out', overwrite: 'auto' });
+  zoom(box.querySelector<HTMLElement>('.case-hero__slide')!);
+  // Las imágenes que siguen se bajan recién con la página cargada: no compiten con la portada.
+  const more = () => {
+    document.querySelectorAll<HTMLTemplateElement>('[data-case-more]').forEach((t) => t.replaceWith(t.content.cloneNode(true)));
+    const imgs = [...box.querySelectorAll('img')];
+    Promise.all(imgs.map((i) => i.decode().catch(() => {}))).then(() => rotateCaseHero(box, zoom));
+  };
+  if (document.readyState === 'complete') more();
+  else window.addEventListener('load', more, { once: true });
+}
+function rotateCaseHero(box: HTMLElement, zoom: (el: HTMLElement) => void) {
   const slides = [...box.querySelectorAll<HTMLElement>('.case-hero__slide')];
   // Las copias desenfocadas del filtro azul cambian junto con la imagen.
   const tints = [...document.querySelectorAll<HTMLElement>('.case-hero__filter .case-hero__slide')];
-  const zoom = (el: HTMLElement) => gsap.fromTo(el, { scale: 1 }, { scale: 1.06, duration: 9, ease: 'sine.out', overwrite: 'auto' });
-  zoom(slides[0]);
   if (slides.length < 2) return;
   let current = 0;
   let visible = true;
