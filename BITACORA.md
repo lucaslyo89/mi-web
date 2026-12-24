@@ -15,7 +15,7 @@ Registro de avances, decisiones y pendientes. La entrada más reciente va arriba
 - **Hecho:**
   - Videos: cada uno suma una versión AV1 a la misma medida (escritorio) y otra H.264 de 1120 px (celular). Ver todos baja de 153 MB a 69 en escritorio y 51 en celular. Los originales quedan intactos, de respaldo para navegadores sin AV1 (algunos Safari).
   - `npm run videos` las crea y mide la calidad contra el original (VMAF 95 en escritorio, 94 en celular). Si no llega o ahorra menos del 20 %, usa el original: pasa en 5 versiones.
-  - Encabezado de los casos: la portada carga sola; las otras dos imágenes, con la página ya cargada. Se suma una medida de 1080 px para celular.
+  - Encabezado de los casos: la portada carga sola; las otras dos imágenes, con la página ya cargada. Se suman medidas de 1200 y 1600 px.
   - Isola: las páginas de la revista se bajan cuando está por aparecer.
 - **Decisiones:** AV1 en lugar de recomprimir en H.264, que ahorraba poco.
 - **Pendiente:** `--reemplazar` borra las versiones livianas del proyecto: después hay que correr `npm run videos`.

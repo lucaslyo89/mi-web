@@ -49,12 +49,12 @@ const alternates = otherSlugExists
     <header class="case-hero">
       <div class="case-hero__media" data-wipe data-case-slides>
         <div class="case-hero__slide">
-          <Image src={d.cover} alt={d.coverAlt} widths={[800, 1080, 1400, 2000, 2880]} sizes="100vw" loading="eager" fetchpriority="high" />
+          <Image src={d.cover} alt={d.coverAlt} widths={[800, 1200, 1600, 2000, 2880]} sizes="100vw" loading="eager" fetchpriority="high" />
         </div>
         {/* Las demás esperan a que la página termine de cargar (initCaseHero en main.ts) */}
         <template data-case-more>
           {d.headerImages.map((src) => (
-            <div class="case-hero__slide"><Image src={src} alt="" widths={[800, 1080, 1400, 2000, 2880]} sizes="100vw" loading="eager" fetchpriority="low" /></div>
+            <div class="case-hero__slide"><Image src={src} alt="" widths={[800, 1200, 1600, 2000, 2880]} sizes="100vw" loading="eager" fetchpriority="low" /></div>
           ))}
         </template>
       </div>
